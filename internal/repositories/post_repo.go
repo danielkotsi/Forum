@@ -5,11 +5,11 @@ import (
 )
 
 type PostRepository interface {
-	Create(post *models.Post, categoryID []int) error
-	GetByID(id int) (*models.Post, error)
-	GetAll() (*[]models.Post, error)
-	GetByCategory(categoryID int) ([]*models.Post, error)
-	GetByAthor(authorID int) ([]*models.Post, error)
-	AddCategories(postID int, categoryIDs []int) error
-	Delete(id int) error
+	CreatePost(post *models.Post, categoryID []int) error
+	GetByPostID(id int) (*models.Post, error)
+	GetAllPosts() (*[]models.Post, error)
+	GetPostsByCategory(categoryID int) ([]*models.Post, error)
+	GetPostsByAthor(authorID int) ([]*models.Post, error)
+	AddPostCategories(postID int, categoryIDs []int) error
+	DeletePost(postId int) error
 }
