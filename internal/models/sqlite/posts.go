@@ -1,0 +1,231 @@
+package sqlite
+
+import (
+	"database/sql"
+	"errors"
+	"forum/internal/models"
+	"github.com/gofrs/uuid"
+	"golang.org/x/crypto/bcrypt"
+	"log"
+	"time"
+)
+
+type DBservices struct {
+	DB *sql.DB
+}
+
+func (m *DBservices) GetAll() (allPosts []models.Post, err error) {
+
+	query := "SELECT * FROM posts;"
+
+	rows, err := m.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var post models.Post
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.CreationDate); err != nil {
+			return nil, err
+		}
+		allPosts = append(allPosts, post)
+	}
+
+	err = rows.Err()
+	if err != nil {
+		return nil, err
+	}
+
+	return allPosts, nil
+}
+
+func (m *DBservices) InsertPost(username string, content string) {
+
+	query := "INSERT INTO posts(title,content,createdAt) VALUES(?,?,?);"
+
+	_, err := m.DB.Exec(query, username, content, time.Now())
+	if err != nil {
+		log.Println(err)
+		return
+	}
+}
+
+func (m *DBservices) CreateUser(mail string, username string, password string) {
+
+	UniqueId, err := uuid.NewGen().NewV4()
+	if err != nil {
+		log.Println(err)
+		return
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), 10)
+	if err != nil {
+		log.Println(err)
+		return
+	}
+
+	query := "INSERT INTO users(uuid,mail,username,password,createdAt) VALUES(?,?,?,?,?);"
+
+	_, err = m.DB.Exec(query, UniqueId, mail, username, hashedPassword, time.Now())
+	if err != nil {
+		log.Println(err)
+		return
+	}
+
+}
+
+func (m *DBservices) ValidateUser(username string, password string) (UUID string, err error, status int) {
+
+	query := "SELECT * FROM users WHERE username = ?;"
+
+	rows, err := m.DB.Query(query, username)
+	if err != nil {
+		log.Println(err)
+		return "", err, 500
+	}
+	defer rows.Close()
+
+	var user models.Users
+	counter := 0
+
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this username")
+			log.Println(err)
+			return "", err, 400
+		}
+		counter++
+		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.CreationDate); err != nil {
+			log.Println(err)
+			return "", err, 500
+		}
+	}
+
+	if user.Username == "" {
+
+		err = errors.New("no user found with that username")
+		log.Println(err)
+		return "", err, 400
+	}
+
+	if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(password)); err != nil {
+		err = errors.New("Wrong Password Given")
+		log.Println(err)
+		return "", err, 400
+	}
+	log.Println("VALID USER")
+	return user.UUID, nil, 200
+
+}
+
+func (m *DBservices) StoreSession(UUID string) (cookievalue string, err error) {
+
+	query := "SELECT * FROM sessions WHERE UUID = ?;"
+
+	rows, err := m.DB.Query(query, UUID)
+	if err != nil {
+		log.Println(err)
+		return "", err
+	}
+	defer rows.Close()
+
+	var session models.Sessions
+	counter := 0
+
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this cookie")
+			log.Println(err)
+			return "", err
+		}
+		counter++
+		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate); err != nil {
+			log.Println(err)
+			return "", err
+		}
+	}
+
+	if session.UUID != "" {
+		return session.CookieValue, nil
+	}
+
+	UniqueId, err := uuid.NewGen().NewV4()
+	if err != nil {
+		log.Println(err)
+		return "", err
+	}
+
+	cookievalue = UniqueId.String()
+
+	query = "INSERT INTO sessions (uuid,cookie,createdAt) VALUES(?,?,?);"
+
+	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now())
+	if err != nil {
+		return "", err
+	}
+
+	return cookievalue, nil
+}
+
+func (m *DBservices) DeleteSession(UUID string) (err error) {
+
+	query := "DELETE FROM sessions WHERE cookie=?;"
+
+	_, err = m.DB.Exec(query, UUID)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *DBservices) ValidateCookie(cookie string) (user models.Users, ok error) {
+
+	query := "SELECT * FROM sessions WHERE cookie = ?;"
+
+	rows, err := m.DB.Query(query, cookie)
+	if err != nil {
+		return user, err
+	}
+	defer rows.Close()
+
+	var session models.Sessions
+	counter := 0
+
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this cookie")
+			return user, err
+		}
+		counter++
+		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate); err != nil {
+			return user, err
+		}
+	}
+
+	if session.UUID == "" {
+		return user, err
+	}
+
+	query = "SELECT * FROM users WHERE uuid = ?;"
+
+	rows, err = m.DB.Query(query, session.UUID)
+	if err != nil {
+		return user, err
+	}
+	defer rows.Close()
+
+	counter = 0
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this user")
+			return user, err
+		}
+		counter++
+		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.CreationDate); err != nil {
+			return user, err
+		}
+	}
+	return user, nil
+}
