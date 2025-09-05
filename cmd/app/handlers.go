@@ -146,13 +146,14 @@ func (app *app) loginUser(w http.ResponseWriter, r *http.Request) {
 
 	cookievalue, err := app.services.StoreSession(UUID)
 	if err != nil {
+		log.Println(err)
 		utils.StringJsonResponse(w, err.Error(), 500)
 	}
 
 	cookie := http.Cookie{
 		Name:   "example",
 		Value:  cookievalue,
-		MaxAge: 20000,
+		MaxAge: 2000,
 	}
 
 	http.SetCookie(w, &cookie)

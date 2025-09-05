@@ -140,7 +140,7 @@ func (m *DBservices) StoreSession(UUID string) (cookievalue string, err error) {
 			return "", err
 		}
 		counter++
-		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate); err != nil {
+		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
 			log.Println(err)
 			return "", err
 		}
@@ -158,9 +158,9 @@ func (m *DBservices) StoreSession(UUID string) (cookievalue string, err error) {
 
 	cookievalue = UniqueId.String()
 
-	query = "INSERT INTO sessions (uuid,cookie,createdAt) VALUES(?,?,?);"
+	query = "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES(?,?,?,?);"
 
-	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now())
+	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now(), time.Now().Add(30*time.Minute))
 	if err != nil {
 		return "", err
 	}
@@ -199,13 +199,19 @@ func (m *DBservices) ValidateCookie(cookie string) (user models.Users, ok error)
 			return user, err
 		}
 		counter++
-		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate); err != nil {
+		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
 			return user, err
 		}
 	}
 
 	if session.UUID == "" {
-		return user, err
+		return user, errors.New("The session has no UUID")
+	}
+
+	//now we have to chech whether the session is on or if it has already expired
+	hasexpired := session.Expiration.Before(time.Now())
+	if hasexpired {
+		//we have to reload the session whether with adding the new expiration time, or with adding a new session and deleting this one
 	}
 
 	query = "SELECT * FROM users WHERE uuid = ?;"

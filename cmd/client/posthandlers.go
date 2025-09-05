@@ -114,28 +114,33 @@ func logout(w http.ResponseWriter, r *http.Request) {
 		log.Println(err)
 	}
 
-	data, err := json.Marshal(cookie)
-	if err != nil {
-		log.Println(err)
-	}
-	fmt.Println(string(data))
+	if cookie != nil {
 
-	body := bytes.NewBuffer(data)
-
-	resp, err := http.Post("http://localhost:8080/logout", "application/json; charset=utf-8", body)
-	if err != nil {
-		log.Println(err)
-	}
-	defer resp.Body.Close()
-
-	allcookies := resp.Cookies()
-	for _, c := range allcookies {
-		if c.Name == "example" {
-			cookie = c
+		data, err := json.Marshal(cookie)
+		if err != nil {
+			log.Println(err)
 		}
-	}
+		fmt.Println(string(data))
 
-	http.SetCookie(w, cookie)
+		body := bytes.NewBuffer(data)
+
+		resp, err := http.Post("http://localhost:8080/logout", "application/json; charset=utf-8", body)
+		if err != nil {
+			log.Println(err)
+		}
+		defer resp.Body.Close()
+
+		allcookies := resp.Cookies()
+		for _, c := range allcookies {
+			if c.Name == "example" {
+				cookie = c
+			}
+		}
+
+		http.SetCookie(w, cookie)
+	} else {
+		http.SetCookie(w, nil)
+	}
 
 	http.Redirect(w, r, "/", http.StatusFound)
 }

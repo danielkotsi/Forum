@@ -27,7 +27,8 @@ createdAt DATETIME NOT NULL
 CREATE TABLE sessions(
 uuid BLOB NOT NULL,
 cookie BLOB NOT NULL,
-createdAt DATETIME NOT NULL
+createdAt DATETIME NOT NULL,
+expiration DATETIME NOT NULL
 );
 
 

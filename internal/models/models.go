@@ -21,4 +21,5 @@ type Sessions struct {
 	UUID         string
 	CookieValue  string
 	CreationDate time.Time
+	Expiration   time.Time
 }
