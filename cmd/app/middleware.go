@@ -20,7 +20,7 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 			//ValidateCookiealsoreturns the user struct, in case we want to incorporate the role
 			//as if admin or user and do something with it
 			//we can pass it to all the requests using the context
-			_, err := app.services.ValidateCookie(cookie.Value)
+			_, err := app.services.ValidateCookie(cookie)
 			if err != nil {
 				log.Println(err)
 				role = "guest"
@@ -32,5 +32,9 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 
 		fmt.Println("this is the cookie", cookie)
 		next.ServeHTTP(w, r.WithContext(ctx))
+		if cookie != nil {
+			fmt.Println(cookie.Value)
+			http.SetCookie(w, cookie)
+		}
 	})
 }

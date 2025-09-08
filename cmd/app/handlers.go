@@ -151,9 +151,8 @@ func (app *app) loginUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	cookie := http.Cookie{
-		Name:   "example",
-		Value:  cookievalue,
-		MaxAge: 2000,
+		Name:  "example",
+		Value: cookievalue,
 	}
 
 	http.SetCookie(w, &cookie)

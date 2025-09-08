@@ -4,10 +4,12 @@ import (
 	"database/sql"
 	"errors"
 	"forum/internal/models"
+	"log"
+	"net/http"
+	"time"
+
 	"github.com/gofrs/uuid"
 	"golang.org/x/crypto/bcrypt"
-	"log"
-	"time"
 )
 
 type DBservices struct {
@@ -158,9 +160,9 @@ func (m *DBservices) StoreSession(UUID string) (cookievalue string, err error) {
 
 	cookievalue = UniqueId.String()
 
+	duration := 1 * time.Minute
 	query = "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES(?,?,?,?);"
-
-	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now(), time.Now().Add(30*time.Minute))
+	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now(), time.Now().Add(duration))
 	if err != nil {
 		return "", err
 	}
@@ -180,11 +182,11 @@ func (m *DBservices) DeleteSession(UUID string) (err error) {
 	return nil
 }
 
-func (m *DBservices) ValidateCookie(cookie string) (user models.Users, ok error) {
+func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok error) {
 
 	query := "SELECT * FROM sessions WHERE cookie = ?;"
 
-	rows, err := m.DB.Query(query, cookie)
+	rows, err := m.DB.Query(query, cookie.Value)
 	if err != nil {
 		return user, err
 	}
@@ -212,6 +214,11 @@ func (m *DBservices) ValidateCookie(cookie string) (user models.Users, ok error)
 	hasexpired := session.Expiration.Before(time.Now())
 	if hasexpired {
 		//we have to reload the session whether with adding the new expiration time, or with adding a new session and deleting this one
+		ok = m.RefreshSessionandCookie(&session, cookie)
+		if ok != nil {
+			log.Println(ok)
+			return user, ok
+		}
 	}
 
 	query = "SELECT * FROM users WHERE uuid = ?;"
@@ -234,4 +241,52 @@ func (m *DBservices) ValidateCookie(cookie string) (user models.Users, ok error)
 		}
 	}
 	return user, nil
+}
+
+func (m *DBservices) RefreshSessionandCookie(session *models.Sessions, cookie *http.Cookie) (err error) {
+
+	m.DeleteSession(cookie.Value)
+
+	//now we have to create a new session with a new cookie and new expiration date
+
+	UniqueId, err := uuid.NewGen().NewV4()
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+
+	cookie.Value = UniqueId.String()
+
+	query := "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES (?,?,?,?);"
+
+	duration := 1 * time.Minute
+	_, err = m.DB.Exec(query, session.UUID, cookie.Value, time.Now(), time.Now().Add(duration))
+	if err != nil {
+		return err
+	}
+
+	query = "SELECT * FROM sessions WHERE UUID = ?;"
+
+	rows, err := m.DB.Query(query, session.UUID)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	defer rows.Close()
+
+	counter := 0
+
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this cookie")
+			log.Println(err)
+			return err
+		}
+		counter++
+		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
+			log.Println(err)
+			return err
+		}
+	}
+	return nil
 }

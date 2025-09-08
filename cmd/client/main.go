@@ -12,6 +12,6 @@ func main() {
 		Handler: routes(),
 	}
 
-	log.Println("Listening on post :3000")
+	log.Println("Listening on port :3000")
 	srv.ListenAndServe()
 }

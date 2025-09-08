@@ -34,7 +34,10 @@ func getHome(w http.ResponseWriter, r *http.Request) {
 
 	defer resp.Body.Close()
 
-	// http.SetCookie(w, cookie)
+	if cookie != nil {
+		fmt.Println(cookie.Value)
+	}
+	//http.SetCookie(w, cookie)
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
