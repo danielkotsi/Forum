@@ -53,7 +53,7 @@ func (m *DBservices) InsertPost(username string, content string) {
 	}
 }
 
-func (m *DBservices) CreateUser(mail string, username string, password string) {
+func (m *DBservices) CreateUser(mail string, username string, password string, role string) {
 
 	UniqueId, err := uuid.NewGen().NewV4()
 	if err != nil {
@@ -67,9 +67,9 @@ func (m *DBservices) CreateUser(mail string, username string, password string) {
 		return
 	}
 
-	query := "INSERT INTO users(uuid,mail,username,password,createdAt) VALUES(?,?,?,?,?);"
+	query := "INSERT INTO users(uuid,mail,username,password,type,createdAt) VALUES(?,?,?,?,?,?);"
 
-	_, err = m.DB.Exec(query, UniqueId, mail, username, hashedPassword, time.Now())
+	_, err = m.DB.Exec(query, UniqueId, mail, username, hashedPassword, role, time.Now())
 	if err != nil {
 		log.Println(err)
 		return
@@ -98,7 +98,7 @@ func (m *DBservices) ValidateUser(username string, password string) (UUID string
 			return "", err, 400
 		}
 		counter++
-		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.CreationDate); err != nil {
+		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.Role, &user.CreationDate); err != nil {
 			log.Println(err)
 			return "", err, 500
 		}
@@ -160,7 +160,7 @@ func (m *DBservices) StoreSession(UUID string) (cookievalue string, err error) {
 
 	cookievalue = UniqueId.String()
 
-	duration := 1 * time.Minute
+	duration := 24 * time.Hour
 	query = "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES(?,?,?,?);"
 	_, err = m.DB.Exec(query, UUID, cookievalue, time.Now(), time.Now().Add(duration))
 	if err != nil {
@@ -180,6 +180,28 @@ func (m *DBservices) DeleteSession(UUID string) (err error) {
 	}
 
 	return nil
+}
+
+func (m *DBservices) ValidateSession(UUID string) (sessionexists bool, err error) {
+
+	query := "SELECT * FROM sessions WHERE UUID = ?;"
+	rows, err := m.DB.Query(query, UUID)
+	if err != nil {
+		return sessionexists, err
+	}
+	defer rows.Close()
+
+	counter := 0
+
+	for rows.Next() {
+		counter++
+		if counter > 0 {
+			err = errors.New("Session already exists for this user")
+			log.Println(err)
+			return true, err
+		}
+	}
+	return false, nil
 }
 
 func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok error) {
@@ -231,7 +253,7 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 			return user, err
 		}
 		counter++
-		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.CreationDate); err != nil {
+		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.Role, &user.CreationDate); err != nil {
 			return user, err
 		}
 	}

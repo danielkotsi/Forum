@@ -49,9 +49,11 @@ func login(w http.ResponseWriter, r *http.Request) {
 	var User struct {
 		Username string `json:"username"`
 		Password string `json:"password"`
+		Role     string `json:"role"`
 	}
 	User.Username = r.FormValue("username")
 	User.Password = r.FormValue("password")
+	User.Role = "user"
 
 	data, err := json.Marshal(User)
 	if err != nil {
@@ -78,6 +80,7 @@ func signUp(w http.ResponseWriter, r *http.Request) {
 		Mail     string `json:"mail"`
 		Username string `json:"username"`
 		Password string `json:"password"`
+		Role     string `json:"role"`
 	}
 	mail := r.FormValue("mail")
 	username := r.FormValue("username")
@@ -85,6 +88,7 @@ func signUp(w http.ResponseWriter, r *http.Request) {
 	newUser.Mail = mail
 	newUser.Username = username
 	newUser.Password = password
+	newUser.Role = "user"
 
 	data, err := json.Marshal(newUser)
 	if err != nil {

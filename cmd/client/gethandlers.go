@@ -44,12 +44,12 @@ func getHome(w http.ResponseWriter, r *http.Request) {
 		log.Println(err)
 	}
 
-	var allposts []models.Post
-	if err := json.Unmarshal(data, &allposts); err != nil {
+	var homeresponse models.PostResponse
+	if err := json.Unmarshal(data, &homeresponse); err != nil {
 		log.Println(err)
 	}
 
-	err = t.Execute(w, map[string][]models.Post{"Posts": allposts})
+	err = t.Execute(w, map[string]models.PostResponse{"Homeresponse": homeresponse})
 	if err != nil {
 		log.Println(err)
 	}

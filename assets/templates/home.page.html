@@ -22,7 +22,10 @@
       CreatePost
     </a>
     </button>
-    {{ range .Posts }}
+
+      <h2>{{.Homeresponse.Username}}</h2>
+      <h2>{{.Homeresponse.Category}}</h2>
+    {{ range .Homeresponse.Posts }}
     <article>
       <h2>{{.Title}}</h2>
       <time datetime="{{.CreationDate}}">{{.CreationDate}}</time>

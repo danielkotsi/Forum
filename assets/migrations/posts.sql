@@ -20,6 +20,7 @@ uuid BLOB PRIMARY KEY ,
 mail TEXT NOT NULL,
 username TEXT NOT NULL,
 password TEXT NOT NULL,
+TYPE TEXT NOT NULL,
 createdAt DATETIME NOT NULL
 );
 

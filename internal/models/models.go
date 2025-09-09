@@ -14,6 +14,7 @@ type Users struct {
 	Mail         string
 	Username     string
 	Password     string
+	Role         string
 	CreationDate time.Time
 }
 
