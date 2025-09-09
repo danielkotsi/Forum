@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"net/http"
 )
@@ -30,11 +29,6 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 		}
 		ctx := context.WithValue(r.Context(), "role", role)
 
-		fmt.Println("this is the cookie", cookie)
 		next.ServeHTTP(w, r.WithContext(ctx))
-		if cookie != nil {
-			fmt.Println(cookie.Value)
-			http.SetCookie(w, cookie)
-		}
 	})
 }

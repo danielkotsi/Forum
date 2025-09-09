@@ -213,12 +213,7 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 	//now we have to chech whether the session is on or if it has already expired
 	hasexpired := session.Expiration.Before(time.Now())
 	if hasexpired {
-		//we have to reload the session whether with adding the new expiration time, or with adding a new session and deleting this one
-		ok = m.RefreshSessionandCookie(&session, cookie)
-		if ok != nil {
-			log.Println(ok)
-			return user, ok
-		}
+		return user, errors.New("Session has expired")
 	}
 
 	query = "SELECT * FROM users WHERE uuid = ?;"
@@ -243,50 +238,50 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 	return user, nil
 }
 
-func (m *DBservices) RefreshSessionandCookie(session *models.Sessions, cookie *http.Cookie) (err error) {
-
-	m.DeleteSession(cookie.Value)
-
-	//now we have to create a new session with a new cookie and new expiration date
-
-	UniqueId, err := uuid.NewGen().NewV4()
-	if err != nil {
-		log.Println(err)
-		return err
-	}
-
-	cookie.Value = UniqueId.String()
-
-	query := "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES (?,?,?,?);"
-
-	duration := 1 * time.Minute
-	_, err = m.DB.Exec(query, session.UUID, cookie.Value, time.Now(), time.Now().Add(duration))
-	if err != nil {
-		return err
-	}
-
-	query = "SELECT * FROM sessions WHERE UUID = ?;"
-
-	rows, err := m.DB.Query(query, session.UUID)
-	if err != nil {
-		log.Println(err)
-		return err
-	}
-	defer rows.Close()
-
-	counter := 0
-
-	for rows.Next() {
-		if counter > 0 {
-			err = errors.New("Multiple occurences of this cookie")
-			log.Println(err)
-			return err
-		}
-		counter++
-		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
-			log.Println(err)
-			return err
-		}
-	}
-	return nil
-}
+// func (m *DBservices) RefreshSessionandCookie(session *models.Sessions, cookie *http.Cookie) (err error) {
+//
+// 	m.DeleteSession(cookie.Value)
+//
+// 	//now we have to create a new session with a new cookie and new expiration date
+//
+// 	UniqueId, err := uuid.NewGen().NewV4()
+// 	if err != nil {
+// 		log.Println(err)
+// 		return err
+// 	}
+//
+// 	cookie.Value = UniqueId.String()
+//
+// 	query := "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES (?,?,?,?);"
+//
+// 	duration := 1 * time.Minute
+// 	_, err = m.DB.Exec(query, session.UUID, cookie.Value, time.Now(), time.Now().Add(duration))
+// 	if err != nil {
+// 		return err
+// 	}
+//
+// 	query = "SELECT * FROM sessions WHERE UUID = ?;"
+//
+// 	rows, err := m.DB.Query(query, session.UUID)
+// 	if err != nil {
+// 		log.Println(err)
+// 		return err
+// 	}
+// 	defer rows.Close()
+//
+// 	counter := 0
+//
+// 	for rows.Next() {
+// 		if counter > 0 {
+// 			err = errors.New("Multiple occurences of this cookie")
+// 			log.Println(err)
+// 			return err
+// 		}
+// 		counter++
+// 		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
+// 			log.Println(err)
+// 			return err
+// 		}
+// 	}
+// 	return nil
+// }
