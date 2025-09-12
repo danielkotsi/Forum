@@ -62,10 +62,10 @@ func login(w http.ResponseWriter, r *http.Request) {
 	fmt.Println(string(data))
 	body := bytes.NewBuffer(data)
 
-	resp, cookie := utils.MakeRequestwithCookies(r, "POST", "http://localhost:8080/login", body)
+	resp, _ := utils.MakeRequestwithCookies(r, w, "POST", "http://localhost:8080/login", body)
 	defer resp.Body.Close()
 
-	http.SetCookie(w, cookie)
+	// http.SetCookie(w, cookie)
 
 	http.Redirect(w, r, "/", http.StatusFound)
 }

@@ -10,7 +10,7 @@ const (
 	cookieName = "example"
 )
 
-func MakeRequestwithCookies(r *http.Request, method string, url string, body *bytes.Buffer) (response *http.Response, cookie *http.Cookie) {
+func MakeRequestwithCookies(r *http.Request, w http.ResponseWriter, method string, url string, body *bytes.Buffer) (response *http.Response, cookie *http.Cookie) {
 
 	cookie, err := r.Cookie(cookieName)
 	if err != nil {
@@ -36,9 +36,11 @@ func MakeRequestwithCookies(r *http.Request, method string, url string, body *by
 	allcookies := resp.Cookies()
 	for _, c := range allcookies {
 		if c.Name == cookieName {
-			cookie = c
+			http.SetCookie(w, c)
+			return resp, c
 		}
 	}
 
+	// http.SetCookie(w, cookie)
 	return resp, cookie
 }

@@ -29,7 +29,7 @@ func getHome(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp, cookie := utils.MakeRequestwithCookies(r, "GET", "http://localhost:8080/", &bytes.Buffer{})
+	resp, cookie := utils.MakeRequestwithCookies(r, w, "GET", "http://localhost:8080/", &bytes.Buffer{})
 	fmt.Println(cookie)
 
 	defer resp.Body.Close()
