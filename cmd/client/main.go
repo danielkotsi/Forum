@@ -7,6 +7,7 @@ import (
 )
 
 func main() {
+	ipLimiter := NewIPRateLimiter()
 	cert, err := tls.LoadX509KeyPair("../../certification/server.crt", "../../certification/server.key")
 	if err != nil {
 		log.Fatal("Failed to load X509 key pair: %v", err)
@@ -18,7 +19,7 @@ func main() {
 
 	srv := http.Server{
 		Addr:      ":3000",
-		Handler:   routes(),
+		Handler:   ipLimiter.RateLimiterMiddleware((routes())),
 		TLSConfig: config,
 	}
 
