@@ -113,6 +113,7 @@ func logout(w http.ResponseWriter, r *http.Request) {
 		log.Println("method not allowed")
 		return
 	}
+	// utils.MakeRequestwithCookies(r, w, "POST", "http://localhost:8080/logout", &bytes.Buffer{})
 	cookie, err := r.Cookie("example")
 	if err != nil {
 		log.Println(err)

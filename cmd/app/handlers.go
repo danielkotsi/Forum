@@ -180,7 +180,7 @@ func (app *app) loginUser(w http.ResponseWriter, r *http.Request) {
 	cookie := http.Cookie{
 		Name:   "example",
 		Value:  cookievalue,
-		MaxAge: 600,
+		MaxAge: 900,
 	}
 
 	http.SetCookie(w, &cookie)

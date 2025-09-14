@@ -34,7 +34,7 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 
 		if refreshCookie != "" {
 			cookie.Value = refreshCookie
-			cookie.MaxAge = 60
+			cookie.MaxAge = 900
 			http.SetCookie(w, cookie)
 		}
 		next.ServeHTTP(w, r.WithContext(ctx))
