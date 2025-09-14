@@ -41,6 +41,5 @@ func MakeRequestwithCookies(r *http.Request, w http.ResponseWriter, method strin
 		}
 	}
 
-	// http.SetCookie(w, cookie)
 	return resp, cookie
 }

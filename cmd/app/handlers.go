@@ -191,24 +191,15 @@ func (app *app) loginUser(w http.ResponseWriter, r *http.Request) {
 
 func (app *app) logoutUser(w http.ResponseWriter, r *http.Request) {
 
-	decoder := json.NewDecoder(r.Body)
+	cookie, _ := r.Cookie("example")
 
-	var User struct {
-		Cookie *http.Cookie `json:"cookie"`
+	if cookie != nil {
+		if err := app.services.DeleteSession(cookie.Value); err != nil {
+			log.Println(err)
+		}
+
+		cookie.MaxAge = -1
+
+		http.SetCookie(w, cookie)
 	}
-
-	if err := decoder.Decode(&User.Cookie); err != nil {
-		log.Println(err)
-	}
-
-	cookievalue := User.Cookie.Value
-
-	if err := app.services.DeleteSession(cookievalue); err != nil {
-		log.Println(err)
-	}
-
-	User.Cookie.MaxAge = -1
-
-	http.SetCookie(w, User.Cookie)
-
 }

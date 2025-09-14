@@ -113,39 +113,7 @@ func logout(w http.ResponseWriter, r *http.Request) {
 		log.Println("method not allowed")
 		return
 	}
-	// utils.MakeRequestwithCookies(r, w, "POST", "http://localhost:8080/logout", &bytes.Buffer{})
-	cookie, err := r.Cookie("example")
-	if err != nil {
-		log.Println(err)
-	}
-
-	if cookie != nil {
-
-		data, err := json.Marshal(cookie)
-		if err != nil {
-			log.Println(err)
-		}
-		fmt.Println(string(data))
-
-		body := bytes.NewBuffer(data)
-
-		resp, err := http.Post("http://localhost:8080/logout", "application/json; charset=utf-8", body)
-		if err != nil {
-			log.Println(err)
-		}
-		defer resp.Body.Close()
-
-		allcookies := resp.Cookies()
-		for _, c := range allcookies {
-			if c.Name == "example" {
-				cookie = c
-			}
-		}
-
-		http.SetCookie(w, cookie)
-	} else {
-		http.SetCookie(w, nil)
-	}
+	utils.MakeRequestwithCookies(r, w, "POST", "http://localhost:8080/logout", &bytes.Buffer{})
 
 	http.Redirect(w, r, "/", http.StatusFound)
 }
