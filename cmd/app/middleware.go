@@ -13,7 +13,7 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 		cookie, _ := r.Cookie("example")
 
 		var role models.Users
-		refreshCookie := false
+		refreshCookie := ""
 		switch cookie {
 		case nil:
 			role = models.Users{}
@@ -32,7 +32,8 @@ func (app *app) AuthMiddleware(next http.Handler) http.Handler {
 		}
 		ctx := context.WithValue(r.Context(), "user", role)
 
-		if refreshCookie {
+		if refreshCookie != "" {
+			cookie.Value = refreshCookie
 			cookie.MaxAge = 60
 			http.SetCookie(w, cookie)
 		}

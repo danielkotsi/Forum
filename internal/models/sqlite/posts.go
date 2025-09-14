@@ -3,7 +3,6 @@ package sqlite
 import (
 	"database/sql"
 	"errors"
-	"fmt"
 	"forum/internal/models"
 	"github.com/gofrs/uuid"
 	"golang.org/x/crypto/bcrypt"
@@ -204,13 +203,13 @@ func (m *DBservices) ValidateSession(UUID string) (sessionexists bool, err error
 	return false, nil
 }
 
-func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok error, cookievalue bool) {
+func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok error, cookievalue string) {
 
 	query := "SELECT * FROM sessions WHERE cookie = ?;"
 
 	rows, err := m.DB.Query(query, cookie.Value)
 	if err != nil {
-		return user, err, false
+		return user, err, ""
 	}
 	defer rows.Close()
 
@@ -220,23 +219,17 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 	for rows.Next() {
 		if counter > 0 {
 			err = errors.New("Multiple occurences of this cookie")
-			return user, err, false
+			return user, err, ""
 		}
 		counter++
 		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
-			return user, err, false
+			return user, err, ""
 		}
 	}
 
 	if session.UUID == "" {
-		return user, errors.New("The session has no UUID"), false
+		return user, errors.New("Session with this cookie does not exist"), ""
 	}
-
-	//now we have to chech whether the session is on or if it has already expired
-	// hasexpired := session.Expiration.Before(time.Now())
-	// if hasexpired {
-	// 	return user, errors.New("Session has expired"), ""
-	// }
 
 	//here we are going to check whether the session is about to end in order to refresh the token
 	isending := session.Expiration.After(time.Now())                      //must return true if session active
@@ -244,18 +237,19 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 
 	if isending {
 		//now we have to refresh the session and the cookie (prolong it to another hour)
-		cookievalue = true
+		newcookievalue, user, err := m.RefreshSessionandCookie(session, cookie)
+		if err != nil {
+			return user, err, ""
+		}
 
-		return user, nil, cookievalue
-	} else {
-		fmt.Println("session is not ending")
+		return user, nil, newcookievalue
 	}
 
 	query = "SELECT * FROM users WHERE uuid = ?;"
 
 	rows, err = m.DB.Query(query, session.UUID)
 	if err != nil {
-		return user, err, false
+		return user, err, ""
 	}
 	defer rows.Close()
 
@@ -263,60 +257,56 @@ func (m *DBservices) ValidateCookie(cookie *http.Cookie) (user models.Users, ok 
 	for rows.Next() {
 		if counter > 0 {
 			err = errors.New("Multiple occurences of this user")
-			return user, err, false
+			return user, err, ""
 		}
 		counter++
 		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.Role, &user.CreationDate); err != nil {
-			return user, err, false
+			return user, err, ""
 		}
 	}
-	return user, nil, false
+	return user, nil, ""
 }
 
-// func (m *DBservices) RefreshSessionandCookie(session *models.Sessions, cookie *http.Cookie) (err error) {
-//
-// 	m.DeleteSession(cookie.Value)
-//
-// 	//now we have to create a new session with a new cookie and new expiration date
-//
-// 	UniqueId, err := uuid.NewGen().NewV4()
-// 	if err != nil {
-// 		log.Println(err)
-// 		return err
-// 	}
-//
-// 	cookie.Value = UniqueId.String()
-//
-// 	query := "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES (?,?,?,?);"
-//
-// 	duration := 1 * time.Minute
-// 	_, err = m.DB.Exec(query, session.UUID, cookie.Value, time.Now(), time.Now().Add(duration))
-// 	if err != nil {
-// 		return err
-// 	}
-//
-// 	query = "SELECT * FROM sessions WHERE UUID = ?;"
-//
-// 	rows, err := m.DB.Query(query, session.UUID)
-// 	if err != nil {
-// 		log.Println(err)
-// 		return err
-// 	}
-// 	defer rows.Close()
-//
-// 	counter := 0
-//
-// 	for rows.Next() {
-// 		if counter > 0 {
-// 			err = errors.New("Multiple occurences of this cookie")
-// 			log.Println(err)
-// 			return err
-// 		}
-// 		counter++
-// 		if err := rows.Scan(&session.UUID, &session.CookieValue, &session.CreationDate, &session.Expiration); err != nil {
-// 			log.Println(err)
-// 			return err
-// 		}
-// 	}
-// 	return nil
-// }
+func (m *DBservices) RefreshSessionandCookie(session models.Sessions, cookie *http.Cookie) (newcookievalue string, user models.Users, err error) {
+
+	m.DeleteSession(cookie.Value)
+
+	//now we have to create a new session with a new cookie and new expiration date
+
+	UniqueId, err := uuid.NewGen().NewV4()
+	if err != nil {
+		log.Println(err)
+		return "", user, err
+	}
+
+	cookievalue := UniqueId.String()
+
+	query := "INSERT INTO sessions (uuid,cookie,createdAt,expiration) VALUES (?,?,?,?);"
+
+	duration := 16 * time.Minute
+	_, err = m.DB.Exec(query, session.UUID, cookievalue, time.Now(), time.Now().Add(duration))
+	if err != nil {
+		return "", user, err
+	}
+
+	query = "SELECT * FROM users WHERE uuid = ?;"
+
+	rows, err := m.DB.Query(query, session.UUID)
+	if err != nil {
+		return "", user, err
+	}
+	defer rows.Close()
+
+	counter := 0
+	for rows.Next() {
+		if counter > 0 {
+			err = errors.New("Multiple occurences of this user")
+			return "", user, err
+		}
+		counter++
+		if err := rows.Scan(&user.UUID, &user.Mail, &user.Username, &user.Password, &user.Role, &user.CreationDate); err != nil {
+			return "", user, err
+		}
+	}
+	return cookievalue, user, nil
+}
