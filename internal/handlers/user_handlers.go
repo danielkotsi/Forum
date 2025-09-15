@@ -1,0 +1,38 @@
+package handlers
+
+import (
+	"encoding/json"
+	"forum/internal/services"
+	"forum/internal/utils"
+	"log"
+	"net/http"
+)
+
+type UserHandler struct {
+	UserService *services.UserService
+}
+
+func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusBadRequest)
+		return
+	}
+
+	decoder := json.NewDecoder(r.Body)
+	var newUser struct {
+		Mail     string `json:"mail"`
+		Username string `json:"username"`
+		Password string `json:"password"`
+		Role     string `json:"role"`
+	}
+	if err := decoder.Decode(&newUser); err != nil {
+		log.Println(err)
+	}
+
+	if err := h.UserService.Register(r.Context(), newUser.Mail, newUser.Username, newUser.Password, newUser.Role); err != nil {
+		http.Error(w, err.Error(), 500)
+		return
+	}
+
+	utils.JsonResponse(w, "User created", 200)
+}

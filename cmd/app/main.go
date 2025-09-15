@@ -2,36 +2,28 @@ package main
 
 import (
 	"database/sql"
-	"forum/internal/models/sqlite"
 	"log"
 	"net/http"
+
+	"forum/internal/app"
 
 	_ "github.com/mattn/go-sqlite3"
 )
 
-type app struct {
-	services *sqlite.DBservices
-}
-
 func main() {
-
-	database, err := sql.Open("sqlite3", "../../forum.db")
+	db, err := sql.Open("sqlite3", "./forum.db")
 	if err != nil {
-		log.Println("Error opening the database")
+		log.Fatal(err)
 	}
+	defer db.Close()
 
-	app := app{
-		services: &sqlite.DBservices{
-			DB: database,
-		},
-	}
+	handler := app.New(db)
 
-	server := http.Server{
+	server := &http.Server{
 		Addr:    ":8080",
-		Handler: app.AuthMiddleware(app.routes()),
+		Handler: handler,
 	}
 
-	log.Println("Listening on port :8080")
-	server.ListenAndServe()
-
+	log.Println("Listening on :8080")
+	log.Fatal(server.ListenAndServe())
 }
