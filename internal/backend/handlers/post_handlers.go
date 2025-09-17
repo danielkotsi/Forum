@@ -2,8 +2,8 @@ package handlers
 
 import (
 	"encoding/json"
-	"forum/internal/models"
-	"forum/internal/services"
+	"forum/internal/backend/models"
+	"forum/internal/backend/services"
 	"forum/internal/utils"
 	"log"
 	"net/http"
@@ -15,13 +15,13 @@ type PostHandler struct {
 
 func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request, user models.User) {
 	if r.Method != http.MethodGet {
-		utils.JsonResponse(w, "Method not allowed", http.StatusBadRequest)
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
 	allPosts, err := h.PostService.List(r.Context())
 	if err != nil {
-		http.Error(w, err.Error(), 500)
+		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -40,7 +40,7 @@ func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request, user model
 
 func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		utils.JsonResponse(w, "Method not allowed", http.StatusBadRequest)
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -54,7 +54,7 @@ func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := h.PostService.Create(r.Context(), posty.Username, posty.Content); err != nil {
-		http.Error(w, err.Error(), 500)
+		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	utils.JsonResponse(w, "Post created", 200)

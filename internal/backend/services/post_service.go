@@ -3,8 +3,8 @@ package services
 
 import (
 	"context"
-	"forum/internal/models"
-	"forum/internal/repository"
+	"forum/internal/backend/models"
+	"forum/internal/backend/repository"
 	"time"
 )
 

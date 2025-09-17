@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"forum/internal/models"
-	"forum/internal/repository"
+	"forum/internal/backend/models"
+	"forum/internal/backend/repository"
 
 	"github.com/gofrs/uuid"
 	"golang.org/x/crypto/bcrypt"

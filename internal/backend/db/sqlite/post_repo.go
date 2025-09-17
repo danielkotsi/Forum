@@ -5,7 +5,7 @@ import (
 	"context"
 	"database/sql"
 
-	"forum/internal/models"
+	"forum/internal/backend/models"
 )
 
 type PostRepo struct{ DB *sql.DB }

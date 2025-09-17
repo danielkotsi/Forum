@@ -3,7 +3,7 @@ package repository
 
 import (
 	"context"
-	"forum/internal/models"
+	"forum/internal/backend/models"
 )
 
 type PostRepository interface {

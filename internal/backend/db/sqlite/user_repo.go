@@ -5,7 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"forum/internal/models"
+	"forum/internal/backend/models"
 )
 
 type UserRepo struct{ DB *sql.DB }
@@ -39,4 +39,16 @@ func (r *UserRepo) FindByUUID(ctx context.Context, uuid string) (models.User, er
 		return models.User{}, errors.New("not found")
 	}
 	return u, err
+}
+
+func (r *UserRepo) DeleteByUUID(ctx context.Context, uuid string) error {
+	const q = `DELETE FROM users WHERE uuid = ?;`
+	_, err := r.DB.ExecContext(ctx, q, uuid)
+	return err
+}
+
+func (r *UserRepo) Update(ctx context.Context, u models.User) error {
+	const q = `UPDATE users SET mail = ?, username = ?, password = ?, type = ?, createdAt = ? WHERE uuid = ?;`
+	_, err := r.DB.ExecContext(ctx, q, u.Mail, u.Username, u.Password, u.Role, u.CreationDate, u.UUID)
+	return err
 }

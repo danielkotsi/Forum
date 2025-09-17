@@ -6,11 +6,16 @@ import (
 	"net/http"
 	"time"
 
-	"forum/internal/db/sqlite"
-	"forum/internal/handlers"
-	"forum/internal/middleware"
-	"forum/internal/routes"
-	"forum/internal/services"
+	"forum/internal/backend/db/sqlite"
+	"forum/internal/backend/handlers"
+	"forum/internal/backend/middleware"
+	"forum/internal/backend/routes"
+	"forum/internal/backend/services"
+)
+
+const (
+	idleTTL     = 30 * time.Minute
+	absoluteTTL = 24 * time.Hour
 )
 
 func New(db *sql.DB) http.Handler {
@@ -22,7 +27,7 @@ func New(db *sql.DB) http.Handler {
 	// Services
 	postService := services.NewPostService(postRepo)
 	userService := services.NewUserService(userRepo)
-	sessionService := services.NewSessionService(sessionRepo, userRepo, 15*time.Minute)
+	sessionService := services.NewSessionService(sessionRepo, userRepo, idleTTL, absoluteTTL)
 
 	// Handlers
 	postHandler := &handlers.PostHandler{PostService: postService}

@@ -6,24 +6,30 @@ import (
 	"net/http"
 )
 
-// func JsonResponse(w http.ResponseWriter, str string, status int) {
-//
-// 	jsondata, err := json.Marshal(str)
-// 	if err != nil {
-// 		log.Println(err)
-// 	}
-// 	w.Header().Set("Content-Type", "application/json")
-// 	w.WriteHeader(status)
-// 	w.Write(jsondata)
-// }
-
-func JsonResponse(w http.ResponseWriter, postresponse any, status int) {
-
-	jsondata, err := json.Marshal(postresponse)
-	if err != nil {
-		log.Println(err)
-	}
+// JsonResponse sends a JSON response with the given data and status code
+// This utility function standardizes JSON responses across all handlers
+func JsonResponse(w http.ResponseWriter, data any, status int) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write(jsondata)
+
+	jsonData, err := json.Marshal(data)
+	if err != nil {
+		log.Printf("Failed to marshal JSON response: %v", err)
+		// Fallback to a simple error response
+		http.Error(w, `{"error":"Internal server error"}`, http.StatusInternalServerError)
+		return
+	}
+
+	if _, err := w.Write(jsonData); err != nil {
+		log.Printf("Failed to write JSON response: %v", err)
+	}
+}
+
+// ErrorResponse sends a standardized JSON error response
+// This ensures consistent error format across the API
+func ErrorResponse(w http.ResponseWriter, message string, status int) {
+	response := map[string]string{
+		"error": message,
+	}
+	JsonResponse(w, response, status)
 }

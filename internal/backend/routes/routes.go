@@ -3,9 +3,9 @@ package routes
 import (
 	"net/http"
 
-	"forum/internal/handlers"
-	"forum/internal/middleware"
-	"forum/internal/models"
+	"forum/internal/backend/handlers"
+	"forum/internal/backend/middleware"
+	"forum/internal/backend/models"
 )
 
 type Router struct {

@@ -3,10 +3,13 @@ package repository
 
 import (
 	"context"
-	"forum/internal/models"
+	"forum/internal/backend/models"
 )
 
 type UserRepository interface {
 	FindByUsername(ctx context.Context, username string) (models.User, error)
+	FindByUUID(ctx context.Context, uuid string) (models.User, error)
 	Create(ctx context.Context, u models.User) error
+	DeleteByUUID(ctx context.Context, uuid string) error
+	Update(ctx context.Context, u models.User) error
 }

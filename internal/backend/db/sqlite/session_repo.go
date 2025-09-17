@@ -5,7 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"forum/internal/models"
+	"forum/internal/backend/models"
 )
 
 type SessionRepo struct{ DB *sql.DB }

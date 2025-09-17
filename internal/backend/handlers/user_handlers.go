@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
-	"forum/internal/services"
+	"forum/internal/backend/services"
 	"forum/internal/utils"
 	"log"
 	"net/http"
@@ -14,7 +14,7 @@ type UserHandler struct {
 
 func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		utils.JsonResponse(w, "Method not allowed", http.StatusBadRequest)
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -30,7 +30,7 @@ func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := h.UserService.Register(r.Context(), newUser.Mail, newUser.Username, newUser.Password, newUser.Role); err != nil {
-		http.Error(w, err.Error(), 500)
+		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 

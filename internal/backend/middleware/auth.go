@@ -2,8 +2,8 @@ package middleware
 
 import (
 	"context"
-	"forum/internal/models"
-	"forum/internal/services"
+	"forum/internal/backend/models"
+	"forum/internal/backend/services"
 	"log"
 	"net/http"
 )

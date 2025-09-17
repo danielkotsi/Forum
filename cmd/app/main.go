@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 
-	"forum/internal/app"
+	"forum/internal/backend/app"
 
 	_ "github.com/mattn/go-sqlite3"
 )
