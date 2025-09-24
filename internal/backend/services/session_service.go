@@ -4,7 +4,6 @@ package services
 import (
 	"context"
 	"errors"
-	"fmt"
 	"time"
 
 	"forum/internal/backend/models"
@@ -28,7 +27,6 @@ func (s *SessionService) CreateOrGet(ctx context.Context, userUUID string) (stri
 	if sess, err := s.sessions.FindByUUID(ctx, userUUID); err == nil && sess.UUID != "" {
 		// Return existing cookie value if still valid (both idle and absolute expiration)
 		now := time.Now()
-		fmt.Println("you are right there", sess.AbsoluteExpiration)
 		if now.Before(sess.Expiration) && now.Before(sess.AbsoluteExpiration) {
 			return sess.CookieValue, nil
 		}
@@ -60,7 +58,6 @@ func (s *SessionService) ValidateAndMaybeRefresh(ctx context.Context, cookie str
 	now := time.Now()
 
 	// Check absolute expiration first - cannot be extended
-	fmt.Println("hello", sess)
 	if now.After(sess.AbsoluteExpiration) {
 		_ = s.sessions.DeleteByCookie(ctx, cookie)
 		return models.User{}, "", errors.New("session has reached absolute expiration limit")

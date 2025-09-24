@@ -1,13 +1,18 @@
-package frontend
+package handlers
 
 import (
 	"bytes"
 	"encoding/json"
+	"forum/internal/frontend/repositories"
 	"log"
 	"net/http"
 )
 
-func (a *App) PostStorePost(w http.ResponseWriter, r *http.Request) {
+type PostHandlers struct {
+	FrontEndService *front_end_repo.FrontEndRepo
+}
+
+func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -21,7 +26,7 @@ func (a *App) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	payload.Content = r.FormValue("content")
 
 	data, _ := json.Marshal(payload)
-	resp, err := a.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
 	if err == nil {
 		resp.Body.Close()
 	}
@@ -29,7 +34,7 @@ func (a *App) PostStorePost(w http.ResponseWriter, r *http.Request) {
 }
 
 // internal/frontend/posthandlers.go
-func (a *App) PostLogin(w http.ResponseWriter, r *http.Request) {
+func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -45,7 +50,7 @@ func (a *App) PostLogin(w http.ResponseWriter, r *http.Request) {
 	// Set Content-Type for JSON
 	r.Header.Set("Content-Type", "application/json")
 
-	resp, err := a.Do(r, w, "POST", "/login", bytes.NewBuffer(data))
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/login", bytes.NewBuffer(data))
 	if err != nil {
 		// Only real transport errors should land here
 		log.Println("login proxy transport error:", err)
@@ -64,7 +69,7 @@ func (a *App) PostLogin(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-func (a *App) PostSignUp(w http.ResponseWriter, r *http.Request) {
+func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -82,19 +87,19 @@ func (a *App) PostSignUp(w http.ResponseWriter, r *http.Request) {
 	payload.Role = "user"
 
 	data, _ := json.Marshal(payload)
-	resp, err := a.Do(r, w, "POST", "/sign-up", bytes.NewBuffer(data))
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/sign-up", bytes.NewBuffer(data))
 	if err == nil {
 		resp.Body.Close()
 	}
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-func (a *App) PostLogout(w http.ResponseWriter, r *http.Request) {
+func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
 	}
-	resp, err := a.Do(r, w, "POST", "/logout", &bytes.Buffer{})
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/logout", &bytes.Buffer{})
 	if err == nil {
 		resp.Body.Close()
 	}

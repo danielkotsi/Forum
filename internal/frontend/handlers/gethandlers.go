@@ -3,7 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"forum/internal/backend/models"
-	"forum/internal/frontend2/repositories"
+	"forum/internal/frontend/repositories"
 	"io"
 	"log"
 	"net/http"

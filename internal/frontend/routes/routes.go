@@ -1,0 +1,28 @@
+package routes
+
+import (
+	"forum/internal/frontend/handlers"
+	"forum/internal/frontend/middleware"
+	"net/http"
+)
+
+type Router struct {
+	PostHandlers           *handlers.PostHandlers
+	GetHandlers            *handlers.GetHandlers
+	RateLimitingMiddleware *middleware.IPRateLimiter
+}
+
+func (router *Router) Setup() http.Handler {
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /", router.GetHandlers.GetHome)
+	mux.HandleFunc("GET /login", router.GetHandlers.GetLoginPage)
+	mux.HandleFunc("POST /login", router.PostHandlers.PostLogin)
+	mux.HandleFunc("GET /signup", router.GetHandlers.GetSignUpPage)
+	mux.HandleFunc("POST /signup", router.PostHandlers.PostSignUp)
+	mux.HandleFunc("GET /userHome", router.GetHandlers.GetUserHome)
+	mux.HandleFunc("GET /create-post", router.GetHandlers.GetCreatePost)
+	mux.HandleFunc("POST /create-post", router.PostHandlers.PostStorePost)
+	mux.HandleFunc("POST /logout", router.PostHandlers.PostLogout)
+	return router.RateLimitingMiddleware.Handler(mux)
+}

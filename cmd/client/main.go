@@ -2,39 +2,24 @@ package main
 
 import (
 	"crypto/tls"
-	"html/template"
+	"forum/internal/frontend/app"
 	"log"
 	"net/http"
 	"time"
-
-	"forum/internal/frontend"
-	"forum/internal/middleware"
 )
 
 func main() {
+	// Frontend app
+	handler, CONFIG := app.New()
+
 	// TLS
-	cert, err := tls.LoadX509KeyPair("../../certification/server.crt", "../../certification/server.key")
+	cert, err := tls.LoadX509KeyPair(CONFIG.Tls.Certification, CONFIG.Tls.Key)
 	if err != nil {
 		log.Fatalf("failed to load cert/key: %v", err)
 	}
 	tlsCfg := &tls.Config{Certificates: []tls.Certificate{cert}}
 
-	// Templates
-	tmpl := template.Must(template.ParseGlob("../../assets/templates/*.page.html"))
-
-	// Frontend app
-	app := frontend.New("http://localhost:8080", tmpl)
-
 	// Routes
-	mux := app.Routes()
-
-	// Rate limiter middleware (moved to internal/middleware)
-	rl := middleware.NewIPRateLimiter(middleware.IPRateLimiterConfig{
-		RequestsPerMinute: 100,
-		Burst:             100,
-		TrustProxy:        true, // set false if not behind a proxy
-	})
-	handler := rl.Middleware(mux)
 
 	srv := &http.Server{
 		Addr:         ":3000",

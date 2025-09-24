@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"forum/internal/backend/models"
 	"log"
 )
@@ -38,7 +37,6 @@ func (r *SessionRepo) FindByUUID(ctx context.Context, uuid string) (models.Sessi
 
 func (r *SessionRepo) Create(ctx context.Context, s models.Session) error {
 	const q = `INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES(?,?,?,?,?);`
-	fmt.Println(s.Expiration, s.AbsoluteExpiration)
 	_, err := r.DB.ExecContext(ctx, q, s.UUID, s.CookieValue, s.CreationDate, s.Expiration, s.AbsoluteExpiration)
 	if err != nil {
 		log.Println("error in session_repo Create", err)
