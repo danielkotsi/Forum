@@ -11,14 +11,15 @@ import (
 	"forum/internal/backend/middleware"
 	"forum/internal/backend/routes"
 	"forum/internal/backend/services"
+	"forum/internal/utils"
 )
 
-const (
-	idleTTL     = 30 * time.Minute
-	absoluteTTL = 24 * time.Hour
-)
+func New() (http.Handler, *sql.DB) {
+	CONFIG := utils.DecodeConf()
+	db := sqlite.NewDatabase(&CONFIG)
 
-func New(db *sql.DB) http.Handler {
+	idleTTL := time.Duration(time.Minute) * time.Duration(CONFIG.Durations.IdleTTL)
+	absoluteTTL := time.Duration(time.Hour) * time.Duration(CONFIG.Durations.AbsoluteTTL)
 	// Repos
 	postRepo := sqlite.NewPostRepo(db)
 	userRepo := sqlite.NewUserRepo(db)
@@ -35,10 +36,11 @@ func New(db *sql.DB) http.Handler {
 	sessionHandler := &handlers.SessionHandler{
 		SessionService: sessionService,
 		UserService:    userService,
+		Config:         &CONFIG,
 	}
 
 	// Middleware
-	authMW := &middleware.AuthMiddleware{SessionService: sessionService}
+	authMW := &middleware.AuthMiddleware{SessionService: sessionService, Config: &CONFIG}
 
 	// Router
 	router := &routes.Router{
@@ -48,5 +50,5 @@ func New(db *sql.DB) http.Handler {
 		AuthMiddleware: authMW,
 	}
 
-	return router.Setup()
+	return router.Setup(), db
 }

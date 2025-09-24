@@ -1,0 +1,19 @@
+{
+	"tls": {
+		"CERTIFICATION": "../../certification/server.crt",
+		"KEY": "../../certification/server.key"
+	},
+	"API": {
+		"API_KEY": "this_is_our_forum_and_it_very_awesome",
+		"HEADER_FORMAT": "FORUM_BACKEND"
+	},
+	"Durations": {
+		"IdleSessionExpiration": 30,
+		"AbsoluteSessionExpiration": 1,
+		"DBCleanUpRate": 24,
+		"RateLimit": 100.0,
+		"RateLimiterRefreshRate": 10
+	},
+	"CookieName": "example",
+	"HandlersTimeout": 4
+}

@@ -12,6 +12,7 @@ import (
 type SessionHandler struct {
 	SessionService *services.SessionService
 	UserService    *services.UserService
+	Config         *models.Config
 }
 
 func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
@@ -46,7 +47,7 @@ func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
 	log.Printf("Session created successfully for user %s, cookie: %s", user.Username, cookieValue)
 
 	http.SetCookie(w, &http.Cookie{
-		Name:     "example",
+		Name:     h.Config.CookieName,
 		Value:    cookieValue,
 		Path:     "/",
 		HttpOnly: true,

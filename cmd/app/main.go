@@ -1,7 +1,6 @@
 package main
 
 import (
-	"database/sql"
 	"log"
 	"net/http"
 
@@ -11,13 +10,8 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("sqlite3", "../../forum.db")
-	if err != nil {
-		log.Fatal(err)
-	}
+	handler, db := app.New()
 	defer db.Close()
-
-	handler := app.New(db)
 
 	server := &http.Server{
 		Addr:    ":8080",

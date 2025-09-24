@@ -21,6 +21,7 @@ func (r *Router) Setup() http.Handler {
 	// Posts
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, req *http.Request) {
 		user := req.Context().Value("user") // assert to models.User in handler
+		//why do we do this assertion? Doesn't this assertion happen after the middleware if we do it like this?
 		r.PostHandler.GetHome(w, req, user.(models.User))
 	})
 	mux.HandleFunc("POST /store-post", r.PostHandler.StorePost)

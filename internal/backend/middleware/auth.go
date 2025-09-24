@@ -10,12 +10,13 @@ import (
 
 type AuthMiddleware struct {
 	SessionService *services.SessionService
+	Config         *models.Config
 }
 
 // Middleware wrapper
 func (m *AuthMiddleware) Handler(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		cookie, _ := r.Cookie("example")
+		cookie, _ := r.Cookie(m.Config.CookieName)
 
 		var role models.User
 		refreshCookie := ""

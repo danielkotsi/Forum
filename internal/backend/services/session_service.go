@@ -28,6 +28,7 @@ func (s *SessionService) CreateOrGet(ctx context.Context, userUUID string) (stri
 	if sess, err := s.sessions.FindByUUID(ctx, userUUID); err == nil && sess.UUID != "" {
 		// Return existing cookie value if still valid (both idle and absolute expiration)
 		now := time.Now()
+		fmt.Println("you are right there", sess.AbsoluteExpiration)
 		if now.Before(sess.Expiration) && now.Before(sess.AbsoluteExpiration) {
 			return sess.CookieValue, nil
 		}
@@ -35,19 +36,19 @@ func (s *SessionService) CreateOrGet(ctx context.Context, userUUID string) (stri
 		_ = s.sessions.DeleteByCookie(ctx, sess.CookieValue)
 	}
 	id, _ := uuid.NewV4()
-	cv := id.String()
+	cookieValue := id.String()
 	now := time.Now()
-	ns := models.Session{
+	newSession := models.Session{
 		UUID:               userUUID,
-		CookieValue:        cv,
+		CookieValue:        cookieValue,
 		CreationDate:       now,
 		Expiration:         now.Add(s.IdleTTL),
 		AbsoluteExpiration: now.Add(s.AbsoluteTTL),
 	}
-	if err := s.sessions.Create(ctx, ns); err != nil {
+	if err := s.sessions.Create(ctx, newSession); err != nil {
 		return "", err
 	}
-	return cv, nil
+	return cookieValue, nil
 }
 
 func (s *SessionService) ValidateAndMaybeRefresh(ctx context.Context, cookie string) (models.User, string, error) {
@@ -60,7 +61,7 @@ func (s *SessionService) ValidateAndMaybeRefresh(ctx context.Context, cookie str
 
 	// Check absolute expiration first - cannot be extended
 	fmt.Println("hello", sess)
-	if now.After(sess.Expiration) {
+	if now.After(sess.AbsoluteExpiration) {
 		_ = s.sessions.DeleteByCookie(ctx, cookie)
 		return models.User{}, "", errors.New("session has reached absolute expiration limit")
 	}
