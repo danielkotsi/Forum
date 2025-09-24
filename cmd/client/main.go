@@ -13,14 +13,14 @@ import (
 
 func main() {
 	// TLS
-	cert, err := tls.LoadX509KeyPair("certification/server.crt", "certification/server.key")
+	cert, err := tls.LoadX509KeyPair("../../certification/server.crt", "../../certification/server.key")
 	if err != nil {
 		log.Fatalf("failed to load cert/key: %v", err)
 	}
 	tlsCfg := &tls.Config{Certificates: []tls.Certificate{cert}}
 
 	// Templates
-	tmpl := template.Must(template.ParseGlob("assets/templates/*.page.html"))
+	tmpl := template.Must(template.ParseGlob("../../assets/templates/*.page.html"))
 
 	// Frontend app
 	app := frontend.New("http://localhost:8080", tmpl)
