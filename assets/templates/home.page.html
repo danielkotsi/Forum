@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+    <script>
+      function confirmLogout() {
+        if (confirm("Are you sure you want to logout?")) {
+          document.getElementById('logoutForm').submit();
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Hidden logout form -->
+    <form id="logoutForm" action="/logout" method="POST" style="display: none;">
+    </form>
+    
+    <!-- Check if user is signed in by comparing username -->
+    {{if eq .Homeresponse.Username "guest"}}
+      <!-- Show login/signup for guests -->
+      <div>
+        <p>Welcome, Guest!</p>
+        <button><a href="/signup">Sign Up</a></button>
+        <button><a href="/login">Login</a></button>
+      </div>
+    {{else}}
+      <!-- Show user-specific content for signed-in users -->
+      <div>
+        <p>Welcome back, {{.Homeresponse.Username}}!</p>
+        <button><a href="/create-post">Create Post</a></button>
+        <button onclick="confirmLogout()">Logout</button>
+      </div>
+    {{end}}
+
+    <h2>{{.Homeresponse.Category}}</h2>
+    {{ range .Homeresponse.Posts }}
+    <article>
+      <h2>{{.Title}}</h2>
+      <time datetime="{{.CreationDate}}">{{.CreationDate}}</time>
+      <div>
+	{{.Content}}
+      </div>
+    </article>
+    {{end}}
+  </body>
+</html>
