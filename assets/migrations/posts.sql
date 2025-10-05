@@ -4,15 +4,26 @@ DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS sessions;
 
 
-
-CREATE TABLE posts(
-id INTEGER PRIMARY KEY AUTOINCREMENT,
-title VARCHAR(255) NOT NULL,
-content TEXT NOT NULL,
-createdAt DATETIME NOT NULL
+CREATE TABLE IF NOT EXISTS categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    user_uuid TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE
+);
 
+CREATE TABLE IF NOT EXISTS post_categories (
+    post_id INTEGER NOT NULL,
+    category_id INTEGER NOT NULL,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
+);
 
 
 CREATE TABLE users(
@@ -33,16 +44,39 @@ expiration DATETIME NOT NULL,
 absoluteExpiration DATETIME NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS comments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    content TEXT NOT NULL,
+    user_uuid TEXT NOT NULL,
+    post_id INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS reactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_uuid TEXT NOT NULL,
+    post_id INTEGER,
+    comment_id INTEGER,
+    type TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (comment_id) REFERENCES comments (id) ON DELETE CASCADE,
+    CHECK ((post_id IS NOT NULL AND comment_id IS NULL) OR (post_id IS NULL AND comment_id IS NOT NULL))
+);
+
 
 
 INSERT INTO posts
-  (title, content, createdAt)
+  (title, content, user_uuid, created_at)
 VALUES
-  ('Blue Train', 'there was a blue train ', '04-05-2025'),
-  ('Blue Train', 'there was a blue train ', '04-05-2025'),
-  ('Blue Train', 'there was a blue train ', '04-05-2025'),
-  ('Blue Train', 'there was a blue train ', '04-05-2025'),
-  ('Blue Train', 'there was a blue train ', '04-05-2025'),
-  ('Blue Train', 'there was a blue train ', '04-05-2025');
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025'),
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025'),
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025'),
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025'),
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025'),
+  ('Blue Train', 'there was a blue train ', '234123@#$%73546', '4-05-2025');
 
 
