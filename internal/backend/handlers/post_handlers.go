@@ -19,7 +19,7 @@ func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request, user model
 		return
 	}
 
-	allPosts, err := h.PostService.List(r.Context())
+	allPosts, err := h.PostService.List(r.Context(), r)
 	if err != nil {
 		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return

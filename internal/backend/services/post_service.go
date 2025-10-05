@@ -5,6 +5,8 @@ import (
 	"context"
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
+	"forum/internal/utils"
+	"net/http"
 	"time"
 )
 
@@ -14,8 +16,9 @@ type PostService struct {
 
 func NewPostService(pr repository.PostRepository) *PostService { return &PostService{posts: pr} }
 
-func (s *PostService) List(ctx context.Context) ([]models.Post, error) {
-	return s.posts.List(ctx)
+func (s *PostService) List(ctx context.Context, r *http.Request) ([]models.Post, error) {
+	postCategories := utils.FindParamsFromURL(r, "category")
+	return s.posts.ListByCategory(ctx, postCategories)
 }
 
 func (s *PostService) Create(ctx context.Context, title, content string) error {

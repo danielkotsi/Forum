@@ -7,6 +7,6 @@ import (
 )
 
 type PostRepository interface {
-	List(ctx context.Context) ([]models.Post, error)
+	ListByCategory(ctx context.Context, postCategories []string) ([]models.Post, error)
 	Create(ctx context.Context, title, content string, createdAt int64) error
 }

@@ -4,6 +4,7 @@ package sqlite
 import (
 	"context"
 	"database/sql"
+	"strings"
 
 	"forum/internal/backend/models"
 )
@@ -12,8 +13,18 @@ type PostRepo struct{ DB *sql.DB }
 
 func NewPostRepo(db *sql.DB) *PostRepo { return &PostRepo{DB: db} }
 
-func (r *PostRepo) List(ctx context.Context) ([]models.Post, error) {
-	const q = `SELECT id, title, content, user_uuid, created_at FROM posts;` // avoid SELECT *
+func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) ([]models.Post, error) {
+	q := `SELECT id, title, content, user_uuid, created_at FROM posts;` // avoid SELECT *
+
+	if postCategories != nil {
+		q = "select distinct posts.* from posts join post_categories on posts.id==post_categories.post_id join categories on category_id==categories.id where "
+
+		for i, category := range postCategories {
+			postCategories[i] = "name==" + "'" + category + "'"
+		}
+		toaddinquery := strings.Join(postCategories, " or ")
+		q += toaddinquery
+	}
 	rows, err := r.DB.QueryContext(ctx, q)
 	if err != nil {
 		return nil, err
@@ -41,6 +52,26 @@ func (r *PostRepo) Create(ctx context.Context, title, content string, createdAt 
 }
 
 func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
+
+	err := r.FindPostNumofComments(ctx, p)
+	if err != nil {
+		return err
+	}
+	err = r.FindPostNumofLikes(ctx, p)
+	if err != nil {
+		return err
+	}
+	err = r.FindPostCategories(ctx, p)
+	if err != nil {
+		return err
+	}
+	err = r.FindPostCreator(ctx, p)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+func (r *PostRepo) FindPostNumofComments(ctx context.Context, p *models.Post) error {
 	query := "select count(*) from comments where post_id==?;"
 
 	rows, err := r.DB.QueryContext(ctx, query, p.ID)
@@ -54,10 +85,13 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 			return err
 		}
 	}
+	return nil
+}
 
-	query = "select count(*) from reactions where post_id==?;"
+func (r *PostRepo) FindPostNumofLikes(ctx context.Context, p *models.Post) error {
+	query := "select count(*) from reactions where post_id==?;"
 
-	rows, err = r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -68,10 +102,13 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 			return err
 		}
 	}
+	return nil
+}
 
-	query = "select distinct categories.name from categories join post_categories on categories.id==post_categories.category_id join posts on post_categories.post_id==posts.id where posts.id==?;"
+func (r *PostRepo) FindPostCategories(ctx context.Context, p *models.Post) error {
+	query := "select distinct categories.name from categories join post_categories on categories.id==post_categories.category_id join posts on post_categories.post_id==posts.id where posts.id==?;"
 
-	rows, err = r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -84,9 +121,12 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 		}
 		p.Categories = append(p.Categories, category)
 	}
+	return nil
+}
 
-	query = "select users.username from users where uuid=?"
-	rows, err = r.DB.QueryContext(ctx, query, p.User_UUID)
+func (r *PostRepo) FindPostCreator(ctx context.Context, p *models.Post) error {
+	query := "select users.username from users where uuid=?"
+	rows, err := r.DB.QueryContext(ctx, query, p.User_UUID)
 	if err != nil {
 		return err
 	}
