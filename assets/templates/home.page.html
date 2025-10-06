@@ -38,9 +38,21 @@
     {{ range .Homeresponse.Posts }}
     <article>
       <h2>{{.Title}}</h2>
-      <time datetime="{{.CreationDate}}">{{.CreationDate}}</time>
       <div>
 	{{.Content}}
+      </div>
+      <time datetime="{{.CreationDate}}">{{.CreationDate}}</time>
+      <div>
+	"creator:{{.User_UUID}}"
+      </div>
+      <div>
+	{{.Categories}}
+      </div>
+      <div>
+	{{.NumberOfLikes}}
+      </div>
+      <div>
+	{{.NumberOfComments}}
       </div>
     </article>
     {{end}}

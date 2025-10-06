@@ -5,6 +5,7 @@ import (
 	"strings"
 )
 
+// to do: Add error handling for badrequest and other statuses
 func FindParamsFromURL(r *http.Request, whichparams string) (params []string) {
 
 	urlparams := r.URL.Query().Get(whichparams)

@@ -5,7 +5,6 @@ import (
 
 	"forum/internal/backend/handlers"
 	"forum/internal/backend/middleware"
-	"forum/internal/backend/models"
 )
 
 type Router struct {
@@ -19,11 +18,7 @@ func (r *Router) Setup() http.Handler {
 	mux := http.NewServeMux()
 
 	// Posts
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, req *http.Request) {
-		user := req.Context().Value("user") // assert to models.User in handler
-		//why do we do this assertion? Doesn't this assertion happen after the middleware if we do it like this?
-		r.PostHandler.GetHome(w, req, user.(models.User))
-	})
+	mux.HandleFunc("GET /", r.PostHandler.GetHome)
 	mux.HandleFunc("POST /store-post", r.PostHandler.StorePost)
 
 	// Users

@@ -45,9 +45,9 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	return out, rows.Err()
 }
 
-func (r *PostRepo) Create(ctx context.Context, title, content string, createdAt int64) error {
-	const q = `INSERT INTO posts(title, content, createdAt) VALUES(?, ?, datetime(?, 'unixepoch'));`
-	_, err := r.DB.ExecContext(ctx, q, title, content, createdAt)
+func (r *PostRepo) Create(ctx context.Context, title, content, user_uuid string, createdAt int64) error {
+	const q = `INSERT INTO posts(title, content, user_uuid,created_at) VALUES(?, ?,?, datetime(?, 'unixepoch'));`
+	_, err := r.DB.ExecContext(ctx, q, title, content, user_uuid, createdAt)
 	return err
 }
 

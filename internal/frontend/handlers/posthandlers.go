@@ -3,6 +3,7 @@ package handlers
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"forum/internal/frontend/repositories"
 	"log"
 	"net/http"
@@ -18,14 +19,21 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var payload struct {
-		Username string `json:"username"`
-		Content  string `json:"content"`
+	if err := r.ParseForm(); err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("could not parse form"))
 	}
-	payload.Username = "Daniel" // TODO: replace with logged-in user
-	payload.Content = r.FormValue("content")
+	var postFormValues struct {
+		Title      string   `json:"title"`
+		Content    string   `json:"content"`
+		Categories []string `json:"categories"`
+	}
+	postFormValues.Title = r.Form["title"][0]
+	postFormValues.Content = r.Form["content"][0]
+	postFormValues.Categories = r.Form["categories"]
+	fmt.Println(postFormValues.Categories)
 
-	data, _ := json.Marshal(payload)
+	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
 	if err == nil {
 		resp.Body.Close()
