@@ -25,15 +25,11 @@ func (s *PostService) List(ctx context.Context, r *http.Request) ([]models.Post,
 
 func (s *PostService) Create(ctx context.Context, r *http.Request, user models.User) error {
 	decoder := json.NewDecoder(r.Body)
-	var PostInfo struct {
-		Title      string
-		Content    string
-		Categories []string
-	}
-	if err := decoder.Decode(&PostInfo); err != nil {
+	var postInfo models.PostInfo
+	if err := decoder.Decode(&postInfo); err != nil {
 		return err
 	}
 
-	fmt.Println(PostInfo.Categories)
-	return s.posts.Create(ctx, PostInfo.Title, PostInfo.Content, user.UUID, time.Now().Unix())
+	fmt.Println(postInfo.Categories)
+	return s.posts.Create(ctx, &postInfo, user.UUID, time.Now().Unix())
 }

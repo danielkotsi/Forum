@@ -3,7 +3,7 @@ package models
 import "time"
 
 type Post struct {
-	ID               int
+	ID               string
 	Title            string
 	Content          string
 	User_UUID        string
@@ -21,4 +21,10 @@ type Comment struct {
 	User_UUID    string
 	Post_id      string
 	CreationDate time.Time
+}
+
+type PostInfo struct {
+	Title      string
+	Content    string
+	Categories []string
 }

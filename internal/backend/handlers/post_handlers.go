@@ -22,6 +22,7 @@ func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request) {
 
 	allPosts, err := h.PostService.List(r.Context(), r)
 	if err != nil {
+		log.Println(err)
 		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

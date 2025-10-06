@@ -4,9 +4,11 @@ package sqlite
 import (
 	"context"
 	"database/sql"
-	"strings"
-
 	"forum/internal/backend/models"
+	"forum/internal/utils"
+	"log"
+
+	"github.com/gofrs/uuid"
 )
 
 type PostRepo struct{ DB *sql.DB }
@@ -19,11 +21,7 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	if postCategories != nil {
 		q = "select distinct posts.* from posts join post_categories on posts.id==post_categories.post_id join categories on category_id==categories.id where "
 
-		for i, category := range postCategories {
-			postCategories[i] = "name==" + "'" + category + "'"
-		}
-		toaddinquery := strings.Join(postCategories, " or ")
-		q += toaddinquery
+		q = utils.DesignQueryBasedOnCategories(q, postCategories)
 	}
 	rows, err := r.DB.QueryContext(ctx, q)
 	if err != nil {
@@ -38,6 +36,7 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 			return nil, err
 		}
 		if err := r.FindPostInfo(ctx, &p); err != nil {
+			log.Println(err)
 			return nil, err
 		}
 		out = append(out, p)
@@ -45,10 +44,56 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	return out, rows.Err()
 }
 
-func (r *PostRepo) Create(ctx context.Context, title, content, user_uuid string, createdAt int64) error {
-	const q = `INSERT INTO posts(title, content, user_uuid,created_at) VALUES(?, ?,?, datetime(?, 'unixepoch'));`
-	_, err := r.DB.ExecContext(ctx, q, title, content, user_uuid, createdAt)
+func (r *PostRepo) Create(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error {
+	post_id, _ := uuid.NewV4()
+
+	const q = `INSERT INTO posts(id,title, content, user_uuid,created_at) VALUES(?,?,?,?, datetime(?, 'unixepoch'));`
+
+	_, err := r.DB.ExecContext(ctx, q, post_id, postinfo.Title, postinfo.Content, user_uuid, createdAt)
+	if err != nil {
+		return err
+	}
+
+	err = r.InsertPostToPost_CategoriesTable(ctx, post_id, postinfo.Categories)
+	if err != nil {
+		return err
+	}
 	return err
+}
+
+func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id uuid.UUID, categories []string) error {
+	category_ids, err := r.ReturnCategoriesId(ctx, categories)
+	if err != nil {
+		return err
+	}
+	q := "insert into post_categories (post_id,category_id) values(?,?);"
+	for _, cat_id := range category_ids {
+		_, err := r.DB.ExecContext(ctx, q, post_id, cat_id)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) ReturnCategoriesId(ctx context.Context, categories []string) (ids []int, err error) {
+	q := "select id from categories where "
+	q = utils.DesignQueryBasedOnCategories(q, categories)
+
+	rows, err := r.DB.QueryContext(ctx, q)
+	if err != nil {
+		return ids, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int
+		if err := rows.Scan(&id); err != nil {
+			return ids, err
+		}
+		ids = append(ids, id)
+	}
+	return ids, nil
 }
 
 func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
