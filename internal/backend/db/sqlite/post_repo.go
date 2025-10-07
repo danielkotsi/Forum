@@ -199,5 +199,53 @@ func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Pos
 			return models.Post{}, err
 		}
 	}
+
+	if err := r.FindPostInfo(ctx, &post); err != nil {
+		log.Println(err)
+		return post, err
+	}
+	if err := r.FindCommentsofPost(ctx, &post); err != nil {
+		log.Println(err)
+		return post, err
+	}
 	return post, nil
+}
+
+func (r *PostRepo) FindCommentsofPost(ctx context.Context, post *models.Post) error {
+	q := "select * from comments where post_id==?;"
+
+	rows, err := r.DB.QueryContext(ctx, q, post.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	var comment models.Comment
+	for rows.Next() {
+		if err := rows.Scan(&comment.ID, &comment.Content, &comment.User_UUID, &comment.Post_id, &comment.CreationDate); err != nil {
+			return err
+		}
+		if err = r.FindCommentCreator(ctx, &comment); err != nil {
+			return err
+		}
+
+		post.Comments = append(post.Comments, comment)
+	}
+	return nil
+}
+
+func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) error {
+	query := "select users.username from users where uuid=?"
+	rows, err := r.DB.QueryContext(ctx, query, p.User_UUID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		if err := rows.Scan(&p.User_UUID); err != nil {
+			return err
+		}
+	}
+	return nil
 }

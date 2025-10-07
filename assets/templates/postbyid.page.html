@@ -17,9 +17,23 @@
 	{{.Post.Categories}}
       </div>
       <div>
+	NumOfLikes:
 	{{.Post.NumberOfLikes}}
       </div>
       <div>
+	NumOfComments:
 	{{.Post.NumberOfComments}}
       </div>
+      Comments:
+    {{ range .Post.Comments }}
+      <div>
+	{{.Content}}
+	 from: {{.User_UUID}}
+      </div>
+    {{end}}
     </article>
+
+    <form action="/create-comment/{{.Post.ID}}" method="POST">
+        <label>Add Comment<input type="text" name="content" id="content"></input></label>
+        <button type="submit">Submit Comment</button>
+    </form>

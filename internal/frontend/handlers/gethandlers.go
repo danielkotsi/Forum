@@ -19,11 +19,6 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if r.URL.Path != "/" {
-		log.Println("Page not Found")
-		w.WriteHeader(404)
-		return
-	}
 	resp, err := h.FrontEndService.Do(r, w, "GET", "/", nil)
 	if err != nil {
 		log.Println("Backend connection error:", err)

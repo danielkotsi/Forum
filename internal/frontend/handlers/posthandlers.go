@@ -7,6 +7,7 @@ import (
 	"forum/internal/frontend/repositories"
 	"log"
 	"net/http"
+	"strings"
 )
 
 type PostHandlers struct {
@@ -31,7 +32,6 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	postFormValues.Title = r.Form["title"][0]
 	postFormValues.Content = r.Form["content"][0]
 	postFormValues.Categories = r.Form["categories"]
-	fmt.Println(postFormValues.Categories)
 
 	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
@@ -41,17 +41,48 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-// internal/frontend/posthandlers.go
+func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	urltocallbackend := r.URL.Path
+	content := r.FormValue("content")
+
+	data, _ := json.Marshal(content)
+
+	r.Header.Set("Content-Type", "application/json")
+
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
+	if err != nil {
+		// Only real transport errors should land here
+		log.Println("login proxy transport error:", err)
+		http.Redirect(w, r, "/login", http.StatusFound)
+		return
+	}
+	defer resp.Body.Close()
+
+	// If backend returned non-200, treat as failure
+	if resp.StatusCode >= 400 {
+		log.Println("backend login failed status:", resp)
+		http.Redirect(w, r, "/login", http.StatusFound)
+		return
+	}
+
+	originurl := "/postbyid" + strings.TrimPrefix(urltocallbackend, "/create-comment")
+	http.Redirect(w, r, originurl, http.StatusFound)
+}
+
 func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
 	}
 
-	var payload struct{ Username, Password, Role string }
+	var payload struct{ Username, Password string }
 	payload.Username = r.FormValue("username")
 	payload.Password = r.FormValue("password")
-	payload.Role = "user"
+	// payload.Role = "user" i think that this is unused
 
 	data, _ := json.Marshal(payload)
 

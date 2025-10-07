@@ -11,6 +11,7 @@ type Post struct {
 	Categories       []string
 	NumberOfComments int
 	NumberOfLikes    int
+	Comments         []Comment
 	// BestComment      Comment
 	//The Best Comment atribute can be implemented in order to show in the home page under the post the best comment for each post
 }
