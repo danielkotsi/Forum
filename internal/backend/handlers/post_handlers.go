@@ -40,6 +40,24 @@ func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request) {
 	utils.JsonResponse(w, resp, 200)
 }
 
+func (h *PostHandler) GetPostByID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	Post, err := h.PostService.FindPostbyID(r.Context(), r)
+	if err != nil {
+		log.Println(err)
+		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	resp := Post
+
+	utils.JsonResponse(w, resp, 200)
+}
+
 func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)

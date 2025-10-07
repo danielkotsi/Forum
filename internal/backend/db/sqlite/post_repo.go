@@ -184,3 +184,20 @@ func (r *PostRepo) FindPostCreator(ctx context.Context, p *models.Post) error {
 	}
 	return nil
 }
+
+func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Post, error) {
+	query := "select * from posts where id=?"
+	rows, err := r.DB.QueryContext(ctx, query, post_id)
+	if err != nil {
+		return models.Post{}, err
+	}
+	defer rows.Close()
+
+	var post models.Post
+	for rows.Next() {
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.User_UUID, &post.CreationDate); err != nil {
+			return models.Post{}, err
+		}
+	}
+	return post, nil
+}

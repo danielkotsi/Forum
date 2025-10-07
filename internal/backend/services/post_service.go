@@ -8,7 +8,9 @@ import (
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
 	"forum/internal/utils"
+	"log"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -21,6 +23,18 @@ func NewPostService(pr repository.PostRepository) *PostService { return &PostSer
 func (s *PostService) List(ctx context.Context, r *http.Request) ([]models.Post, error) {
 	postCategories := utils.FindParamsFromURL(r, "category")
 	return s.posts.ListByCategory(ctx, postCategories)
+}
+
+func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models.Post, error) {
+	post_id := strings.TrimPrefix(r.URL.Path, "/postbyid/")
+	fmt.Println(post_id)
+	post, err := s.posts.FindPostbyID(ctx, post_id)
+	if err != nil {
+		log.Println(err)
+		return post, err
+	}
+	fmt.Println(post)
+	return post, nil
 }
 
 func (s *PostService) Create(ctx context.Context, r *http.Request, user models.User) error {

@@ -19,6 +19,11 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if r.URL.Path != "/" {
+		log.Println("Page not Found")
+		w.WriteHeader(404)
+		return
+	}
 	resp, err := h.FrontEndService.Do(r, w, "GET", "/", nil)
 	if err != nil {
 		log.Println("Backend connection error:", err)
@@ -55,6 +60,45 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (h *GetHandlers) GetPostbyID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+
+	urltocallBackEnd := r.URL.Path
+	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
+	if err != nil {
+		log.Println("Backend connection error:", err)
+		w.WriteHeader(500)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		log.Printf("Backend returned error status: %d", resp.StatusCode)
+		w.WriteHeader(resp.StatusCode)
+		return
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Println("Error reading response:", err)
+		w.WriteHeader(500)
+		return
+	}
+
+	var post models.Post
+	if err := json.Unmarshal(data, &post); err != nil {
+		log.Printf("JSON parse error: %v, received data: %s", err, string(data))
+		w.WriteHeader(500)
+		return
+	}
+
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "postbyid.page.html", map[string]models.Post{"Post": post}); err != nil {
+		log.Println(err)
+	}
+}
 func (h *GetHandlers) GetCreatePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusMethodNotAllowed)
