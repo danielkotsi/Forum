@@ -37,7 +37,19 @@ func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models
 	return post, nil
 }
 
-func (s *PostService) Create(ctx context.Context, r *http.Request, user models.User) error {
+func (s *PostService) CreateComment(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/create-comment/")
+
+	decoder := json.NewDecoder(r.Body)
+	var commentContent string
+	if err := decoder.Decode(&commentContent); err != nil {
+		return err
+	}
+
+	fmt.Println(commentContent)
+	return s.posts.CreateComment(ctx, commentContent, user.UUID, post_id, time.Now().Unix())
+}
+func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user models.User) error {
 	decoder := json.NewDecoder(r.Body)
 	var postInfo models.PostInfo
 	if err := decoder.Decode(&postInfo); err != nil {
@@ -45,5 +57,5 @@ func (s *PostService) Create(ctx context.Context, r *http.Request, user models.U
 	}
 
 	fmt.Println(postInfo.Categories)
-	return s.posts.Create(ctx, &postInfo, user.UUID, time.Now().Unix())
+	return s.posts.CreatePost(ctx, &postInfo, user.UUID, time.Now().Unix())
 }

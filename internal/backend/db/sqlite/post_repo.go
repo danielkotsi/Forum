@@ -44,7 +44,7 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	return out, rows.Err()
 }
 
-func (r *PostRepo) Create(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error {
+func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error {
 	post_id, _ := uuid.NewV4()
 
 	const q = `INSERT INTO posts(id,title, content, user_uuid,created_at) VALUES(?,?,?,?, datetime(?, 'unixepoch'));`
@@ -59,6 +59,16 @@ func (r *PostRepo) Create(ctx context.Context, postinfo *models.PostInfo, user_u
 		return err
 	}
 	return err
+}
+
+func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt int64) error {
+	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?)"
+
+	_, err := r.DB.ExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id uuid.UUID, categories []string) error {

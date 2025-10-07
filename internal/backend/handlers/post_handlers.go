@@ -58,6 +58,27 @@ func (h *PostHandler) GetPostByID(w http.ResponseWriter, r *http.Request) {
 	utils.JsonResponse(w, resp, 200)
 }
 
+func (h *PostHandler) CreateComment(w http.ResponseWriter, r *http.Request) {
+
+	if r.Method != http.MethodPost {
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if (user == models.User{}) {
+		utils.ErrorResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.CreateComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "Comment Successfully created", 200)
+}
 func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -70,7 +91,7 @@ func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 		return
 
 	}
-	if err := h.PostService.Create(r.Context(), r, user); err != nil {
+	if err := h.PostService.CreatePost(r.Context(), r, user); err != nil {
 		log.Println(err)
 		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
 		return

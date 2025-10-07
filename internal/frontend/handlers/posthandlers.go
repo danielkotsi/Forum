@@ -3,7 +3,6 @@ package handlers
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"forum/internal/frontend/repositories"
 	"log"
 	"net/http"
@@ -56,8 +55,8 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
 	if err != nil {
 		// Only real transport errors should land here
-		log.Println("login proxy transport error:", err)
-		http.Redirect(w, r, "/login", http.StatusFound)
+		log.Println(err)
+
 		return
 	}
 	defer resp.Body.Close()
@@ -65,7 +64,6 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 	// If backend returned non-200, treat as failure
 	if resp.StatusCode >= 400 {
 		log.Println("backend login failed status:", resp)
-		http.Redirect(w, r, "/login", http.StatusFound)
 		return
 	}
 

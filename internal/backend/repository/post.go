@@ -9,5 +9,6 @@ import (
 type PostRepository interface {
 	ListByCategory(ctx context.Context, postCategories []string) ([]models.Post, error)
 	FindPostbyID(ctx context.Context, post_id string) (models.Post, error)
-	Create(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error
+	CreatePost(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error
+	CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt int64) error
 }
