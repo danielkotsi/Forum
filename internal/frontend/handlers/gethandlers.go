@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"strings"
 )
 
 type GetHandlers struct {
@@ -14,12 +15,19 @@ type GetHandlers struct {
 }
 
 func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
+	urltocallBackEnd := "/"
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
 
-	resp, err := h.FrontEndService.Do(r, w, "GET", "/", nil)
+	r.ParseForm()
+	category, hascategories := r.Form["categories"]
+	if hascategories {
+		urltocallBackEnd += "?category=" + strings.Join(category, "_")
+	}
+
+	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
 	if err != nil {
 		log.Println("Backend connection error:", err)
 		// Render empty home page when backend is unavailable
