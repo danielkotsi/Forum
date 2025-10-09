@@ -19,9 +19,38 @@ type PostService struct {
 
 func NewPostService(pr repository.PostRepository) *PostService { return &PostService{posts: pr} }
 
-func (s *PostService) List(ctx context.Context, r *http.Request) ([]models.Post, error) {
+func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.PostResponse, err error) {
+
+	var username string
+	var categories []string
+	user := ctx.Value("user").(models.User)
+	if (user == models.User{}) {
+		username = "guest"
+	} else {
+		username = user.Username
+	}
+
 	postCategories := utils.FindParamsFromURL(r, "category")
-	return s.posts.ListByCategory(ctx, postCategories)
+	if postCategories == nil {
+		categories = append(resp.Category, "all")
+	} else {
+		categories = make([]string, len(postCategories))
+		copy(categories, postCategories)
+	}
+	fmt.Println(postCategories)
+
+	allPosts, err := s.posts.ListByCategory(ctx, postCategories)
+	if err != nil {
+		return models.PostResponse{}, err
+	}
+
+	resp = models.PostResponse{
+		Posts:    allPosts,
+		Username: username,
+		Category: categories,
+	}
+	fmt.Println(resp.Username, resp.Category)
+	return resp, nil
 }
 
 func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models.Post, error) {

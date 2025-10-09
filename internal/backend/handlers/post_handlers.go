@@ -18,23 +18,12 @@ func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request) {
 		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	user := r.Context().Value("user").(models.User)
 
-	allPosts, err := h.PostService.List(r.Context(), r)
+	resp, err := h.PostService.List(r.Context(), r)
 	if err != nil {
 		log.Println(err)
 		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
-	}
-
-	resp := models.PostResponse{
-		Posts:    allPosts,
-		Category: "all",
-	}
-	if (user == models.User{}) {
-		resp.Username = "guest"
-	} else {
-		resp.Username = user.Username
 	}
 
 	utils.JsonResponse(w, resp, 200)
