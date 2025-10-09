@@ -1,4 +1,3 @@
-// internal/services/post_service.go
 package services
 
 import (

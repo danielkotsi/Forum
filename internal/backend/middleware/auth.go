@@ -22,10 +22,9 @@ func (m *AuthMiddleware) Handler(next http.Handler) http.Handler {
 		refreshCookie := ""
 
 		if cookie == nil {
-			// guest user
+			// guest user is represented as an empty user struct in the handlers
 			role = models.User{}
 		} else {
-			// validate/refresh session
 			user, newCookie, err := m.SessionService.ValidateAndMaybeRefresh(r.Context(), cookie.Value)
 			refreshCookie = newCookie
 			if err != nil {
@@ -36,10 +35,8 @@ func (m *AuthMiddleware) Handler(next http.Handler) http.Handler {
 			}
 		}
 
-		// inject user into context
 		ctx := context.WithValue(r.Context(), "user", role)
 
-		// refresh cookie if session rotated
 		if refreshCookie != "" {
 			cookie.Value = refreshCookie
 			cookie.MaxAge = 900

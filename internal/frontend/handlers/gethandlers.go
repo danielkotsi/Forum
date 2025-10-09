@@ -2,10 +2,11 @@ package handlers
 
 import (
 	"encoding/json"
+	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/frontend/repositories"
 	"io"
-	"log"
 	"net/http"
 	"strings"
 )
@@ -17,7 +18,7 @@ type GetHandlers struct {
 func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 	urltocallBackEnd := "/"
 	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusBadRequest)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 
@@ -29,133 +30,128 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 
 	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
 	if err != nil {
-		log.Println("Backend connection error:", err)
-		// Render empty home page when backend is unavailable
-		_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": models.PostResponse{}})
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
 		return
 	}
 	defer resp.Body.Close()
-
-	// Check if backend returned an error status
 	if resp.StatusCode >= 400 {
-		log.Printf("Backend returned error status: %d", resp.StatusCode)
-		_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": models.PostResponse{}})
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		log.Println("Error reading response:", err)
-		w.WriteHeader(500)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error reading response:%v", err), 500)
 		return
 	}
 
 	var home models.PostResponse
 	if err := json.Unmarshal(data, &home); err != nil {
-		log.Printf("JSON parse error: %v, received data: %s", err, string(data))
-		// Render empty home page when JSON is invalid
-		_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": models.PostResponse{}})
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
 		return
 	}
 
 	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": home}); err != nil {
-		log.Println(err)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
 }
 
 func (h *GetHandlers) GetPostbyID(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 
 	urltocallBackEnd := r.URL.Path
 	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
 	if err != nil {
-		log.Println("Backend connection error:", err)
-		w.WriteHeader(500)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
 		return
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 400 {
-		log.Printf("Backend returned error status: %d", resp.StatusCode)
-		w.WriteHeader(resp.StatusCode)
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
-
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		log.Println("Error reading response:", err)
-		w.WriteHeader(500)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error reading response:%v", err), 500)
 		return
 	}
 
 	var post models.Post
 	if err := json.Unmarshal(data, &post); err != nil {
-		log.Printf("JSON parse error: %v, received data: %s", err, string(data))
-		w.WriteHeader(500)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
 		return
 	}
 
 	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "postbyid.page.html", map[string]models.Post{"Post": post}); err != nil {
-		log.Println(err)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
 }
 func (h *GetHandlers) GetCreatePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
-	_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "createpost.page.html", nil)
+	err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "createpost.page.html", nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+	}
 }
 
 func (h *GetHandlers) GetLoginPage(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
-	_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "login.page.html", nil)
+	err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "login.page.html", nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+	}
 }
 
 func (h *GetHandlers) GetSignUpPage(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
-	_ = h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil)
-}
-
-func (h *GetHandlers) GetUserHome(w http.ResponseWriter, r *http.Request) {
-	// TODO: implement once you define a user home page
-}
-
-// GetAuthStatus checks if user is authenticated by calling backend
-func (h *GetHandlers) GetAuthStatus(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		return
-	}
-
-	resp, err := h.FrontEndService.Do(r, w, "GET", "/auth-status", nil)
+	err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil)
 	if err != nil {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte(`{"isAuthenticated": false, "error": "backend unavailable"}`))
-		return
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
-	defer resp.Body.Close()
-
-	// Forward the JSON response from backend
-	data, err := io.ReadAll(resp.Body)
-	if err != nil {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte(`{"isAuthenticated": false, "error": "read error"}`))
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(resp.StatusCode)
-	w.Write(data)
 }
+
+// func (h *GetHandlers) GetUserHome(w http.ResponseWriter, r *http.Request) {
+// }
+//
+// // GetAuthStatus checks if user is authenticated by calling backend
+// func (h *GetHandlers) GetAuthStatus(w http.ResponseWriter, r *http.Request) {
+// 	if r.Method != http.MethodGet {
+// 		w.WriteHeader(http.StatusMethodNotAllowed)
+// 		return
+// 	}
+//
+// 	resp, err := h.FrontEndService.Do(r, w, "GET", "/auth-status", nil)
+// 	if err != nil {
+// 		w.Header().Set("Content-Type", "application/json")
+// 		w.WriteHeader(http.StatusInternalServerError)
+// 		w.Write([]byte(`{"isAuthenticated": false, "error": "backend unavailable"}`))
+// 		return
+// 	}
+// 	defer resp.Body.Close()
+//
+// 	// Forward the JSON response from backend
+// 	data, err := io.ReadAll(resp.Body)
+// 	if err != nil {
+// 		w.Header().Set("Content-Type", "application/json")
+// 		w.WriteHeader(http.StatusInternalServerError)
+// 		w.Write([]byte(`{"isAuthenticated": false, "error": "read error"}`))
+// 		return
+// 	}
+//
+// 	w.Header().Set("Content-Type", "application/json")
+// 	w.WriteHeader(resp.StatusCode)
+// 	w.Write(data)
+// }

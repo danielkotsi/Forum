@@ -14,7 +14,7 @@ type UserHandler struct {
 
 func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -30,7 +30,7 @@ func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := h.UserService.Register(r.Context(), newUser.Mail, newUser.Username, newUser.Password, newUser.Role); err != nil {
-		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 

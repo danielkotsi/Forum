@@ -3,8 +3,9 @@ package handlers
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"forum/internal/frontend/repositories"
-	"log"
 	"net/http"
 	"strings"
 )
@@ -15,13 +16,12 @@ type PostHandlers struct {
 
 func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 
 	if err := r.ParseForm(); err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte("could not parse form"))
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not parse form:%v", err), 500)
 	}
 	var postFormValues struct {
 		Title      string   `json:"title"`
@@ -34,9 +34,18 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 
 	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
-	if err == nil {
-		resp.Body.Close()
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
 	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+
+	defer resp.Body.Close()
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
@@ -54,16 +63,13 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 
 	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
 	if err != nil {
-		// Only real transport errors should land here
-		log.Println(err)
-
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
 		return
 	}
 	defer resp.Body.Close()
 
-	// If backend returned non-200, treat as failure
 	if resp.StatusCode >= 400 {
-		log.Println("backend login failed status:", resp)
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
 
@@ -73,33 +79,27 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 
 func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 
 	var payload struct{ Username, Password string }
 	payload.Username = r.FormValue("username")
 	payload.Password = r.FormValue("password")
-	// payload.Role = "user" i think that this is unused
 
 	data, _ := json.Marshal(payload)
 
-	// Set Content-Type for JSON
 	r.Header.Set("Content-Type", "application/json")
 
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/login", bytes.NewBuffer(data))
 	if err != nil {
-		// Only real transport errors should land here
-		log.Println("login proxy transport error:", err)
-		http.Redirect(w, r, "/login", http.StatusFound)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
 		return
 	}
 	defer resp.Body.Close()
 
-	// If backend returned non-200, treat as failure
 	if resp.StatusCode >= 400 {
-		log.Println("backend login failed status:", resp)
-		http.Redirect(w, r, "/login", http.StatusFound)
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
 
@@ -125,8 +125,16 @@ func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
 
 	data, _ := json.Marshal(payload)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/sign-up", bytes.NewBuffer(data))
-	if err == nil {
-		resp.Body.Close()
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
 	}
 	http.Redirect(w, r, "/", http.StatusFound)
 }
@@ -137,8 +145,16 @@ func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/logout", &bytes.Buffer{})
-	if err == nil {
-		resp.Body.Close()
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
 	}
 	http.Redirect(w, r, "/", http.StatusFound)
 }
