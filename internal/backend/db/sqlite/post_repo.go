@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"log"
@@ -148,7 +147,6 @@ func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error 
 
 	var liked bool
 	var disliked bool
-	fmt.Println("this is the first liked", liked)
 
 	counter := 0
 	for rows.Next() {
@@ -160,7 +158,6 @@ func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error 
 		}
 		counter++
 	}
-	fmt.Println(liked)
 
 	if !liked && !disliked {
 		return nil
@@ -305,6 +302,118 @@ func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) er
 
 	for rows.Next() {
 		if err := rows.Scan(&p.User_UUID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) ReturnUserLikeStatusOnPost(ctx context.Context, post_id string, user models.User) (likestatus string, err error) {
+	query := "select like from reactions where post_id==? and user_uuid=?;"
+
+	rows, err := r.DB.QueryContext(ctx, query, post_id, user.UUID)
+	if err != nil {
+		return "", err
+	}
+	defer rows.Close()
+
+	var liked bool
+	counter := 0
+	for rows.Next() {
+		if err := rows.Scan(&liked); err != nil {
+			return "", err
+		}
+		counter++
+	}
+	switch {
+	case counter > 1:
+		return "", errors.New("more than one reaction of user")
+	case counter == 1:
+		if liked == true {
+			return "like", nil
+		} else {
+			return "dislike", nil
+		}
+	default:
+		return "no reaction", nil
+	}
+
+}
+func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.User) error {
+	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user)
+	if err != nil {
+		return err
+	}
+
+	switch likestatus {
+	case "like":
+		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+			return err
+		}
+	case "dislike":
+		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+			return err
+		}
+		if err := r.AddReactionToPost(ctx, post_id, user, "like"); err != nil {
+			return err
+		}
+	case "no reaction":
+		if err := r.AddReactionToPost(ctx, post_id, user, "like"); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User) error {
+	query := "delete from reactions where post_id==? and user_uuid=?;"
+
+	_, err := r.DB.ExecContext(ctx, query, post_id, user.UUID)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user models.User, reactiontype string) error {
+	query := "insert into reactions (user_uuid,post_id,like,dislike) values (?,?,?,?);"
+
+	switch reactiontype {
+	case "like":
+		_, err := r.DB.ExecContext(ctx, query, user.UUID, post_id, true, false)
+		if err != nil {
+			return err
+		}
+	case "dislike":
+		_, err := r.DB.ExecContext(ctx, query, user.UUID, post_id, false, true)
+		if err != nil {
+			return err
+		}
+	}
+
+	return errors.New("no valid reaction given to add")
+}
+
+func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user models.User) error {
+	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user)
+	if err != nil {
+		return err
+	}
+
+	switch likestatus {
+	case "dislike":
+		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+			return err
+		}
+	case "like":
+		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+			return err
+		}
+		if err := r.AddReactionToPost(ctx, post_id, user, "dislike"); err != nil {
+			return err
+		}
+	case "no reaction":
+		if err := r.AddReactionToPost(ctx, post_id, user, "dislike"); err != nil {
 			return err
 		}
 	}

@@ -68,23 +68,25 @@
       <div>
 	{{.Categories}}
       </div>
+    </article>
+    </a>
     {{if  .Liked }}
-        <div class="like">
-          liked
-        </div>
+    <form class="like" href="like-post/{{.ID}}">
+      <input type="submit">liked</input>
+        </form>
         {{else}}
-        <div>
-          liked
-        </div>
+    <form href="like-post/{{.ID}}">
+      <input type="submit">liked</input>
+        </form>
         {{end}}
         {{if  .Disliked }}
-        <div class="dislike">
-          disliked
-        </div>
+    <form class="dislike" href="dislike-post/{{.ID}}">
+      <input type="submit">disliked</input>
+        </form>
         {{else}}
-        <div>
-          disliked
-        </div>
+    <form action="dislike-post/{{.ID}}" method="POST">
+      <label>disliked<input type="submit"></input></label>
+        </form>
         {{end}}
 <style>
         .like{
@@ -100,8 +102,6 @@
       <div>
 	{{.NumberOfComments}}
       </div>
-    </article>
-    </a>
     {{end}}
   </body>
 </html>
