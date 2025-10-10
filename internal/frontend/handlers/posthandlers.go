@@ -158,3 +158,47 @@ func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Redirect(w, r, "/", http.StatusFound)
 }
+
+func (h *PostHandlers) PostLikePost(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	urltocallbackend := r.URL.Path
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, &bytes.Buffer{})
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+	urltoredirect := fmt.Sprintf("/#%v", strings.TrimPrefix(r.URL.Path, "/like-post/"))
+	http.Redirect(w, r, urltoredirect, http.StatusFound)
+}
+
+func (h *PostHandlers) PostDislikePost(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	urltocallbackend := r.URL.Path
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, &bytes.Buffer{})
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+	urltoredirect := fmt.Sprintf("/#%v", strings.TrimPrefix(r.URL.Path, "/dislike-post/"))
+	http.Redirect(w, r, urltoredirect, http.StatusFound)
+}

@@ -56,7 +56,7 @@
     <h2>{{.Homeresponse.Category}}</h2>
     {{ range .Homeresponse.Posts }}
     <a href="postbyid/{{.ID}}">
-    <article >
+      <article id="{{.ID}}">
       <h2>{{.Title}}</h2>
       <div>
 	{{.Content}}
@@ -71,21 +71,21 @@
     </article>
     </a>
     {{if  .Liked }}
-    <form class="like" href="like-post/{{.ID}}">
-      <input type="submit">liked</input>
+    <form  action="like-post/{{.ID}}" method="POST">
+      <input type="submit" class="like" value="like"></input>
         </form>
         {{else}}
-    <form href="like-post/{{.ID}}">
-      <input type="submit">liked</input>
+    <form action="like-post/{{.ID}}" method="POST">
+      <input type="submit" value="like"></input>
         </form>
         {{end}}
         {{if  .Disliked }}
-    <form class="dislike" href="dislike-post/{{.ID}}">
-      <input type="submit">disliked</input>
+    <form action="dislike-post/{{.ID}}" method="POST">
+      <input type="submit" class="dislike" value="dislike"></input>
         </form>
         {{else}}
     <form action="dislike-post/{{.ID}}" method="POST">
-      <label>disliked<input type="submit"></input></label>
+      <input type="submit" value="dislike"></input>
         </form>
         {{end}}
 <style>

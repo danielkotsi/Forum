@@ -384,11 +384,13 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
+		return nil
 	case "dislike":
 		_, err := r.DB.ExecContext(ctx, query, user.UUID, post_id, false, true)
 		if err != nil {
 			return err
 		}
+		return nil
 	}
 
 	return errors.New("no valid reaction given to add")
