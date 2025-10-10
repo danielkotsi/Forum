@@ -68,6 +68,16 @@
       <div>
 	{{.Categories}}
       </div>
+    {{if  .Liked }}
+        <div>
+          liked
+        </div>
+        {{end}}
+        {{if  .Disliked }}
+        <div>
+          disliked
+        </div>
+        {{end}}
       <div>
 	{{.NumberOfLikes}}
       </div>

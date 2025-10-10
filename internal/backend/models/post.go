@@ -9,6 +9,8 @@ type Post struct {
 	User_UUID        string
 	CreationDate     time.Time
 	Categories       []string
+	Liked            bool
+	Disliked         bool
 	NumberOfComments int
 	NumberOfLikes    int
 	Comments         []Comment

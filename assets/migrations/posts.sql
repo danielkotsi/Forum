@@ -59,12 +59,14 @@ CREATE TABLE IF NOT EXISTS reactions (
     user_uuid TEXT NOT NULL,
     post_id INTEGER,
     comment_id INTEGER,
-    type TEXT NOT NULL,
+    like bool,
+    dislike bool,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE,
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
     FOREIGN KEY (comment_id) REFERENCES comments (id) ON DELETE CASCADE,
     CHECK ((post_id IS NOT NULL AND comment_id IS NULL) OR (post_id IS NULL AND comment_id IS NOT NULL))
+    CHECK ((like IS NOT TRUE AND dislike IS TRUE) OR (like IS TRUE AND dislike IS NOT TRUE))
 );
 
 

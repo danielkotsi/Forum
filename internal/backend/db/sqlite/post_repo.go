@@ -4,6 +4,8 @@ package sqlite
 import (
 	"context"
 	"database/sql"
+	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"log"
@@ -124,8 +126,57 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 	if err != nil {
 		return err
 	}
+	err = r.FindIfUserReacted(ctx, p)
+	if err != nil {
+		return err
+	}
 	return nil
 }
+
+func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error {
+	user := ctx.Value("user").(models.User)
+	if (user == models.User{}) {
+		return nil
+	}
+	query := "select like,dislike from reactions where user_uuid==? and post_id==?"
+
+	rows, err := r.DB.QueryContext(ctx, query, user.UUID, p.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	var liked bool
+	var disliked bool
+	fmt.Println("this is the first liked", liked)
+
+	counter := 0
+	for rows.Next() {
+		if counter >= 1 {
+			return errors.New("Unexpected query result: User has more than one reactions to a post")
+		}
+		if err := rows.Scan(&liked, &disliked); err != nil {
+			return err
+		}
+		counter++
+	}
+	fmt.Println(liked)
+
+	if !liked && !disliked {
+		return nil
+	}
+	switch liked {
+	case true:
+		p.Liked = true
+		return nil
+	case false:
+		p.Disliked = true
+		return nil
+	default:
+		return nil
+	}
+}
+
 func (r *PostRepo) FindPostNumofComments(ctx context.Context, p *models.Post) error {
 	query := "select count(*) from comments where post_id==?;"
 
