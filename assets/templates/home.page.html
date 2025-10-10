@@ -69,15 +69,31 @@
 	{{.Categories}}
       </div>
     {{if  .Liked }}
+        <div class="like">
+          liked
+        </div>
+        {{else}}
         <div>
           liked
         </div>
         {{end}}
         {{if  .Disliked }}
+        <div class="dislike">
+          disliked
+        </div>
+        {{else}}
         <div>
           disliked
         </div>
         {{end}}
+<style>
+        .like{
+        color:red;
+        }
+        .dislike{
+        color:red;
+        }
+</style>
       <div>
 	{{.NumberOfLikes}}
       </div>
