@@ -35,14 +35,12 @@ func (h *PostHandler) GetPostByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	Post, err := h.PostService.FindPostbyID(r.Context(), r)
+	resp, err := h.PostService.FindPostbyID(r.Context(), r)
 	if err != nil {
 		log.Println(err)
 		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-
-	resp := Post
 
 	utils.JsonResponse(w, resp, 200)
 }

@@ -15,7 +15,8 @@ type Router struct {
 func (router *Router) Setup() http.Handler {
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("GET /", router.GetHandlers.GetHome)
+	mux.HandleFunc("GET /", router.GetHandlers.GetLanding)
+	mux.HandleFunc("GET /posts", router.GetHandlers.GetHome)
 	mux.HandleFunc("GET /postbyid/", router.GetHandlers.GetPostbyID)
 	mux.HandleFunc("GET /login", router.GetHandlers.GetLoginPage)
 	mux.HandleFunc("POST /login", router.PostHandlers.PostLogin)
@@ -28,5 +29,6 @@ func (router *Router) Setup() http.Handler {
 	mux.HandleFunc("GET /create-post", router.GetHandlers.GetCreatePost)
 	mux.HandleFunc("POST /create-post", router.PostHandlers.PostStorePost)
 	mux.HandleFunc("POST /logout", router.PostHandlers.PostLogout)
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../static/"))))
 	return router.RateLimitingMiddleware.Handler(mux)
 }

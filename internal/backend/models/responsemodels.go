@@ -5,3 +5,8 @@ type PostResponse struct {
 	Category []string `json:"category"`
 	Posts    []Post   `json:"posts"`
 }
+
+type PostByIdResponse struct {
+	Username string
+	Post     Post
+}

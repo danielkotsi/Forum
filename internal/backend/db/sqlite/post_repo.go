@@ -1,4 +1,3 @@
-// internal/db/sqlite/post_repo.go
 package sqlite
 
 import (
@@ -8,6 +7,7 @@ import (
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"log"
+	"time"
 
 	"github.com/gofrs/uuid"
 )
@@ -33,9 +33,11 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	var out []models.Post
 	for rows.Next() {
 		var p models.Post
-		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &p.CreationDate); err != nil {
+		var postime time.Time
+		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &postime); err != nil {
 			return nil, err
 		}
+		p.CreationDate = postime.Format("2006-01-02 15:04:05")
 		if err := r.FindPostInfo(ctx, &p); err != nil {
 			log.Println(err)
 			return nil, err
@@ -77,6 +79,9 @@ func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id
 	if err != nil {
 		return err
 	}
+	if category_ids == nil {
+		return nil
+	}
 	q := "insert into post_categories (post_id,category_id) values(?,?);"
 	for _, cat_id := range category_ids {
 		_, err := r.DB.ExecContext(ctx, q, post_id, cat_id)
@@ -90,9 +95,12 @@ func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id
 
 func (r *PostRepo) ReturnCategoriesId(ctx context.Context, categories []string) (ids []int, err error) {
 	q := "select id from categories where "
-	q = utils.DesignQueryBasedOnCategories(q, categories)
+	q1 := utils.DesignQueryBasedOnCategories(q, categories)
 
-	rows, err := r.DB.QueryContext(ctx, q)
+	if q == q1 {
+		return nil, nil
+	}
+	rows, err := r.DB.QueryContext(ctx, q1)
 	if err != nil {
 		return ids, err
 	}
@@ -114,6 +122,10 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 		return err
 	}
 	err = r.FindPostNumofLikes(ctx, p)
+	if err != nil {
+		return err
+	}
+	err = r.FindPostNumofDislikes(ctx, p)
 	if err != nil {
 		return err
 	}
@@ -192,7 +204,7 @@ func (r *PostRepo) FindPostNumofComments(ctx context.Context, p *models.Post) er
 }
 
 func (r *PostRepo) FindPostNumofLikes(ctx context.Context, p *models.Post) error {
-	query := "select count(*) from reactions where post_id==?;"
+	query := "select count(*) from reactions where post_id==? and like==TRUE;"
 
 	rows, err := r.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
@@ -202,6 +214,23 @@ func (r *PostRepo) FindPostNumofLikes(ctx context.Context, p *models.Post) error
 
 	for rows.Next() {
 		if err := rows.Scan(&p.NumberOfLikes); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) FindPostNumofDislikes(ctx context.Context, p *models.Post) error {
+	query := "select count(*) from reactions where post_id==? and dislike==TRUE;"
+
+	rows, err := r.DB.QueryContext(ctx, query, p.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		if err := rows.Scan(&p.NumberOfDislikes); err != nil {
 			return err
 		}
 	}
@@ -252,10 +281,13 @@ func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Pos
 	defer rows.Close()
 
 	var post models.Post
+	var postime time.Time
 	for rows.Next() {
-		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.User_UUID, &post.CreationDate); err != nil {
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.User_UUID, &postime); err != nil {
 			return models.Post{}, err
 		}
+		post.CreationDate = postime.Format("2006-01-02 15:04:05")
+
 	}
 
 	if err := r.FindPostInfo(ctx, &post); err != nil {

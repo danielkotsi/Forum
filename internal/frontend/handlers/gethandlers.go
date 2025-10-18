@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/frontend/repositories"
+	"forum/internal/utils"
 	"io"
 	"net/http"
 	"strings"
@@ -15,6 +16,51 @@ type GetHandlers struct {
 	FrontEndService *front_end_repo.FrontEndRepo
 }
 
+func (h *GetHandlers) GetLanding(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	urltocallBackEnd := "/"
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	r.ParseForm()
+	category, hascategories := r.Form["categories"]
+	if hascategories {
+		urltocallBackEnd += "?category=" + strings.Join(category, "_")
+	}
+
+	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error reading response:%v", err), 500)
+		return
+	}
+
+	var home models.PostResponse
+	if err := json.Unmarshal(data, &home); err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
+		return
+	}
+
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "landing.page.html", map[string]models.PostResponse{"Homeresponse": home}); err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+	}
+}
 func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 	urltocallBackEnd := "/"
 	if r.Method != http.MethodGet {
@@ -51,6 +97,7 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	utils.ReversePosts(&home.Posts)
 	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": home}); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
@@ -80,13 +127,13 @@ func (h *GetHandlers) GetPostbyID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var post models.Post
-	if err := json.Unmarshal(data, &post); err != nil {
+	var postbyid models.PostByIdResponse
+	if err := json.Unmarshal(data, &postbyid); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
 		return
 	}
 
-	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "postbyid.page.html", map[string]models.Post{"Post": post}); err != nil {
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "postbyid.page.html", map[string]models.PostByIdResponse{"Response": postbyid}); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
 }

@@ -53,16 +53,26 @@ func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.Po
 	return resp, nil
 }
 
-func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models.Post, error) {
+func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models.PostByIdResponse, error) {
+	var username string
+	var response models.PostByIdResponse
+
+	user := ctx.Value("user").(models.User)
+	if (user == models.User{}) {
+		username = "guest"
+	} else {
+		username = user.Username
+	}
+
 	post_id := strings.TrimPrefix(r.URL.Path, "/postbyid/")
-	fmt.Println(post_id)
 	post, err := s.posts.FindPostbyID(ctx, post_id)
 	if err != nil {
-		log.Println(err)
-		return post, err
+		return response, err
 	}
-	fmt.Println(post)
-	return post, nil
+	response.Username = username
+	response.Post = post
+
+	return response, nil
 }
 
 func (s *PostService) CreateComment(ctx context.Context, r *http.Request, user models.User) error {

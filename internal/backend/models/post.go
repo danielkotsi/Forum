@@ -7,12 +7,13 @@ type Post struct {
 	Title            string
 	Content          string
 	User_UUID        string
-	CreationDate     time.Time
+	CreationDate     string
 	Categories       []string
 	Liked            bool
 	Disliked         bool
 	NumberOfComments int
 	NumberOfLikes    int
+	NumberOfDislikes int
 	Comments         []Comment
 	// BestComment      Comment
 	//The Best Comment atribute can be implemented in order to show in the home page under the post the best comment for each post

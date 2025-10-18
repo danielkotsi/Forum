@@ -46,7 +46,7 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	defer resp.Body.Close()
-	http.Redirect(w, r, "/", http.StatusFound)
+	http.Redirect(w, r, "/posts", http.StatusFound)
 }
 
 func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request) {
@@ -103,7 +103,7 @@ func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	http.Redirect(w, r, "/", http.StatusFound)
+	http.Redirect(w, r, "/posts", http.StatusFound)
 }
 
 func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
@@ -177,7 +177,7 @@ func (h *PostHandlers) PostLikePost(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
-	urltoredirect := fmt.Sprintf("/#%v", strings.TrimPrefix(r.URL.Path, "/like-post/"))
+	urltoredirect := fmt.Sprintf("/posts#%v", strings.TrimPrefix(r.URL.Path, "/like-post/"))
 	http.Redirect(w, r, urltoredirect, http.StatusFound)
 }
 
@@ -199,6 +199,6 @@ func (h *PostHandlers) PostDislikePost(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
-	urltoredirect := fmt.Sprintf("/#%v", strings.TrimPrefix(r.URL.Path, "/dislike-post/"))
+	urltoredirect := fmt.Sprintf("/posts#%v", strings.TrimPrefix(r.URL.Path, "/dislike-post/"))
 	http.Redirect(w, r, urltoredirect, http.StatusFound)
 }
