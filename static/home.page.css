@@ -93,6 +93,96 @@ line-height: 3.9rem;
 
 
 
+.categories{
+  padding-top:8rem;
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+}
+
+.category-images{
+  display:flex;
+  justify-content:space-between;
+  padding:0rem 5rem;
+}
+
+.image-checkbox {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.image-checkbox input[type="checkbox"] {
+  display: none; 
+}
+
+.image-checkbox img {
+  width: 20rem;
+  height: auto;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 1.5em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.image-checkbox:hover img {
+  filter: grayscale(60%) blur(1px);
+  transform: scale(0.98);
+  opacity: 0.6;
+}
+.image-checkbox input[type="checkbox"]:checked + img {
+  filter: grayscale(60%) blur(1px);
+  transform: scale(1.02);
+  opacity: 0.7;
+}
+
+.image-checkbox:hover .overlay-text,
+.image-checkbox input[type="checkbox"]:checked ~ .overlay-text {
+  opacity: 1;
+}
+
+
+
+.submit-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.submit-btn{
+  padding: 15px 20px;        /* space inside button */
+  font-size: 19px;            /* text size */
+  font-family: 'Kaisei Opti', serif; /* font */
+  font-weight:bold;
+  background-color: white;  /* button color */
+  color: black;               /* text color */
+  border: none;               /* remove default border */
+  border-radius: 2px;         /* rounded corners */
+  cursor: pointer;            /* pointer on hover */
+}
+
+.create-post-btn{
+  padding: 15px 10px;        /* space inside button */
+  font-size: 19px;            /* text size */
+  font-family: 'Kaisei Opti', serif; /* font */
+  font-weight:bold;
+  background-color: white;  /* button color */
+  color: black;               /* text color */
+  border: none;               /* remove default border */
+  border-radius: 2px;         /* rounded corners */
+  cursor: pointer;            /* pointer on hover */
+}
 
 
 .main-container{
@@ -105,7 +195,7 @@ line-height: 3.9rem;
 
 .create-post{
   width:89vw;
-  height:30vh;
+  flex:1;
   margin:50px;
 background-color: rgba(124,121,121,0.3);
   color:white;
@@ -338,6 +428,9 @@ article{
 }
 
 .post-upper-left{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
   flex:1;
   font-size:1.5rem;
 }

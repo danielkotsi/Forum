@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"forum/internal/frontend/repositories"
 	"io"
-	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -37,18 +36,18 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	postFormValues.Categories = r.Form["categories"]
 	file, fileheader, err := r.FormFile("image")
 	if err != nil {
-		log.Println(err)
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not parse file from form:%v", err), 500)
-	}
+		postFormValues.ImagePath = "null"
+	} else {
 
-	filename := fileheader.Filename
-	postFormValues.ImagePath = "/postimages/" + filename
-	imagedata, err := io.ReadAll(file)
-	if err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not read file :%v", err), 500)
-	}
+		filename := fileheader.Filename
+		postFormValues.ImagePath = "/postimages/" + filename
+		imagedata, err := io.ReadAll(file)
+		if err != nil {
+			h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not read file :%v", err), 500)
+		}
 
-	os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+	}
 
 	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))

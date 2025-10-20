@@ -65,8 +65,59 @@
 
 
 
+    <!-- this is the category form startes here -->
+    <form class="categories" action="/posts" method="GET">
+      <div class="category-images">
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Tech" value="TECH"></input>
+          <img src="../static/images/newtech.jpg" alt="Tech" />
+          <span class="overlay-text">TECH</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Politics" value="Politics"></input>
+          <img src="../static/images/newpolitics.jpg" alt="Politics" />
+          <span class="overlay-text">POLITICS</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Economy" value="Economy"></input>
+          <img src="../static/images/neweconomy.jpg" alt="Economy" />
+          <span class="overlay-text">ECONOMY</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input>
+          <img src="../static/images/newecology.jpg" alt="Ecology" />
+          <span class="overlay-text">ECOLOGY</span>
+        </label>
+    </div>
+      <div class="submit-container">
+        <button class="submit-btn" type="submit">Submit Category Filter</button>
+    {{if ne .Homeresponse.Username "guest"}}
+        <button id="create-post-button" class="create-post-btn" type="button" >Create-Post</button>
+        {{end}}
 
+        
+<!-- <script> -->
+<!--         add event listener to view create post section -->
+<!--         </script> -->
+    </div>
+    </form>
 
+<script>
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+  // Load saved state from localStorage
+  checkboxes.forEach(checkbox => {
+    const saved = localStorage.getItem(checkbox.id);
+    if (saved !== null) {
+      checkbox.checked = JSON.parse(saved);
+    }
+
+    // Save state to localStorage on change
+    checkbox.addEventListener('change', () => {
+      localStorage.setItem(checkbox.id, checkbox.checked);
+    });
+  });
+</script>
     <!-- Hidden logout form -->
     <!-- <form id="logoutForm" action="/logout" method="POST" style="display: none;"> -->
     <!-- </form> -->
@@ -106,7 +157,7 @@
       <div class="blank">
       </div>
       {{else}}
-      <div class="create-post">
+      <div id="create-post" class="create-post">
 
     <form class="form" action="/create-post" method="POST" enctype="multipart/form-data">
         <div class="form-upper">
@@ -159,6 +210,19 @@
       {{end}}
 
 
+<script>
+  const button = document.getElementById('create-post-button');
+  const div = document.getElementById('create-post');
+
+      div.style.display = 'none'; // Hides the div
+  button.addEventListener('click', () => {
+    if (div.style.display === 'none') {
+      div.style.display = 'block'; // Resets to default
+    } else {
+      div.style.display = 'none'; // Hides the div
+    }
+  });
+</script>
 
 
 
@@ -182,6 +246,10 @@
             <div class="creator" >
 	      @{{.User_UUID}}
             </div>
+                  {{if eq .ImagePath "null"}}
+                  {{else}}
+                  <img src="../static{{.ImagePath}}" class="image"/>
+                  {{end}}
             </div>
 
                 <div class="post-upper-right">
@@ -199,10 +267,6 @@
 	      {{.Content}}
             </div>
 
-                  {{if eq .ImagePath "null"}}
-                  {{else}}
-                  <img src="../static{{.ImagePath}}" class="image"/>
-                  {{end}}
 
             </div>
 
