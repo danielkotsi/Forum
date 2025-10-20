@@ -354,6 +354,11 @@ article{
   white-space: pre-line;
   font-size:1.2rem;
 }
+.image{
+  width: 20rem;
+  height: auto;
+  border-radius: 5px;
+}
 .post-upper-right{
   width:60%;
 }

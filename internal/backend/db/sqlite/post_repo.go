@@ -17,7 +17,7 @@ type PostRepo struct{ DB *sql.DB }
 func NewPostRepo(db *sql.DB) *PostRepo { return &PostRepo{DB: db} }
 
 func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) ([]models.Post, error) {
-	q := `SELECT id, title, content, user_uuid, created_at FROM posts;` // avoid SELECT *
+	q := `SELECT id, title, content, user_uuid, image, created_at FROM posts;` // avoid SELECT *
 
 	if postCategories != nil {
 		q = "select distinct posts.* from posts join post_categories on posts.id==post_categories.post_id join categories on category_id==categories.id where "
@@ -34,7 +34,7 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 	for rows.Next() {
 		var p models.Post
 		var postime time.Time
-		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &postime); err != nil {
+		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &p.ImagePath, &postime); err != nil {
 			return nil, err
 		}
 		p.CreationDate = postime.Format("2006-01-02 15:04:05")
@@ -50,9 +50,9 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error {
 	post_id, _ := uuid.NewV4()
 
-	const q = `INSERT INTO posts(id,title, content, user_uuid,created_at) VALUES(?,?,?,?, datetime(?, 'unixepoch'));`
+	const q = `INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES(?,?,?,?,?, datetime(?, 'unixepoch'));`
 
-	_, err := r.DB.ExecContext(ctx, q, post_id, postinfo.Title, postinfo.Content, user_uuid, createdAt)
+	_, err := r.DB.ExecContext(ctx, q, post_id, postinfo.Title, postinfo.Content, user_uuid, postinfo.ImagePath, createdAt)
 	if err != nil {
 		return err
 	}
@@ -283,7 +283,7 @@ func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Pos
 	var post models.Post
 	var postime time.Time
 	for rows.Next() {
-		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.User_UUID, &postime); err != nil {
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.User_UUID, &post.ImagePath, &postime); err != nil {
 			return models.Post{}, err
 		}
 		post.CreationDate = postime.Format("2006-01-02 15:04:05")

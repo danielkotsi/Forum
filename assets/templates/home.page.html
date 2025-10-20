@@ -108,7 +108,7 @@
       {{else}}
       <div class="create-post">
 
-    <form class="form" action="/create-post" method="POST">
+    <form class="form" action="/create-post" method="POST" enctype="multipart/form-data">
         <div class="form-upper">
 
             <div class="upper-left">
@@ -121,6 +121,7 @@
             <div class="upper-right">
       <input type="text" name="title" id="title" placeholder="Title">
               <textarea name="content" id="content" placeholder="Content"></textarea> 
+              <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>
         </div>
           </div>
 
@@ -197,6 +198,12 @@
             <div class="post-content">
 	      {{.Content}}
             </div>
+
+                  {{if eq .ImagePath "null"}}
+                  {{else}}
+                  <img src="../static{{.ImagePath}}" class="image"/>
+                  {{end}}
+
             </div>
 
               </div>
