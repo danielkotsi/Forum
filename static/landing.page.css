@@ -206,3 +206,13 @@ line-height: 3.9rem;
   border-radius: 2px;         /* rounded corners */
   cursor: pointer;            /* pointer on hover */
 }
+
+.bottom-blank{
+  /* width:100vw; */
+  height:6vh;
+}
+.footer{
+
+  padding:10px 20px;
+  font-size:10px;
+}
