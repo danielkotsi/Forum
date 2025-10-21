@@ -68,8 +68,8 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 	return err
 }
 
-func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt int64) error {
-	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?)"
+func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt time.Time) error {
+	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?);"
 
 	_, err := r.DBlogger.LogExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
 	if err != nil {

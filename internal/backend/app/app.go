@@ -28,8 +28,8 @@ func New() (http.Handler, *sql.DB) {
 	absoluteTTL := time.Duration(time.Hour) * time.Duration(CONFIG.Durations.AbsoluteTTL)
 	// Repos
 	postRepo := sqlite.NewPostRepo(db, logfile)
-	userRepo := sqlite.NewUserRepo(db)
-	sessionRepo := sqlite.NewSessionRepo(db)
+	userRepo := sqlite.NewUserRepo(db, logfile)
+	sessionRepo := sqlite.NewSessionRepo(db, logfile)
 
 	// Services
 	postService := services.NewPostService(postRepo)

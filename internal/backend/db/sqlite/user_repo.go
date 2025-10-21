@@ -6,22 +6,25 @@ import (
 	"database/sql"
 	"errors"
 	"forum/internal/backend/models"
+	"os"
 )
 
-type UserRepo struct{ DB *sql.DB }
+type UserRepo struct{ DBlogger *DBlogger }
 
-func NewUserRepo(db *sql.DB) *UserRepo { return &UserRepo{DB: db} }
-
+func NewUserRepo(db *sql.DB, logfile *os.File) *UserRepo {
+	dblogger := &DBlogger{DB: db, logfile: logfile}
+	return &UserRepo{DBlogger: dblogger}
+}
 func (r *UserRepo) Create(ctx context.Context, u models.User) error {
 	const q = `INSERT INTO users(uuid, mail, username, password, type, createdAt) VALUES(?,?,?,?,?,?);`
-	_, err := r.DB.ExecContext(ctx, q, u.UUID, u.Mail, u.Username, u.Password, u.Role, u.CreationDate)
+	_, err := r.DBlogger.LogExecContext(ctx, q, u.UUID, u.Mail, u.Username, u.Password, u.Role, u.CreationDate)
 	return err
 }
 
 func (r *UserRepo) FindByUsername(ctx context.Context, username string) (models.User, error) {
 	const q = `SELECT uuid, mail, username, password, type, createdAt FROM users WHERE username = ?;`
 	var u models.User
-	err := r.DB.QueryRowContext(ctx, q, username).
+	err := r.DBlogger.DB.QueryRowContext(ctx, q, username).
 		Scan(&u.UUID, &u.Mail, &u.Username, &u.Password, &u.Role, &u.CreationDate)
 	if err == sql.ErrNoRows {
 		return models.User{}, errors.New("not found")
@@ -33,7 +36,7 @@ func (r *UserRepo) FindByUsername(ctx context.Context, username string) (models.
 func (r *UserRepo) FindByUUID(ctx context.Context, uuid string) (models.User, error) {
 	const q = `SELECT uuid, mail, username, password, type, createdAt FROM users WHERE uuid = ?;`
 	var u models.User
-	err := r.DB.QueryRowContext(ctx, q, uuid).
+	err := r.DBlogger.DB.QueryRowContext(ctx, q, uuid).
 		Scan(&u.UUID, &u.Mail, &u.Username, &u.Password, &u.Role, &u.CreationDate)
 	if err == sql.ErrNoRows {
 		return models.User{}, errors.New("not found")
@@ -43,12 +46,12 @@ func (r *UserRepo) FindByUUID(ctx context.Context, uuid string) (models.User, er
 
 func (r *UserRepo) DeleteByUUID(ctx context.Context, uuid string) error {
 	const q = `DELETE FROM users WHERE uuid = ?;`
-	_, err := r.DB.ExecContext(ctx, q, uuid)
+	_, err := r.DBlogger.LogExecContext(ctx, q, uuid)
 	return err
 }
 
 func (r *UserRepo) Update(ctx context.Context, u models.User) error {
 	const q = `UPDATE users SET mail = ?, username = ?, password = ?, type = ?, createdAt = ? WHERE uuid = ?;`
-	_, err := r.DB.ExecContext(ctx, q, u.Mail, u.Username, u.Password, u.Role, u.CreationDate, u.UUID)
+	_, err := r.DBlogger.LogExecContext(ctx, q, u.Mail, u.Username, u.Password, u.Role, u.CreationDate, u.UUID)
 	return err
 }
