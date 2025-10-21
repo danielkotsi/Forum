@@ -5,6 +5,7 @@ import (
 	"forum/internal/backend/models"
 	"log"
 	"os"
+	"os/exec"
 	"time"
 )
 
@@ -39,16 +40,32 @@ func (db *Database) CleanUpDatabase() error {
 
 	go func() error {
 		for range ticker.C {
-			query := "DELETE FROM sessions WHERE expiration < ?;"
-
-			_, err := db.DB.Exec(query, time.Now())
-			if err != nil {
-				log.Println(err)
-				return err
-			}
+			db.Maintain()
 		}
 		return nil
 	}()
 
 	return nil
+}
+
+func (db *Database) Maintain() error {
+	query := "DELETE FROM sessions WHERE expiration < ?;"
+
+	_, err := db.DB.Exec(query, time.Now())
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	db.CopyToBackUp()
+	if err := db.logfile.Truncate(0); err != nil {
+		log.Println(err)
+	}
+	return nil
+}
+func (db *Database) CopyToBackUp() {
+	command := exec.Command("cp", "../../forum.db", "../../back-up/backup.db")
+	err := command.Run()
+	if err != nil {
+		log.Println(err)
+	}
 }

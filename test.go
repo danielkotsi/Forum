@@ -2,13 +2,13 @@ package main
 
 import (
 	"fmt"
-	"forum/internal/utils"
+	"os/exec"
 )
 
 func main() {
-	q := "hello ?,?,?"
-
-	args := []any{1, 2, 3}
-	result := utils.FormatLoggingQuery(q, args...)
-	fmt.Println(result)
+	command := exec.Command("cp", "forum.db", "back-up.db")
+	err := command.Run()
+	if err != nil {
+		fmt.Println(err)
+	}
 }
