@@ -4,16 +4,18 @@ import (
 	"database/sql"
 	"forum/internal/backend/models"
 	"log"
+	"os"
 	"time"
 )
 
 type Database struct {
-	DB     *sql.DB
-	Config *models.Config
+	DB      *sql.DB
+	Config  *models.Config
+	logfile *os.File
 }
 
-func NewDatabase(conf *models.Config) *sql.DB {
-	db := &Database{Config: conf}
+func NewDatabase(conf *models.Config, logfile *os.File) *sql.DB {
+	db := &Database{Config: conf, logfile: logfile}
 	db.Initialize()
 	return db.DB
 }

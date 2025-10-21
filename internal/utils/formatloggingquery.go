@@ -11,5 +11,5 @@ func FormatLoggingQuery(q string, args ...any) (result string) {
 	for _, arg := range args {
 		result = strings.Replace(result, "?", fmt.Sprintf("%v", arg), 1)
 	}
-	return result
+	return result + "\n"
 }

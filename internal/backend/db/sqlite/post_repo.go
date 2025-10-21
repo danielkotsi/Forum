@@ -7,6 +7,7 @@ import (
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"log"
+	"os"
 	"time"
 
 	"github.com/gofrs/uuid"
@@ -14,8 +15,8 @@ import (
 
 type PostRepo struct{ DBlogger *DBlogger }
 
-func NewPostRepo(db *sql.DB) *PostRepo {
-	dblogger := &DBlogger{db}
+func NewPostRepo(db *sql.DB, logfile *os.File) *PostRepo {
+	dblogger := &DBlogger{DB: db, logfile: logfile}
 	return &PostRepo{DBlogger: dblogger}
 }
 
