@@ -12,9 +12,12 @@ import (
 	"github.com/gofrs/uuid"
 )
 
-type PostRepo struct{ DB *sql.DB }
+type PostRepo struct{ DBlogger *DBlogger }
 
-func NewPostRepo(db *sql.DB) *PostRepo { return &PostRepo{DB: db} }
+func NewPostRepo(db *sql.DB) *PostRepo {
+	dblogger := &DBlogger{db}
+	return &PostRepo{DBlogger: dblogger}
+}
 
 func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) ([]models.Post, error) {
 	q := `SELECT id, title, content, user_uuid, image, created_at FROM posts;` // avoid SELECT *
@@ -24,7 +27,7 @@ func (r *PostRepo) ListByCategory(ctx context.Context, postCategories []string) 
 
 		q = utils.DesignQueryBasedOnCategories(q, postCategories)
 	}
-	rows, err := r.DB.QueryContext(ctx, q)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, q)
 	if err != nil {
 		return nil, err
 	}
@@ -52,7 +55,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 
 	const q = `INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES(?,?,?,?,?, datetime(?, 'unixepoch'));`
 
-	_, err := r.DB.ExecContext(ctx, q, post_id, postinfo.Title, postinfo.Content, user_uuid, postinfo.ImagePath, createdAt)
+	_, err := r.DBlogger.LogExecContext(ctx, q, post_id, postinfo.Title, postinfo.Content, user_uuid, postinfo.ImagePath, createdAt)
 	if err != nil {
 		return err
 	}
@@ -67,7 +70,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt int64) error {
 	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?)"
 
-	_, err := r.DB.ExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
+	_, err := r.DBlogger.LogExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
 	if err != nil {
 		return err
 	}
@@ -84,7 +87,7 @@ func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id
 	}
 	q := "insert into post_categories (post_id,category_id) values(?,?);"
 	for _, cat_id := range category_ids {
-		_, err := r.DB.ExecContext(ctx, q, post_id, cat_id)
+		_, err := r.DBlogger.LogExecContext(ctx, q, post_id, cat_id)
 		if err != nil {
 			log.Println(err)
 			return err
@@ -100,7 +103,7 @@ func (r *PostRepo) ReturnCategoriesId(ctx context.Context, categories []string) 
 	if q == q1 {
 		return nil, nil
 	}
-	rows, err := r.DB.QueryContext(ctx, q1)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, q1)
 	if err != nil {
 		return ids, err
 	}
@@ -151,7 +154,7 @@ func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error 
 	}
 	query := "select like,dislike from reactions where user_uuid==? and post_id==?"
 
-	rows, err := r.DB.QueryContext(ctx, query, user.UUID, p.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID, p.ID)
 	if err != nil {
 		return err
 	}
@@ -189,7 +192,7 @@ func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error 
 func (r *PostRepo) FindPostNumofComments(ctx context.Context, p *models.Post) error {
 	query := "select count(*) from comments where post_id==?;"
 
-	rows, err := r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -206,7 +209,7 @@ func (r *PostRepo) FindPostNumofComments(ctx context.Context, p *models.Post) er
 func (r *PostRepo) FindPostNumofLikes(ctx context.Context, p *models.Post) error {
 	query := "select count(*) from reactions where post_id==? and like==TRUE;"
 
-	rows, err := r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -223,7 +226,7 @@ func (r *PostRepo) FindPostNumofLikes(ctx context.Context, p *models.Post) error
 func (r *PostRepo) FindPostNumofDislikes(ctx context.Context, p *models.Post) error {
 	query := "select count(*) from reactions where post_id==? and dislike==TRUE;"
 
-	rows, err := r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -240,7 +243,7 @@ func (r *PostRepo) FindPostNumofDislikes(ctx context.Context, p *models.Post) er
 func (r *PostRepo) FindPostCategories(ctx context.Context, p *models.Post) error {
 	query := "select distinct categories.name from categories join post_categories on categories.id==post_categories.category_id join posts on post_categories.post_id==posts.id where posts.id==?;"
 
-	rows, err := r.DB.QueryContext(ctx, query, p.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
 	if err != nil {
 		return err
 	}
@@ -258,7 +261,7 @@ func (r *PostRepo) FindPostCategories(ctx context.Context, p *models.Post) error
 
 func (r *PostRepo) FindPostCreator(ctx context.Context, p *models.Post) error {
 	query := "select users.username from users where uuid=?"
-	rows, err := r.DB.QueryContext(ctx, query, p.User_UUID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.User_UUID)
 	if err != nil {
 		return err
 	}
@@ -274,7 +277,7 @@ func (r *PostRepo) FindPostCreator(ctx context.Context, p *models.Post) error {
 
 func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Post, error) {
 	query := "select * from posts where id=?"
-	rows, err := r.DB.QueryContext(ctx, query, post_id)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, post_id)
 	if err != nil {
 		return models.Post{}, err
 	}
@@ -304,7 +307,7 @@ func (r *PostRepo) FindPostbyID(ctx context.Context, post_id string) (models.Pos
 func (r *PostRepo) FindCommentsofPost(ctx context.Context, post *models.Post) error {
 	q := "select * from comments where post_id==?;"
 
-	rows, err := r.DB.QueryContext(ctx, q, post.ID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, q, post.ID)
 	if err != nil {
 		return err
 	}
@@ -326,7 +329,7 @@ func (r *PostRepo) FindCommentsofPost(ctx context.Context, post *models.Post) er
 
 func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) error {
 	query := "select users.username from users where uuid=?"
-	rows, err := r.DB.QueryContext(ctx, query, p.User_UUID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.User_UUID)
 	if err != nil {
 		return err
 	}
@@ -343,7 +346,7 @@ func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) er
 func (r *PostRepo) ReturnUserLikeStatusOnPost(ctx context.Context, post_id string, user models.User) (likestatus string, err error) {
 	query := "select like from reactions where post_id==? and user_uuid=?;"
 
-	rows, err := r.DB.QueryContext(ctx, query, post_id, user.UUID)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, post_id, user.UUID)
 	if err != nil {
 		return "", err
 	}
@@ -400,7 +403,7 @@ func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.U
 func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User) error {
 	query := "delete from reactions where post_id==? and user_uuid=?;"
 
-	_, err := r.DB.ExecContext(ctx, query, post_id, user.UUID)
+	_, err := r.DBlogger.LogExecContext(ctx, query, post_id, user.UUID)
 	if err != nil {
 		return err
 	}
@@ -412,13 +415,13 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 
 	switch reactiontype {
 	case "like":
-		_, err := r.DB.ExecContext(ctx, query, user.UUID, post_id, true, false)
+		_, err := r.DBlogger.LogExecContext(ctx, query, user.UUID, post_id, true, false)
 		if err != nil {
 			return err
 		}
 		return nil
 	case "dislike":
-		_, err := r.DB.ExecContext(ctx, query, user.UUID, post_id, false, true)
+		_, err := r.DBlogger.LogExecContext(ctx, query, user.UUID, post_id, false, true)
 		if err != nil {
 			return err
 		}
