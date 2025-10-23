@@ -9,6 +9,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 )
 
@@ -22,17 +23,32 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := r.ParseForm(); err != nil {
+	if err := r.ParseMultipartForm(20); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not parse form:%v", err), 500)
 	}
 	var postFormValues struct {
 		Title      string   `json:"title"`
 		Content    string   `json:"content"`
 		Categories []string `json:"categories"`
+		ImagePath  string   `json:"imagepath"`
 	}
 	postFormValues.Title = r.Form["title"][0]
 	postFormValues.Content = r.Form["content"][0]
 	postFormValues.Categories = r.Form["categories"]
+	file, fileheader, err := r.FormFile("image")
+	if err != nil {
+		postFormValues.ImagePath = "null"
+	} else {
+
+		filename := fileheader.Filename
+		postFormValues.ImagePath = "/postimages/" + filename
+		imagedata, err := io.ReadAll(file)
+		if err != nil {
+			h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not read file :%v", err), 500)
+		}
+
+		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+	}
 
 	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))

@@ -85,7 +85,7 @@ func (s *PostService) CreateComment(ctx context.Context, r *http.Request, user m
 	}
 
 	fmt.Println(commentContent)
-	return s.posts.CreateComment(ctx, commentContent, user.UUID, post_id, time.Now().Unix())
+	return s.posts.CreateComment(ctx, commentContent, user.UUID, post_id, time.Now())
 }
 func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user models.User) error {
 	decoder := json.NewDecoder(r.Body)

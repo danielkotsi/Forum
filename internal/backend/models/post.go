@@ -15,6 +15,7 @@ type Post struct {
 	NumberOfLikes    int
 	NumberOfDislikes int
 	Comments         []Comment
+	ImagePath        string
 	// BestComment      Comment
 	//The Best Comment atribute can be implemented in order to show in the home page under the post the best comment for each post
 }
@@ -31,4 +32,5 @@ type PostInfo struct {
 	Title      string
 	Content    string
 	Categories []string
+	ImagePath  string
 }

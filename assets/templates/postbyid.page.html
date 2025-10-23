@@ -65,6 +65,11 @@
 
 
       <div class="post-middle">
+        {{if eq .Response.Post.ImagePath "null"}}
+	{{else}}
+        <img src="../static{{.Response.Post.ImagePath}}" class="image"/>
+	  <div class="image-blank"></div>
+        {{end}}
       <div class="content">
 	{{.Response.Post.Content}}
       </div>
@@ -151,7 +156,7 @@
 
 
   <footer>
-  <p class="footer">© 2025 MyForum.By Daniel Kotsi. All rights reserved.</p>
+  <p class="footer">© 2025 MyForum. All rights reserved.</p>
 </footer>
 </html>
 

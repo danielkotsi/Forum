@@ -6,6 +6,7 @@ import (
 	"forum/internal/backend/models"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -14,12 +15,13 @@ import (
 )
 
 type Database struct {
-	DB     *sql.DB
-	Config *models.Config
+	DB      *sql.DB
+	Config  *models.Config
+	logfile *os.File
 }
 
-func NewDatabase(conf *models.Config) *sql.DB {
-	db := &Database{Config: conf}
+func NewDatabase(conf *models.Config, logfile *os.File) *sql.DB {
+	db := &Database{Config: conf, logfile: logfile}
 	db.Initialize()
 	return db.DB
 }
@@ -73,13 +75,7 @@ func (db *Database) CleanUpDatabase() error {
 
 	go func() error {
 		for range ticker.C {
-			query := "DELETE FROM sessions WHERE expiration < ?;"
-
-			_, err := db.DB.Exec(query, time.Now())
-			if err != nil {
-				log.Println(err)
-				return err
-			}
+			db.Maintain()
 		}
 		return nil
 	}()
@@ -106,4 +102,26 @@ func (db *Database) runMigration(path string) error {
 	}
 	log.Println("Migration executed successfully.")
 	return nil
+}
+
+func (db *Database) Maintain() error {
+	query := "DELETE FROM sessions WHERE expiration < ?;"
+
+	_, err := db.DB.Exec(query, time.Now())
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	db.CopyToBackUp()
+	if err := db.logfile.Truncate(0); err != nil {
+		log.Println(err)
+	}
+	return nil
+}
+func (db *Database) CopyToBackUp() {
+	command := exec.Command("cp", "../../forum.db", "../../back-up/backup.db")
+	err := command.Run()
+	if err != nil {
+		log.Println(err)
+	}
 }
