@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"forum/internal/frontend/repositories"
+	front_end_repo "forum/internal/frontend/repositories"
+	"io"
+	"log"
 	"net/http"
 	"strings"
 )
@@ -83,60 +85,111 @@ func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var payload struct{ Username, Password string }
-	payload.Username = r.FormValue("username")
-	payload.Password = r.FormValue("password")
-
-	data, _ := json.Marshal(payload)
-
-	r.Header.Set("Content-Type", "application/json")
-
-	resp, err := h.FrontEndService.Do(r, w, "POST", "/login", bytes.NewBuffer(data))
+	// Read the request body
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		log.Println("Error reading request body:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+		})
+		return
+	}
+	defer r.Body.Close()
+
+	log.Println("Frontend received login request, proxying to backend...")
+
+	// Proxy to backend
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/login", bytes.NewReader(body))
+	if err != nil {
+		log.Println("Backend connection error:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+		})
 		return
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode >= 400 {
-		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+	log.Printf("Backend responded with status: %d\n", resp.StatusCode)
+
+	// Read backend response
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Println("Error reading backend response:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+		})
 		return
 	}
 
-	http.Redirect(w, r, "/posts", http.StatusFound)
+	log.Printf("Backend response body: %s\n", string(responseBody))
+
+	// Forward backend response to client
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(resp.StatusCode)
+	w.Write(responseBody)
 }
 
 func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		return
-	}
-
-	var payload struct {
-		Mail     string `json:"mail"`
-		Username string `json:"username"`
-		Password string `json:"password"`
-		Role     string `json:"role"`
-	}
-	payload.Mail = r.FormValue("mail")
-	payload.Username = r.FormValue("username")
-	payload.Password = r.FormValue("password")
-	payload.Role = "user"
-
-	data, _ := json.Marshal(payload)
-	resp, err := h.FrontEndService.Do(r, w, "POST", "/sign-up", bytes.NewBuffer(data))
+	// Read the request body
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		log.Println("Error reading request body:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"success": false,
+			"errors":  []string{"Failed to read request"},
+		})
 		return
 	}
+	defer r.Body.Close()
 
+	log.Println("Frontend received signup request, proxying to backend...")
+
+	// Proxy to backend
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/signup", bytes.NewReader(body))
+	if err != nil {
+		log.Println("Backend connection error:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"success": false,
+			"errors":  []string{"Backend server unavailable"},
+		})
+		return
+	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode >= 400 {
-		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+	log.Printf("Backend responded with status: %d\n", resp.StatusCode)
+
+	// Read backend response
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Println("Error reading backend response:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"success": false,
+			"errors":  []string{"Failed to process response"},
+		})
 		return
 	}
-	http.Redirect(w, r, "/", http.StatusFound)
+
+	log.Printf("Backend response body: %s\n", string(responseBody))
+
+	// Forward backend response to client
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(resp.StatusCode)
+	w.Write(responseBody)
 }
 
 func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {

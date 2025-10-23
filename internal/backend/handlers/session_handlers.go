@@ -17,7 +17,7 @@ type SessionHandler struct {
 
 func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -33,17 +33,30 @@ func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
 	user, err := h.UserService.ValidateCredentials(r.Context(), userInput.Username, userInput.Password)
 	if err != nil {
 		log.Printf("Login failed for user %s: %v", userInput.Username, err)
-		utils.JsonResponse(w, "Invalid credentials", http.StatusUnauthorized)
+		utils.ErrorResponse(w, "Invalid credentials", http.StatusUnauthorized)
 		return
 	}
+
+	if !user.Verified {
+		log.Printf("Login attempt for unverified user: %s", user.Username)
+		resp := map[string]any{
+			"success":  false,
+			"verified": false,
+			"message":  "Email not verified. Please verify your account.",
+		}
+		log.Printf("Response being sent: %+v", resp)
+		utils.JsonResponse(w, resp, http.StatusUnauthorized)
+		return
+	}
+
+	log.Printf("Login successful for user: %s", user.Username)
 
 	cookieValue, err := h.SessionService.CreateOrGet(r.Context(), user.UUID)
 	if err != nil {
 		log.Printf("Session creation failed for user %s: %v", user.Username, err)
-		utils.JsonResponse(w, "Session creation failed", http.StatusInternalServerError)
+		utils.ErrorResponse(w, "Session creation failed", http.StatusInternalServerError)
 		return
 	}
-	log.Printf("Login successful for user: %s", user.Username)
 	log.Printf("Session created successfully for user %s, cookie: %s", user.Username, cookieValue)
 
 	http.SetCookie(w, &http.Cookie{
@@ -53,7 +66,11 @@ func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
 		HttpOnly: true,
 		MaxAge:   900,
 	})
-	utils.JsonResponse(w, "User Logged In", 200)
+	utils.JsonResponse(w, map[string]any{
+		"success":  true,
+		"verified": true,
+		"message":  "User Logged In",
+	}, http.StatusOK)
 }
 
 func (h *SessionHandler) LogoutUser(w http.ResponseWriter, r *http.Request) {

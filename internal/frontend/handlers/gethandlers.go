@@ -5,9 +5,10 @@ import (
 	"errors"
 	"fmt"
 	"forum/internal/backend/models"
-	"forum/internal/frontend/repositories"
+	front_end_repo "forum/internal/frontend/repositories"
 	"forum/internal/utils"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 )
@@ -161,12 +162,38 @@ func (h *GetHandlers) GetLoginPage(w http.ResponseWriter, r *http.Request) {
 
 func (h *GetHandlers) GetSignUpPage(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil)
-	if err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil); err != nil {
+		log.Println("Error rendering signup page:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
+}
+
+func (h *GetHandlers) VerifyEmail(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	success := r.URL.Query().Get("success")
+	msg := r.URL.Query().Get("msg")
+
+	data := struct {
+		Success bool
+		Message string
+	}{
+		Success: success == "true",
+		Message: msg,
+	}
+
+	// χρησιμοποιούμε το FrontEndService.Tmpl (όπως όλα τα άλλα pages)
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "verify.page.html", data); err != nil {
+		log.Println("Error rendering verify page:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }
 

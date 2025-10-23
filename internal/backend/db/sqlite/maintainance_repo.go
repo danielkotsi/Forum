@@ -2,9 +2,15 @@ package sqlite
 
 import (
 	"database/sql"
+	"fmt"
 	"forum/internal/backend/models"
 	"log"
+	"os"
+	"path/filepath"
+	"strings"
 	"time"
+
+	_ "github.com/mattn/go-sqlite3"
 )
 
 type Database struct {
@@ -19,15 +25,45 @@ func NewDatabase(conf *models.Config) *sql.DB {
 }
 
 func (db *Database) Initialize() {
-	//over here i can add the db path from the config
-	newdb, err := sql.Open("sqlite3", "../../forum.db")
+	// ✅ παίρνουμε το path από το config (ή βάζουμε default)
+	dbPath := "../../forum.db"
+	if dbPath == "" {
+		dbPath = "../../forum.db"
+	}
+
+	// ✅ αν η βάση δεν υπάρχει, τη δημιουργούμε
+	isNewDB := false
+	if _, err := os.Stat(dbPath); os.IsNotExist(err) {
+		file, err := os.Create(dbPath)
+		if err != nil {
+			log.Fatalf("failed to create database file: %v", err)
+		}
+		file.Close()
+		isNewDB = true
+		log.Println("Database file created successfully.")
+	}
+
+	// ✅ σύνδεση
+	newdb, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		log.Fatal(err)
 	}
 	db.DB = newdb
+
+	// ✅ αν είναι νέα βάση, τρέχουμε migration
+	if isNewDB {
+		migrationPath := "../../assets/migrations/posts.sql"
+		if err := db.runMigration(migrationPath); err != nil {
+			log.Fatalf("migration failed: %v", err)
+		}
+	}
+
+	// ✅ cleanup process
 	if err := db.CleanUpDatabase(); err != nil {
 		log.Println(err)
 	}
+
+	log.Println("Database initialized successfully.")
 }
 
 func (db *Database) CleanUpDatabase() error {
@@ -48,5 +84,26 @@ func (db *Database) CleanUpDatabase() error {
 		return nil
 	}()
 
+	return nil
+}
+
+func (db *Database) runMigration(path string) error {
+	content, err := os.ReadFile(filepath.Clean(path))
+	if err != nil {
+		return fmt.Errorf("failed to read migration file: %w", err)
+	}
+
+	// Διαχωρισμός των queries με ';'
+	queries := strings.Split(string(content), ";")
+	for _, query := range queries {
+		query = strings.TrimSpace(query)
+		if query == "" {
+			continue
+		}
+		if _, err := db.DB.Exec(query); err != nil {
+			return fmt.Errorf("failed to execute query: %w\nQuery: %s", err, query)
+		}
+	}
+	log.Println("Migration executed successfully.")
 	return nil
 }

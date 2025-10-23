@@ -11,7 +11,6 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background: url("../static/images/forumbackround.jpg") no-repeat center/cover;
   opacity: 0.1;        /* adjust transparency */
   z-index: -1;          /* behind all content */
 }
@@ -53,4 +52,154 @@ body {
 
 .centered-form button:hover {
   background-color:#555555;
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* σκοτεινό φόντο */
+  display: none; /* κρυφό αρχικά */
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* === Εσωτερικό κουτί του popup === */
+.popup-content {
+  background: #000;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  animation: popupFadeIn 0.3s ease-out;
+}
+
+/* === Κουμπί κλεισίματος === */
+.popup-content button {
+  margin-top: 1rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.popup-content button:hover {
+  background-color: #0056b3;
+}
+
+/* === Εμφάνιση === */
+.popup.show {
+  display: flex;
+}
+
+/* === Εφέ εμφάνισης === */
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 0 20px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* pushes left + right groups apart */
+  align-items: center;            /* vertically centers everything */
+  padding: 0px 35px;
+  padding-top:30px;
+  font-family: 'Kaisei Opti', serif;
+  background-color:black;
+}
+.navbar-left {
+  display: flex;
+  gap: 5px; /* space between left items */
+
+}
+
+/* Right group: items side-by-side */
+.navbar-right {
+  display: flex;
+  gap: 15px; /* space between right items */
+}
+
+
+.logo{
+  font-weight: normal;
+  color: white;
+  font-size:3rem;
+line-height: 1;
+}
+
+
+.user{
+  font-weight: normal;
+  font-size:1.7rem;
+line-height: 3.9rem;
+}
+
+.logout-btn{
+  outline:none;
+  border:none;
+  margin:0.9rem 0px;
+  padding: 14px 16px;
+  background-color: white;
+  color: black;
+  text-decoration: none;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size:1.6rem;
+  font-family: 'Kaisei Opti', serif;
+}
+
+.btn {
+  margin:0.9rem 0px;
+  padding: 14px 16px;
+  background-color: white;
+  color: black;
+  text-decoration: none;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size:1.6rem;
+}
+
+.line {
+  width: 1px;
+  height: 45px;
+  background-color: white;
+  margin: 5px 10px;
+}
+.navbar-left {
+  display: flex;
+  gap: 5px; /* space between left items */
+}
+
+.navbar-right {
+  display: flex;
+  gap: 15px; /* space between right items */
 }

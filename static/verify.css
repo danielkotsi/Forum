@@ -1,0 +1,13 @@
+ body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f8f8f8;
+        }
+        h1 {
+            color: "{{if .Success}}#4CAF50{{else}}#F44336{{end}}";
+        }
+        a {
+            text-decoration: none;
+            color: #2196F3;
+        }

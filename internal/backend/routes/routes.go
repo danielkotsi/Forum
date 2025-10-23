@@ -26,7 +26,8 @@ func (r *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /dislike-post/", r.PostHandler.DislikePost)
 
 	// Users
-	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)
+	mux.HandleFunc("POST /signup", r.UserHandler.CreateUser)
+	mux.HandleFunc("GET /verify", r.UserHandler.VerifyEmail)
 
 	// Sessions
 	mux.HandleFunc("POST /login", r.SessionHandler.LoginUser)
