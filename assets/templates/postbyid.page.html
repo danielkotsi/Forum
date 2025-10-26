@@ -32,6 +32,15 @@
 
     </nav>
 
+ <!-- Error Popup -->
+  <div class="popup error" id="error-popup">
+    <div class="popup-content">
+    <h2 class="error-message" >User Action from Guest
+        Please Log In</h2>
+    <a class="error-btn" href="/login">Go to Log In Page</a>
+      <button class="button" onclick="closePopup('error-popup')">Close</button>
+    </div>
+  </div>
 <section class="post-section">
 <div class="big-line-top">
     </div>
@@ -81,9 +90,11 @@
 	<div class="num">
 	{{.Response.Post.NumberOfLikes}}
 	</div>
-	<div class="like">
-	  like
-      </div>
+	    {{if .Response.Post.Liked}}
+	    <button class="liked" id="{{.Response.Post.ID}}" name="like-btn">like</button>
+	    {{else}}
+	    <button class="unliked" id="{{.Response.Post.ID}}" name="like-btn">like</button>
+	    {{end}}
       </div>
 
       
@@ -91,9 +102,11 @@
 	<div class="num">
 	{{.Response.Post.NumberOfDislikes}}
 	</div>
-	<div class="like">
-	  dislike
-      </div>
+	    {{if .Response.Post.Liked}}
+	    <button class="liked" id="{{.Response.Post.ID}}" name="dislike-btn">dislike</button>
+	    {{else}}
+	    <button class="unliked" id="{{.Response.Post.ID}}" name="dislike-btn">dislike</button>
+	    {{end}}
       </div>
       <time class="time" datetime="{{.Response.Post.CreationDate}}">{{.Response.Post.CreationDate}}</time>
       </div>
@@ -155,6 +168,7 @@
 
 
 
+ <script src="/static/postbyid.page.js"></script>
   <footer>
   <p class="footer">© 2025 MyForum. All rights reserved.</p>
 </footer>

@@ -9,6 +9,13 @@ function confirmLogout() {
 		document.getElementById('logoutForm').submit();
 	}
 }
+function showPopup(id) {
+	document.getElementById(id).classList.add('show');
+}
+
+function closePopup(id) {
+	document.getElementById(id).classList.remove('show');
+}
 
 
 
@@ -30,14 +37,16 @@ checkboxes.forEach(checkbox => {
 
 
 
-div.style.display = 'none'; // Hides the div
-button.addEventListener('click', () => {
-	if (div.style.display === 'none') {
-		div.style.display = 'block'; // Resets to default
-	} else {
-		div.style.display = 'none'; // Hides the div
-	}
-});
+if (div) {
+	div.style.display = 'none'; // Hides the div
+	button.addEventListener('click', () => {
+		if (div.style.display === 'none') {
+			div.style.display = 'block'; // Resets to default
+		} else {
+			div.style.display = 'none'; // Hides the div
+		}
+	});
+}
 
 
 //add event listeners to react on click
@@ -59,9 +68,11 @@ likebtns.forEach((btn) => {
 				console.log('success');
 				window.location.reload();
 			} else {
+				showPopup('error-popup');
 				console.log('error');
 			}
 		} catch (error) {
+			showPopup('error-popup');
 			console.log(error);
 		}
 
@@ -87,9 +98,11 @@ dislikebtns.forEach((btn) => {
 				console.log('success');
 				window.location.reload();
 			} else {
+				showPopup('error-popup');
 				console.log('error');
 			}
 		} catch (error) {
+			showPopup('error-popup');
 			console.log(error);
 		}
 
@@ -98,47 +111,4 @@ dislikebtns.forEach((btn) => {
 });
 
 
-
-// form.addEventListener('submit', async (e) => {
-// 	e.preventDefault();
-//
-// 	// Clear messages
-// 	errorList.innerHTML = '';
-//
-//
-// 	try {
-// 		const response = await fetch('/signup', {
-// 			method: 'POST',
-// 			headers: { 'Content-Type': 'application/json' },
-// 			body: JSON.stringify(formData)
-// 		});
-//
-// 		const data = await response.json();
-//
-// 		if (data.success) {
-// 			successMessage.textContent = data.message || 'Registration successful!';
-// 			showPopup('success-popup');
-// 			form.reset();
-// 			setTimeout(() => window.location.href = '/login', 2000);
-// 		} else {
-// 			if (data.errors && data.errors.length > 0) {
-// 				data.errors.forEach(error => {
-// 					const li = document.createElement('li');
-// 					li.textContent = error;
-// 					errorList.appendChild(li);
-// 				});
-// 			} else {
-// 				const li = document.createElement('li');
-// 				li.textContent = data.message || 'An unknown error occurred.';
-// 				errorList.appendChild(li);
-// 			}
-// 			showPopup('error-popup');
-// 		}
-// 	} catch (error) {
-// 		const li = document.createElement('li');
-// 		li.textContent = 'Network error. Please try again.';
-// 		errorList.appendChild(li);
-// 		showPopup('error-popup');
-// 	}
-// });
 
