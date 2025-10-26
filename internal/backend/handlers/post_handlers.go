@@ -53,7 +53,7 @@ func (h *PostHandler) CreateComment(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user := r.Context().Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		utils.JsonResponse(w, "User Action from guest", http.StatusInternalServerError)
 		return
 
@@ -73,7 +73,7 @@ func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user := r.Context().Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
 		return
 
@@ -92,7 +92,7 @@ func (h *PostHandler) LikePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	user := r.Context().Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
 		return
 
@@ -112,7 +112,7 @@ func (h *PostHandler) DislikePost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user := r.Context().Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
 		return
 

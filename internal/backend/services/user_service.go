@@ -3,10 +3,10 @@ package services
 import (
 	"context"
 	"errors"
-	"time"
-
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
+	"net/http"
+	"time"
 
 	"github.com/gofrs/uuid"
 	"golang.org/x/crypto/bcrypt"
@@ -18,6 +18,18 @@ type UserService struct {
 
 func NewUserService(ur repository.UserRepository) *UserService { return &UserService{users: ur} }
 
+func (s *UserService) GetProfile(ctx context.Context, r *http.Request) (resp models.User, err error) {
+
+	user := ctx.Value("user").(models.User)
+	if user.UUID == "" {
+		return resp, errors.New("User Action from Guest")
+	}
+	err = s.users.GetProfile(ctx, &user)
+	if err != nil {
+		return resp, err
+	}
+	return resp, nil
+}
 func (s *UserService) Register(ctx context.Context, mail, username, password, role string) error {
 	uid, _ := uuid.NewV4()
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)

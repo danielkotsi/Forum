@@ -15,7 +15,7 @@
     {{if eq .Response.Username "guest"}}
       <div class="user">Guest</div>
         {{else}}
-        <div class="user">@{{.Response.Username}}</div>
+        <a class="user" href="/profile">@{{.Response.Username}}</a>
         {{end}}
     </div>
 

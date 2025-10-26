@@ -6,6 +6,11 @@ type PostResponse struct {
 	Posts    []Post   `json:"posts"`
 }
 
+type ProfileResponse struct {
+	User         User   `json:"username"`
+	LikedPosts   []Post `json:"liked"`
+	CreatedPosts []Post `json:"created"`
+}
 type PostByIdResponse struct {
 	Username string
 	Post     Post

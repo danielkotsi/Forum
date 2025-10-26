@@ -22,7 +22,7 @@
     {{if eq .Homeresponse.Username "guest"}}
       <div class="user">Guest</div>
         {{else}}
-        <div class="user">@{{.Homeresponse.Username}}</div>
+        <a class="user" href="/profile">@{{.Homeresponse.Username}}</a>
         {{end}}
     </div>
 

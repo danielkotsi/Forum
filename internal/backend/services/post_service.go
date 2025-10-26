@@ -24,7 +24,7 @@ func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.Po
 	var username string
 	var categories []string
 	user := ctx.Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		username = "guest"
 	} else {
 		username = user.Username
@@ -58,7 +58,7 @@ func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models
 	var response models.PostByIdResponse
 
 	user := ctx.Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.UUID == "" {
 		username = "guest"
 	} else {
 		username = user.Username

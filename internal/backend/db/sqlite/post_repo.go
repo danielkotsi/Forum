@@ -150,7 +150,7 @@ func (r *PostRepo) FindPostInfo(ctx context.Context, p *models.Post) error {
 
 func (r *PostRepo) FindIfUserReacted(ctx context.Context, p *models.Post) error {
 	user := ctx.Value("user").(models.User)
-	if (user == models.User{}) {
+	if user.Username == "" {
 		return nil
 	}
 	query := "select like,dislike from reactions where user_uuid==? and post_id==?"

@@ -61,6 +61,41 @@ func (h *GetHandlers) GetLanding(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
 }
+func (h *GetHandlers) GetProfile(w http.ResponseWriter, r *http.Request) {
+	urltocallBackEnd := "/profile"
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	resp, err := h.FrontEndService.Do(r, w, "GET", urltocallBackEnd, nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error reading response:%v", err), 500)
+		return
+	}
+
+	var home models.PostResponse
+	if err := json.Unmarshal(data, &home); err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
+		return
+	}
+
+	utils.ReversePosts(&home.Posts)
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": home}); err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+	}
+}
 func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 	urltocallBackEnd := "/"
 	if r.Method != http.MethodGet {

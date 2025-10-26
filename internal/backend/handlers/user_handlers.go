@@ -36,3 +36,18 @@ func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 
 	utils.JsonResponse(w, "User created", 200)
 }
+
+func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	resp, err := h.UserService.GetProfile(r.Context(), r)
+	if err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	utils.JsonResponse(w, resp, 200)
+}

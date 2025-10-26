@@ -23,7 +23,11 @@
     <div class="navbar-left">
       <div class="logo">.MyForum</div>
       <div class="line"></div>
+    {{if eq .Homeresponse.Username "guest"}}
       <div class="user">Guest</div>
+        {{else}}
+        <a class="user" href="/profile">@{{.Homeresponse.Username}}</a>
+        {{end}}
     </div>
 
     <div class="navbar-right">

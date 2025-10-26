@@ -27,6 +27,7 @@ func (r *Router) Setup() http.Handler {
 
 	// Users
 	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)
+	mux.HandleFunc("GET /profile", r.UserHandler.GetProfile)
 
 	// Sessions
 	mux.HandleFunc("POST /login", r.SessionHandler.LoginUser)

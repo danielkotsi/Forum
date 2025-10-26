@@ -55,3 +55,39 @@ func (r *UserRepo) Update(ctx context.Context, u models.User) error {
 	_, err := r.DBlogger.LogExecContext(ctx, q, u.Mail, u.Username, u.Password, u.Role, u.CreationDate, u.UUID)
 	return err
 }
+
+func (r *UserRepo) GetProfile(ctx context.Context, user *models.User) error {
+	err := r.FindCreatedPosts(ctx, user)
+	if err != nil {
+		return err
+	}
+	err = r.FindLikedPosts(ctx, user)
+	if err != nil {
+		return err
+	}
+	err = r.FindUserNotifications(ctx, user)
+	if err != nil {
+		return err
+	}
+	err = r.FindUserActivities(ctx, user)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *UserRepo) FindCreatedPosts(ctx context.Context, user *models.User) error {
+	return nil
+}
+
+func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error {
+	return nil
+}
+
+func (r *UserRepo) FindUserNotifications(ctx context.Context, user *models.User) error {
+	return nil
+}
+
+func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) error {
+	return nil
+}
