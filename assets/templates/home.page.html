@@ -6,13 +6,6 @@
 		<title>Document</title>
   <link rel="stylesheet" href="/static/style.css" />
   <link rel="stylesheet" href="/static/home.page.css" />
-    <script>
-      function confirmLogout() {
-        if (confirm("Are you sure you want to logout?")) {
-          document.getElementById('logoutForm').submit();
-        }
-      }
-    </script>
   </head>
   <body>
 
@@ -43,19 +36,6 @@
     </form>
     </div>
     {{end}}
-    <!-- {{if eq .Homeresponse.Username "guest"}} -->
-    <!--   <div> -->
-    <!--     Guest -->
-    <!--   </div> -->
-    <!--     <button><a href="/signup">Sign Up</a></button> -->
-    <!--     <button><a href="/login">Login</a></button> -->
-    <!-- {{else}} -->
-    <!--   <div> -->
-    <!--    @{{.Homeresponse.Username}} -->
-    <!--   </div> -->
-    <!--     <button onclick="confirmLogout()">Logout</button> -->
-    <!-- {{end}} -->
-
     </nav>
 
 
@@ -94,63 +74,14 @@
     {{if ne .Homeresponse.Username "guest"}}
         <button id="create-post-button" class="create-post-btn" type="button" >Create-Post</button>
         {{end}}
-
-        
-<!-- <script> -->
-<!--         add event listener to view create post section -->
-<!--         </script> -->
     </div>
     </form>
 
-<script>
-  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-
-  // Load saved state from localStorage
-  checkboxes.forEach(checkbox => {
-    const saved = localStorage.getItem(checkbox.id);
-    if (saved !== null) {
-      checkbox.checked = JSON.parse(saved);
-    }
-
-    // Save state to localStorage on change
-    checkbox.addEventListener('change', () => {
-      localStorage.setItem(checkbox.id, checkbox.checked);
-    });
-  });
-</script>
-    <!-- Hidden logout form -->
-    <!-- <form id="logoutForm" action="/logout" method="POST" style="display: none;"> -->
-    <!-- </form> -->
-    
-    <!---->
-    <!-- <form action="/posts" method="GET"> -->
-    <!--   <label> -->
-    <!--     <input type="checkbox"name="categories" id="Tech" value="TECH"></input> -->
-    <!--     Tech -->
-    <!--   </label> -->
-    <!--   <label> -->
-    <!--     <input type="checkbox"name="categories" id="Politics" value="Politics"></input> -->
-    <!--     Politics -->
-    <!--   </label> -->
-    <!--   <label> -->
-    <!--     <input type="checkbox"name="categories" id="Economy" value="Economy"></input> -->
-    <!--     Economy -->
-    <!--   </label> -->
-    <!--   <label> -->
-    <!--     <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input> -->
-    <!--     Ecology -->
-    <!--   </label> -->
-    <!--     <button type="submit">Submit Category Filter</button> -->
-    <!-- </form> -->
 
 
 
 
     <div class="main-container">
-
-
-
-
 
 
     {{if eq .Homeresponse.Username "guest"}}
@@ -210,23 +141,6 @@
       {{end}}
 
 
-<script>
-  const button = document.getElementById('create-post-button');
-  const div = document.getElementById('create-post');
-
-      div.style.display = 'none'; // Hides the div
-  button.addEventListener('click', () => {
-    if (div.style.display === 'none') {
-      div.style.display = 'block'; // Resets to default
-    } else {
-      div.style.display = 'none'; // Hides the div
-    }
-  });
-</script>
-
-
-
-
 
       <div class="posts">
           {{ range .Homeresponse.Posts }}
@@ -237,10 +151,10 @@
 
           <div class="post-line"></div>
 
-          <a href="postbyid/{{.ID}}">
 
             <article id="{{.ID}}">
 
+          <a href="postbyid/{{.ID}}">
               <div class="post-upper">
                 <div class="post-upper-left">
             <div class="creator" >
@@ -271,9 +185,7 @@
             </div>
 
               </div>
-
-
-
+          </a>
 
 
               <div class="post-lower">
@@ -282,13 +194,9 @@
 	      {{.NumberOfLikes}}
             </div>
           {{if  .Liked }}
-          <form  action="like-post/{{.ID}}" method="POST">
-            <input type="submit" class="liked" value="like"></input>
-              </form>
+                <button name="like-btn" id="{{.ID}}" class="liked">like </button>
               {{else}}
-          <form action="like-post/{{.ID}}" method="POST">
-            <input type="submit" value="like" class="unliked"></input>
-              </form>
+                <button name="like-btn" id="{{.ID}}" class="unliked">like</button>
               {{end}}
                 </div>
 
@@ -297,13 +205,9 @@
 	      {{.NumberOfDislikes}}
             </div>
               {{if  .Disliked }}
-          <form action="dislike-post/{{.ID}}" method="POST">
-            <input type="submit" class="liked" value="dislike"></input>
-              </form>
+                <button name="dislike-btn" id="{{.ID}}" class="liked">dislike</button>
               {{else}}
-          <form action="dislike-post/{{.ID}}" method="POST">
-            <input type="submit" value="dislike" class="unliked"></input>
-              </form>
+                <button name="dislike-btn" id="{{.ID}}" class="unliked">dislike</button>
               {{end}}
                   </div>
 
@@ -323,7 +227,6 @@
 
 
           </article>
-          </a>
         </div>
         {{end}}
 
@@ -346,6 +249,6 @@
   <footer>
   <p class="footer">© 2025 MyForum. All rights reserved.</p>
 </footer>
-
+ <script src="/static/home.page.js"></script>
   </body>
 </html>

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"forum/internal/frontend/repositories"
+	"forum/internal/utils"
 	"io"
 	"net/http"
 	"os"
@@ -194,8 +195,7 @@ func (h *PostHandlers) PostLikePost(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
-	urltoredirect := fmt.Sprintf("/posts#%v", strings.TrimPrefix(r.URL.Path, "/like-post/"))
-	http.Redirect(w, r, urltoredirect, http.StatusFound)
+	utils.SuccessResponse(w, "Successful reaction from user", 200)
 }
 
 func (h *PostHandlers) PostDislikePost(w http.ResponseWriter, r *http.Request) {
@@ -216,6 +216,5 @@ func (h *PostHandlers) PostDislikePost(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
 		return
 	}
-	urltoredirect := fmt.Sprintf("/posts#%v", strings.TrimPrefix(r.URL.Path, "/dislike-post/"))
-	http.Redirect(w, r, urltoredirect, http.StatusFound)
+	utils.SuccessResponse(w, "Successful reaction from user", 200)
 }
