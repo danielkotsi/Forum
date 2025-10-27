@@ -100,8 +100,7 @@ func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user mode
 
 func (s *PostService) LikePost(ctx context.Context, r *http.Request, user models.User) error {
 	post_id := strings.TrimPrefix(r.URL.Path, "/like-post/")
-	fmt.Println(post_id)
-	err := s.posts.LikeButton(ctx, post_id, user)
+	err := s.posts.LikeButton(ctx, post_id, user, "post")
 	if err != nil {
 		log.Println(err)
 		return err
@@ -111,8 +110,27 @@ func (s *PostService) LikePost(ctx context.Context, r *http.Request, user models
 
 func (s *PostService) DislikePost(ctx context.Context, r *http.Request, user models.User) error {
 	post_id := strings.TrimPrefix(r.URL.Path, "/dislike-post/")
-	fmt.Println(post_id)
-	err := s.posts.DislikeButton(ctx, post_id, user)
+	err := s.posts.DislikeButton(ctx, post_id, user, "post")
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+func (s *PostService) LikeComment(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/like-comment/")
+	err := s.posts.LikeButton(ctx, post_id, user, "comment")
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+func (s *PostService) DislikeComment(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/dislike-comment/")
+	err := s.posts.DislikeButton(ctx, post_id, user, "comment")
 	if err != nil {
 		log.Println(err)
 		return err

@@ -253,12 +253,28 @@ background-color: transparent;      /* green background */
 
 .comment{
   display:flex;
+  gap:3rem;
   justify-content:space-between;
   padding-left:1rem ;
   padding-top:2rem;
   padding-bottom:2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.8);
   margin-left:8rem;
+}
+.comment-left{
+  display:flex;
+  gap:3rem;
+  justify-content:top;
+}
+.comment-reactions{
+  display:flex;
+  gap:1rem;
+  font-size:1.2rem;
+}
+.com-likes{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
 }
 .comment-content{
   white-space: pre-line;

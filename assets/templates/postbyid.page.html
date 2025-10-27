@@ -102,7 +102,7 @@
 	<div class="num">
 	{{.Response.Post.NumberOfDislikes}}
 	</div>
-	    {{if .Response.Post.Liked}}
+	    {{if .Response.Post.Disliked}}
 	    <button class="liked" id="{{.Response.Post.ID}}" name="dislike-btn">dislike</button>
 	    {{else}}
 	    <button class="unliked" id="{{.Response.Post.ID}}" name="dislike-btn">dislike</button>
@@ -143,9 +143,29 @@
       <div class="comments">
     {{ range .Response.Post.Comments }}
       <div class="comment">
+	  <div class="comment-left">
+	    <div class="comment-reactions">
+	    <div class="com-likes">
+	  <div class="comment-numoflikes">{{.NumberOfLikes}}</div>
+		{{if .Liked}}
+	  <button class="liked" name="comment-like-btn" id="{{.ID}}">like</button>
+		{{else}}
+	  <button class="unliked" name="comment-like-btn" id="{{.ID}}">like</button>
+		{{end}}
+	    </div>
+	    <div class="com-likes">
+	  <div class="comment-numofdislikes">{{.NumberOfDislikes}}</div>
+		{{if .Disliked}}
+	  <button class="liked" name="comment-dislike-btn" id="{{.ID}}">dislike</button>
+		{{else}}
+	  <button class="unliked" name="comment-dislike-btn" id="{{.ID}}">dislike</button>
+		{{end}}
+	    </div>
+	    </div>
   <div class="comment-creator">
 	  @{{.User_UUID}}
 	</div>
+	  </div>
       <div class="comment-content">{{.Content}}</div>
       </div>
     {{end}}

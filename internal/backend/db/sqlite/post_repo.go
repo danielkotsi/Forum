@@ -319,13 +319,71 @@ func (r *PostRepo) FindCommentsofPost(ctx context.Context, post *models.Post) er
 		if err := rows.Scan(&comment.ID, &comment.Content, &comment.User_UUID, &comment.Post_id, &comment.CreationDate); err != nil {
 			return err
 		}
-		if err = r.FindCommentCreator(ctx, &comment); err != nil {
+		if err = r.FindCommentInfo(ctx, &comment); err != nil {
 			return err
 		}
 
 		post.Comments = append(post.Comments, comment)
 	}
 	return nil
+}
+
+func (r *PostRepo) FindCommentInfo(ctx context.Context, comment *models.Comment) error {
+	if err := r.FindCommentCreator(ctx, comment); err != nil {
+		return err
+	}
+	if err := r.FindCommentLikes(ctx, comment); err != nil {
+		return err
+	}
+	if err := r.FindCommentDislikes(ctx, comment); err != nil {
+		return err
+	}
+	if err := r.FindIfUserReactedOnComment(ctx, comment); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *PostRepo) FindIfUserReactedOnComment(ctx context.Context, p *models.Comment) error {
+	user := ctx.Value("user").(models.User)
+	if user.Username == "" {
+		return nil
+	}
+	query := "select like,dislike from reactions where user_uuid==? and comment_id==?"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID, p.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	var liked bool
+	var disliked bool
+
+	counter := 0
+	for rows.Next() {
+		if counter >= 1 {
+			return errors.New("Unexpected query result: User has more than one reactions to a post")
+		}
+		if err := rows.Scan(&liked, &disliked); err != nil {
+			return err
+		}
+		counter++
+	}
+
+	if !liked && !disliked {
+		return nil
+	}
+	switch liked {
+	case true:
+		p.Liked = true
+		return nil
+	case false:
+		p.Disliked = true
+		return nil
+	default:
+		return nil
+	}
 }
 
 func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) error {
@@ -344,8 +402,48 @@ func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) er
 	return nil
 }
 
-func (r *PostRepo) ReturnUserLikeStatusOnPost(ctx context.Context, post_id string, user models.User) (likestatus string, err error) {
-	query := "select like from reactions where post_id==? and user_uuid=?;"
+func (r *PostRepo) FindCommentLikes(ctx context.Context, p *models.Comment) error {
+	query := "select count(*) from reactions where comment_id==? and like==TRUE;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		if err := rows.Scan(&p.NumberOfLikes); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) FindCommentDislikes(ctx context.Context, p *models.Comment) error {
+	query := "select count(*) from reactions where comment_id==? and dislike==TRUE;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, p.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		if err := rows.Scan(&p.NumberOfDislikes); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (r *PostRepo) ReturnUserLikeStatusOnPost(ctx context.Context, post_id string, user models.User, onwhat string) (likestatus string, err error) {
+	var query string
+	switch onwhat {
+	case "post":
+		query = "select like from reactions where post_id==? and user_uuid=?;"
+	case "comment":
+		query = "select like from reactions where comment_id==? and user_uuid=?;"
+	}
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, post_id, user.UUID)
 	if err != nil {
@@ -375,35 +473,40 @@ func (r *PostRepo) ReturnUserLikeStatusOnPost(ctx context.Context, post_id strin
 	}
 
 }
-func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.User) error {
-	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user)
+func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error {
+	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user, onwhat)
 	if err != nil {
 		return err
 	}
 
 	switch likestatus {
 	case "like":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
 			return err
 		}
 	case "dislike":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
 			return err
 		}
-		if err := r.AddReactionToPost(ctx, post_id, user, "like"); err != nil {
+		if err := r.AddReactionToPost(ctx, post_id, user, "like", onwhat); err != nil {
 			return err
 		}
 	case "no reaction":
-		if err := r.AddReactionToPost(ctx, post_id, user, "like"); err != nil {
+		if err := r.AddReactionToPost(ctx, post_id, user, "like", onwhat); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User) error {
-	query := "delete from reactions where post_id==? and user_uuid=?;"
-
+func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User, onwhat string) error {
+	var query string
+	switch onwhat {
+	case "post":
+		query = "delete from reactions where post_id==? and user_uuid=?;"
+	case "comment":
+		query = "delete from reactions where comment_id==? and user_uuid=?;"
+	}
 	_, err := r.DBlogger.LogExecContext(ctx, query, post_id, user.UUID)
 	if err != nil {
 		return err
@@ -411,9 +514,15 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 	return nil
 }
 
-func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user models.User, reactiontype string) error {
-	query := "insert into reactions (user_uuid,post_id,like,dislike) values (?,?,?,?);"
+func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user models.User, reactiontype string, onwhat string) error {
 
+	var query string
+	switch onwhat {
+	case "post":
+		query = "insert into reactions (user_uuid,post_id,like,dislike) values (?,?,?,?);"
+	case "comment":
+		query = "insert into reactions (user_uuid,comment_id,like,dislike) values (?,?,?,?);"
+	}
 	switch reactiontype {
 	case "like":
 		_, err := r.DBlogger.LogExecContext(ctx, query, user.UUID, post_id, true, false)
@@ -432,26 +541,26 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 	return errors.New("no valid reaction given to add")
 }
 
-func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user models.User) error {
-	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user)
+func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error {
+	likestatus, err := r.ReturnUserLikeStatusOnPost(ctx, post_id, user, onwhat)
 	if err != nil {
 		return err
 	}
 
 	switch likestatus {
 	case "dislike":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
 			return err
 		}
 	case "like":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
 			return err
 		}
-		if err := r.AddReactionToPost(ctx, post_id, user, "dislike"); err != nil {
+		if err := r.AddReactionToPost(ctx, post_id, user, "dislike", onwhat); err != nil {
 			return err
 		}
 	case "no reaction":
-		if err := r.AddReactionToPost(ctx, post_id, user, "dislike"); err != nil {
+		if err := r.AddReactionToPost(ctx, post_id, user, "dislike", onwhat); err != nil {
 			return err
 		}
 	}

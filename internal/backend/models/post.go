@@ -21,11 +21,15 @@ type Post struct {
 }
 
 type Comment struct {
-	ID           int
-	Content      string
-	User_UUID    string
-	Post_id      string
-	CreationDate time.Time
+	ID               int
+	Content          string
+	User_UUID        string
+	Post_id          string
+	CreationDate     time.Time
+	NumberOfLikes    int
+	NumberOfDislikes int
+	Liked            bool
+	Disliked         bool
 }
 
 type PostInfo struct {

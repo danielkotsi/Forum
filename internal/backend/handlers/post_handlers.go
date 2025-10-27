@@ -125,3 +125,43 @@ func (h *PostHandler) DislikePost(w http.ResponseWriter, r *http.Request) {
 	}
 	utils.JsonResponse(w, "User Disliked Post", 200)
 }
+
+func (h *PostHandler) LikeComment(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	user := r.Context().Value("user").(models.User)
+	if user.UUID == "" {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+	if err := h.PostService.LikeComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "User Liked Comment", 200)
+}
+
+func (h *PostHandler) DislikeComment(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if user.UUID == "" {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.DislikeComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "User Disliked Comment", 200)
+}

@@ -177,7 +177,7 @@ func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-func (h *PostHandlers) PostLikePost(w http.ResponseWriter, r *http.Request) {
+func (h *PostHandlers) PostLikePostOrComment(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -198,7 +198,7 @@ func (h *PostHandlers) PostLikePost(w http.ResponseWriter, r *http.Request) {
 	utils.SuccessResponse(w, "Successful reaction from user", 200)
 }
 
-func (h *PostHandlers) PostDislikePost(w http.ResponseWriter, r *http.Request) {
+func (h *PostHandlers) PostDislikePostOrComment(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
