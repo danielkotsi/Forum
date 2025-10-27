@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"forum/internal/backend/models"
 	"forum/internal/backend/services"
 	"forum/internal/utils"
 	"log"
@@ -42,12 +43,18 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	resp, err := h.UserService.GetProfile(r.Context(), r)
+	user, err := h.UserService.GetProfile(r.Context(), r)
 	if err != nil {
 		log.Println(err)
 		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+
+	var resp models.ProfileResponse
+
+	resp.Username = user.Username
+	resp.LikedPosts = user.LikedPosts
+	resp.CreatedPosts = user.CreatedPosts
 
 	utils.JsonResponse(w, resp, 200)
 }

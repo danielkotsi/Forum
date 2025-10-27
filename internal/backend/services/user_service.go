@@ -16,7 +16,9 @@ type UserService struct {
 	users repository.UserRepository
 }
 
-func NewUserService(ur repository.UserRepository) *UserService { return &UserService{users: ur} }
+func NewUserService(ur repository.UserRepository, post repository.PostRepository) *UserService {
+	return &UserService{users: ur}
+}
 
 func (s *UserService) GetProfile(ctx context.Context, r *http.Request) (resp models.User, err error) {
 
@@ -28,7 +30,7 @@ func (s *UserService) GetProfile(ctx context.Context, r *http.Request) (resp mod
 	if err != nil {
 		return resp, err
 	}
-	return resp, nil
+	return user, nil
 }
 func (s *UserService) Register(ctx context.Context, mail, username, password, role string) error {
 	uid, _ := uuid.NewV4()

@@ -7,7 +7,7 @@ type PostResponse struct {
 }
 
 type ProfileResponse struct {
-	User         User   `json:"username"`
+	Username     string `json:"username"`
 	LikedPosts   []Post `json:"liked"`
 	CreatedPosts []Post `json:"created"`
 }

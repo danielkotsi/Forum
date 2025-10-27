@@ -5,15 +5,20 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"os"
+	"time"
 )
 
-type UserRepo struct{ DBlogger *DBlogger }
+type UserRepo struct {
+	DBlogger *DBlogger
+	PostRepo *PostRepo
+}
 
-func NewUserRepo(db *sql.DB, logfile *os.File) *UserRepo {
+func NewUserRepo(db *sql.DB, logfile *os.File, post *PostRepo) *UserRepo {
 	dblogger := &DBlogger{DB: db, logfile: logfile}
-	return &UserRepo{DBlogger: dblogger}
+	return &UserRepo{DBlogger: dblogger, PostRepo: post}
 }
 func (r *UserRepo) Create(ctx context.Context, u models.User) error {
 	const q = `INSERT INTO users(uuid, mail, username, password, type, createdAt) VALUES(?,?,?,?,?,?);`
@@ -77,10 +82,52 @@ func (r *UserRepo) GetProfile(ctx context.Context, user *models.User) error {
 }
 
 func (r *UserRepo) FindCreatedPosts(ctx context.Context, user *models.User) error {
+	query := "SELECT * from posts where user_uuid==?"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var p models.Post
+		var postime time.Time
+		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &p.ImagePath, &postime); err != nil {
+			return err
+		}
+		p.CreationDate = postime.Format("2006-01-02 15:04:05")
+		err = r.PostRepo.FindPostInfo(ctx, &p)
+		if err != nil {
+			return err
+		}
+		user.CreatedPosts = append(user.CreatedPosts, p)
+	}
+	fmt.Println("hello these are the created posts", user.CreatedPosts)
 	return nil
 }
 
 func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error {
+	query := "select distinct posts.id,posts.title,posts.content,posts.user_uuid,posts.image,posts.created_at from posts join reactions on posts.id==reactions.post_id  where reactions.user_uuid==? and like==true;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var p models.Post
+		var postime time.Time
+		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &p.ImagePath, &postime); err != nil {
+			return err
+		}
+		p.CreationDate = postime.Format("2006-01-02 15:04:05")
+		err = r.PostRepo.FindPostInfo(ctx, &p)
+		if err != nil {
+			return err
+		}
+		user.LikedPosts = append(user.LikedPosts, p)
+	}
+	fmt.Println("hello these are the liked posts", user.LikedPosts)
 	return nil
 }
 

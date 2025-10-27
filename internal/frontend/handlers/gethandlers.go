@@ -85,14 +85,15 @@ func (h *GetHandlers) GetProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var home models.PostResponse
-	if err := json.Unmarshal(data, &home); err != nil {
+	var profile models.ProfileResponse
+	if err := json.Unmarshal(data, &profile); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("JSON parse error: %v, received data: %s", err, string(data)), 500)
 		return
 	}
 
-	utils.ReversePosts(&home.Posts)
-	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "home.page.html", map[string]models.PostResponse{"Homeresponse": home}); err != nil {
+	utils.ReversePosts(&profile.LikedPosts)
+	utils.ReversePosts(&profile.CreatedPosts)
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "profile.page.html", map[string]models.ProfileResponse{"profileresponse": profile}); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}
 }
