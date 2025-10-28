@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"log"
@@ -68,10 +69,36 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 	return err
 }
 
+// Notifications are added here and each user will have his own notifications which will be seen or not
+func (r *PostRepo) AddNotification(ctx context.Context, user_uuid string, action string, post_id string) error {
+	query := "insert into notifications(user_uuid,action,post_id,seen) values(?,?,?,false);"
+
+	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *PostRepo) RemoveNotification(ctx context.Context, user_uuid string, action string, post_id string) error {
+	query := "delete from notifications where user_uuid==? and action==? and post_id==?;"
+
+	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt time.Time) error {
 	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?);"
 
 	_, err := r.DBlogger.LogExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
+	if err != nil {
+		return err
+	}
+
+	err = r.AddNotification(ctx, user_uuid, "commented on post", post_id)
 	if err != nil {
 		return err
 	}
@@ -481,11 +508,11 @@ func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.U
 
 	switch likestatus {
 	case "like":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, "like", onwhat); err != nil {
 			return err
 		}
 	case "dislike":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, "dislike", onwhat); err != nil {
 			return err
 		}
 		if err := r.AddReactionToPost(ctx, post_id, user, "like", onwhat); err != nil {
@@ -499,7 +526,7 @@ func (r *PostRepo) LikeButton(ctx context.Context, post_id string, user models.U
 	return nil
 }
 
-func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User, onwhat string) error {
+func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, user models.User, typeofreaction string, onwhat string) error {
 	var query string
 	switch onwhat {
 	case "post":
@@ -510,6 +537,16 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 	_, err := r.DBlogger.LogExecContext(ctx, query, post_id, user.UUID)
 	if err != nil {
 		return err
+	}
+	switch typeofreaction {
+	case "like":
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id); err != nil {
+			return err
+		}
+	case "dislike":
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -529,9 +566,17 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		if err != nil {
+			return err
+		}
 		return nil
 	case "dislike":
 		_, err := r.DBlogger.LogExecContext(ctx, query, user.UUID, post_id, false, true)
+		if err != nil {
+			return err
+		}
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
 		if err != nil {
 			return err
 		}
@@ -549,11 +594,11 @@ func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user model
 
 	switch likestatus {
 	case "dislike":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, "dislike", onwhat); err != nil {
 			return err
 		}
 	case "like":
-		if err := r.RemoveReactionFromPost(ctx, post_id, user, onwhat); err != nil {
+		if err := r.RemoveReactionFromPost(ctx, post_id, user, "like", onwhat); err != nil {
 			return err
 		}
 		if err := r.AddReactionToPost(ctx, post_id, user, "dislike", onwhat); err != nil {

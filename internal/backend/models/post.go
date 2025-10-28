@@ -1,7 +1,5 @@
 package models
 
-import "time"
-
 type Post struct {
 	ID               string
 	Title            string
@@ -25,7 +23,7 @@ type Comment struct {
 	Content          string
 	User_UUID        string
 	Post_id          string
-	CreationDate     time.Time
+	CreationDate     string
 	NumberOfLikes    int
 	NumberOfDislikes int
 	Liked            bool

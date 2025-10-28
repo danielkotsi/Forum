@@ -10,17 +10,17 @@ type User struct {
 	Role          string
 	CreationDate  time.Time
 	Notifications []Notification
-	Activitues    []Notification
 	LikedPosts    []Post
 	CreatedPosts  []Post
 }
 
 type Notification struct {
-	User   string
-	Action string
-	Post   Post
-	Seen   bool
+	Username string
+	Action   string
+	Post     Post
+	Comment  Comment
+	Seen     bool
 }
 
-type Activity struct {
-}
+// type Activity struct {
+// }

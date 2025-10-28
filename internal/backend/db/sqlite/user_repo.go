@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"forum/internal/backend/models"
+	"forum/internal/utils"
 	"os"
 	"time"
 )
@@ -40,12 +41,24 @@ func (r *UserRepo) FindByUsername(ctx context.Context, username string) (models.
 // Provide FindByUUID for session-service
 func (r *UserRepo) FindByUUID(ctx context.Context, uuid string) (models.User, error) {
 	const q = `SELECT uuid, mail, username, password, type, createdAt FROM users WHERE uuid = ?;`
-	var u models.User
+	u := utils.InitUser()
 	err := r.DBlogger.DB.QueryRowContext(ctx, q, uuid).
 		Scan(&u.UUID, &u.Mail, &u.Username, &u.Password, &u.Role, &u.CreationDate)
 	if err == sql.ErrNoRows {
 		return models.User{}, errors.New("not found")
 	}
+
+	//Could not manage to initialize the struct properly because of nested slices of structs
+	//therefore the GetProfile method is used only inside the handlers in which case
+	//the user struct is casted from an interface from the context with value which is created from the middleware
+	//In this way there is no problem with the initialization
+	//if we manage to properly initialize it later that would be nice
+	//if we had that in the middleware(right here)
+	// err = r.GetProfile(ctx, &u)
+	// if err != nil {
+	// 	return models.User{}, errors.New("not found")
+	// }
+	//
 	return u, err
 }
 
@@ -132,6 +145,66 @@ func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error 
 }
 
 func (r *UserRepo) FindUserNotifications(ctx context.Context, user *models.User) error {
+	user.Notifications = make([]models.Notification, 0)
+	err := r.FindNotificationsForPosts(ctx, user)
+	if err != nil {
+		return err
+	}
+	err = r.FindNotificationsForComments(ctx, user)
+	if err != nil {
+		return err
+	}
+	fmt.Println("these are the user notifications", user.Notifications)
+	return nil
+}
+
+// THIS IS WHAT I AM WORKING ON
+func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.User) error {
+	query := "select distinct users.username,action,post_id,seen,title,content,posts.user_uuid,image,posts.created_at from notifications join posts on notifications.post_id==posts.id join users on notifications.user_uuid==users.uuid where posts.user_uuid==? ;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var not models.Notification
+		var postime time.Time
+		if err := rows.Scan(&not.Username, &not.Action, &not.Post.ID, &not.Seen, &not.Post.Title, &not.Post.Content, &not.Post.User_UUID, &not.Post.ImagePath, &not.Post.CreationDate); err != nil {
+			return err
+		}
+		not.Post.CreationDate = postime.Format("2006-01-02 15:04:05")
+		err = r.PostRepo.FindPostInfo(ctx, &not.Post)
+		if err != nil {
+			return err
+		}
+		user.Notifications = append(user.Notifications, not)
+	}
+	return nil
+}
+
+// THIS IS NOT READY
+func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *models.User) error {
+	query := "select distinct users.username,action,notifications.post_id,seen,content,comments.user_uuid,comments.created_at,comments.post_id from notifications join comments on notifications.post_id==comments.id join users on notifications.user_uuid==users.uuid where comments.user_uuid==? ;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var not models.Notification
+		var postime time.Time
+		if err := rows.Scan(&not.Username, &not.Action, &not.Comment.ID, &not.Seen, &not.Comment.Content, &not.Comment.User_UUID, &not.Comment.CreationDate, &not.Comment.Post_id); err != nil {
+			return err
+		}
+		not.Comment.CreationDate = postime.Format("2006-01-02 15:04:05")
+		err = r.PostRepo.FindCommentInfo(ctx, &not.Comment)
+		if err != nil {
+			return err
+		}
+		user.Notifications = append(user.Notifications, not)
+	}
 	return nil
 }
 
