@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"os"
@@ -115,7 +114,6 @@ func (r *UserRepo) FindCreatedPosts(ctx context.Context, user *models.User) erro
 		}
 		user.CreatedPosts = append(user.CreatedPosts, p)
 	}
-	fmt.Println("hello these are the created posts", user.CreatedPosts)
 	return nil
 }
 
@@ -140,7 +138,6 @@ func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error 
 		}
 		user.LikedPosts = append(user.LikedPosts, p)
 	}
-	fmt.Println("hello these are the liked posts", user.LikedPosts)
 	return nil
 }
 
@@ -154,13 +151,12 @@ func (r *UserRepo) FindUserNotifications(ctx context.Context, user *models.User)
 	if err != nil {
 		return err
 	}
-	fmt.Println("these are the user notifications", user.Notifications)
 	return nil
 }
 
 // THIS IS WHAT I AM WORKING ON
 func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.User) error {
-	query := "select distinct users.username,action,post_id,seen,title,content,posts.user_uuid,image,posts.created_at from notifications join posts on notifications.post_id==posts.id join users on notifications.user_uuid==users.uuid where posts.user_uuid==? ;"
+	query := "select users.username,action,post_id,seen,title,content,posts.user_uuid,image,posts.created_at from notifications join posts on notifications.post_id==posts.id join users on notifications.user_uuid==users.uuid where posts.user_uuid==? ;"
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
 	if err != nil {

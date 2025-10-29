@@ -69,21 +69,61 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 	return err
 }
 
+func (r *PostRepo) CompareUserToCreator(ctx context.Context, user_uuid string, post_id string, onwhat string) (IstheSame bool, err error) {
+	query := fmt.Sprintf("select user_uuid from %vs where id==?", onwhat)
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, post_id)
+	if err != nil {
+		return true, err
+	}
+
+	var userid string
+	counter := 0
+	for rows.Next() {
+		if err := rows.Scan(&userid); err != nil {
+			return true, err
+		}
+		if counter >= 1 {
+			return true, errors.New("More than one times the same post or comment id")
+		}
+		counter++
+	}
+
+	if userid == user_uuid {
+		return true, nil
+	}
+	return false, nil
+}
+
 // Notifications are added here and each user will have his own notifications which will be seen or not
-func (r *PostRepo) AddNotification(ctx context.Context, user_uuid string, action string, post_id string) error {
+// To-do dont do the notification if the post is liked from the creator
+func (r *PostRepo) AddNotification(ctx context.Context, user_uuid string, action string, post_id string, onwhat string) error {
+	UserIsCreator, err := r.CompareUserToCreator(ctx, user_uuid, post_id, onwhat)
+	if err != nil {
+		return err
+	}
+	if UserIsCreator {
+		return nil
+	}
 	query := "insert into notifications(user_uuid,action,post_id,seen) values(?,?,?,false);"
 
-	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	_, err = r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-func (r *PostRepo) RemoveNotification(ctx context.Context, user_uuid string, action string, post_id string) error {
+func (r *PostRepo) RemoveNotification(ctx context.Context, user_uuid string, action string, post_id string, onwhat string) error {
+	UserIsCreator, err := r.CompareUserToCreator(ctx, user_uuid, post_id, onwhat)
+	if err != nil {
+		return err
+	}
+	if UserIsCreator {
+		return nil
+	}
 	query := "delete from notifications where user_uuid==? and action==? and post_id==?;"
 
-	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	_, err = r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {
 		return err
 	}
@@ -98,7 +138,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 		return err
 	}
 
-	err = r.AddNotification(ctx, user_uuid, "commented on post", post_id)
+	err = r.AddNotification(ctx, user_uuid, "commented on post", post_id, "post")
 	if err != nil {
 		return err
 	}
@@ -540,11 +580,11 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 	}
 	switch typeofreaction {
 	case "like":
-		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id); err != nil {
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
 	case "dislike":
-		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id); err != nil {
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
 	}
@@ -566,7 +606,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
-		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -576,7 +616,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
-		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}

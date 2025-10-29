@@ -3,7 +3,6 @@ package services
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
 	"forum/internal/utils"
@@ -37,7 +36,6 @@ func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.Po
 		categories = make([]string, len(postCategories))
 		copy(categories, postCategories)
 	}
-	fmt.Println(postCategories)
 
 	allPosts, err := s.posts.ListByCategory(ctx, postCategories)
 	if err != nil {
@@ -49,7 +47,6 @@ func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.Po
 		Username: username,
 		Category: categories,
 	}
-	fmt.Println(resp.Username, resp.Category)
 	return resp, nil
 }
 
@@ -84,7 +81,6 @@ func (s *PostService) CreateComment(ctx context.Context, r *http.Request, user m
 		return err
 	}
 
-	fmt.Println(commentContent)
 	return s.posts.CreateComment(ctx, commentContent, user.UUID, post_id, time.Now())
 }
 func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user models.User) error {
@@ -94,7 +90,6 @@ func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user mode
 		return err
 	}
 
-	fmt.Println(postInfo.Categories)
 	return s.posts.CreatePost(ctx, &postInfo, user.UUID, time.Now().Unix())
 }
 
