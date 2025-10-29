@@ -7,9 +7,11 @@ type PostResponse struct {
 }
 
 type ProfileResponse struct {
-	Username     string `json:"username"`
-	LikedPosts   []Post `json:"liked"`
-	CreatedPosts []Post `json:"created"`
+	Username            string         `json:"username"`
+	Notifications       []Notification `json:"notifications"`
+	UnseenNotifications int            `json:"unseennotifications"`
+	LikedPosts          []Post         `json:"liked"`
+	CreatedPosts        []Post         `json:"created"`
 }
 type PostByIdResponse struct {
 	Username string

@@ -33,6 +33,7 @@ body::before {
 /* Right group: items side-by-side */
 .navbar-right {
   display: flex;
+  align-items:center;
   gap: 15px; /* space between right items */
 }
 
@@ -50,6 +51,33 @@ line-height: 1;
   font-weight: normal;
   font-size:1.7rem;
 line-height: 3.9rem;
+}
+
+
+.bell{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+
+.notification-container{
+  position:relative;
+}
+.badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: gray;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 0 1px gray; /* small white outline */
 }
 
 .logout-btn{

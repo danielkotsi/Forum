@@ -32,6 +32,20 @@ func (s *UserService) GetProfile(ctx context.Context, r *http.Request) (resp mod
 	}
 	return user, nil
 }
+
+func (s *UserService) CountUnseenNotifications(profresp *models.ProfileResponse) {
+
+	counter := 0
+
+	for _, notification := range profresp.Notifications {
+		if !notification.Seen {
+			counter++
+		}
+	}
+
+	profresp.UnseenNotifications = counter
+}
+
 func (s *UserService) Register(ctx context.Context, mail, username, password, role string) error {
 	uid, _ := uuid.NewV4()
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)

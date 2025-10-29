@@ -53,8 +53,10 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 	var resp models.ProfileResponse
 
 	resp.Username = user.Username
+	resp.Notifications = user.Notifications
 	resp.LikedPosts = user.LikedPosts
 	resp.CreatedPosts = user.CreatedPosts
+	h.UserService.CountUnseenNotifications(&resp)
 
 	utils.JsonResponse(w, resp, 200)
 }
