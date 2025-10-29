@@ -16,6 +16,11 @@ type AuthMiddleware struct {
 // Middleware wrapper
 func (m *AuthMiddleware) Handler(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/resend-verification" {
+			next.ServeHTTP(w, r)
+			return
+		}
+
 		cookie, _ := r.Cookie(m.Config.CookieName)
 
 		var role models.User

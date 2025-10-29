@@ -48,7 +48,7 @@ func (r *UserRepo) FindByUUID(ctx context.Context, uuid string) (models.User, er
 func (r *UserRepo) FindByEmail(ctx context.Context, email string) (models.User, error) {
 	const q = `SELECT uuid, mail, username, password, type, createdAt, verified FROM users WHERE mail = ?;`
 	var u models.User
-	err := r.DB.QueryRowContext(ctx, q, email).
+	err := r.DBlogger.DB.QueryRowContext(ctx, q, email).
 		Scan(&u.UUID, &u.Mail, &u.Username, &u.Password, &u.Role, &u.CreationDate, &u.Verified)
 	if err == sql.ErrNoRows {
 		return models.User{}, errors.New("not found")
@@ -83,7 +83,7 @@ func (s *UserRepo) VerifyEmail(ctx context.Context, uuid string) error {
 }
 
 func (r *UserRepo) UpdateVerification(ctx context.Context, uuid string, verified bool) error {
-	_, err := r.DB.ExecContext(ctx, `
+	_, err := r.DBlogger.DB.ExecContext(ctx, `
         UPDATE users SET verified = ? WHERE uuid = ?
     `, verified, uuid)
 	return err

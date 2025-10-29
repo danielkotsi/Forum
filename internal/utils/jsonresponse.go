@@ -43,6 +43,7 @@ func ErrorResponseLogin(w http.ResponseWriter, message string, status int) {
 		"success":  false,
 		"verified": false,
 		"message":  message,
+		"resend":   true,
 	}
 	if err := json.NewEncoder(w).Encode(resp); err != nil {
 		log.Println("ErrorResponseLogin JSON encode error:", err)

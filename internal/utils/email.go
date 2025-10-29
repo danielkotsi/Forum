@@ -2,7 +2,9 @@ package utils
 
 import (
 	"fmt"
+	"net"
 	"net/smtp"
+	"time"
 )
 
 func SendVerificationEmail(to, link string) error {
@@ -14,5 +16,13 @@ func SendVerificationEmail(to, link string) error {
 	msg := []byte(subject + body)
 
 	auth := smtp.PlainAuth("", from, password, "smtp.gmail.com")
+
+	// Set custom dialer with timeout
+	client, err := net.DialTimeout("tcp", "smtp.gmail.com:587", 10*time.Second)
+	if err != nil {
+		return fmt.Errorf("failed to connect: %v", err)
+	}
+	defer client.Close()
+
 	return smtp.SendMail("smtp.gmail.com:587", auth, from, []string{to}, msg)
 }

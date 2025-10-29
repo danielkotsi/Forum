@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/backend/services"
 	"forum/internal/utils"
@@ -43,9 +44,10 @@ func (h *SessionHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
 			"success":  false,
 			"verified": false,
 			"message":  "Email not verified. Please verify your account.",
+			"resend":   true,
 		}
 		log.Printf("Response being sent: %+v", resp)
-		utils.JsonResponse(w, resp, http.StatusUnauthorized)
+		utils.JsonResponse(w, resp, http.StatusOK)
 		return
 	}
 
@@ -82,6 +84,52 @@ func (h *SessionHandler) LogoutUser(w http.ResponseWriter, r *http.Request) {
 		cookie.MaxAge = -1
 		http.SetCookie(w, cookie)
 	}
+}
+
+func (h *SessionHandler) ResendVerificationEmail(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var req struct {
+		Username string `json:"username"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		utils.ErrorResponse(w, "Invalid request", http.StatusBadRequest)
+		return
+	}
+
+	// Βρες τον χρήστη από τη βάση
+	user, err := h.UserService.GetByUsername(r.Context(), req.Username)
+	if err != nil {
+		utils.ErrorResponse(w, "User not found", http.StatusNotFound)
+		return
+	}
+
+	// Αν είναι ήδη verified
+	if user.Verified {
+		utils.JsonResponse(w, map[string]any{
+			"success": true,
+			"message": "Your account is already verified.",
+		}, http.StatusOK)
+		return
+	}
+
+	// Δημιούργησε νέο verification link
+	link := fmt.Sprintf("http://localhost:8080/verify?uuid=%s", user.UUID)
+
+	// Στείλε email
+	if err := utils.SendVerificationEmail(user.Mail, link); err != nil {
+		log.Println("Failed to resend verification email:", err)
+		utils.ErrorResponse(w, "Failed to send verification email", http.StatusInternalServerError)
+		return
+	}
+
+	utils.JsonResponse(w, map[string]any{
+		"success": true,
+		"message": "Verification email resent successfully!",
+	}, http.StatusOK)
 }
 
 // GetAuthStatus returns the authentication status and user info

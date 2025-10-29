@@ -154,6 +154,58 @@ func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 	w.Write(responseBody)
 }
 
+func (h *PostHandlers) PostResendVerification(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		log.Println("Error reading request body:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+			"resend":   true,
+		})
+		return
+	}
+	defer r.Body.Close()
+
+	resp, err := h.FrontEndService.Do(r, w, "POST", "/resend-verification", bytes.NewReader(body))
+	if err != nil {
+		log.Println("Backend connection error:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+			"resend":   true,
+		})
+		return
+	}
+	defer resp.Body.Close()
+
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Println("Error reading backend response:", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]any{
+			"success":  false,
+			"verified": false,
+			"resend":   true,
+		})
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(resp.StatusCode)
+	w.Write(responseBody)
+}
+
 func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
 	// Read the request body
 	body, err := io.ReadAll(r.Body)

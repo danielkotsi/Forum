@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"time"
 
 	"forum/internal/backend/models"
@@ -112,4 +113,34 @@ func (s *UserService) VerifyEmail(ctx context.Context, uuid string) error {
 	}
 
 	return nil
+}
+
+func (s *UserService) ResendVerificationEmail(ctx context.Context, email string) error {
+	// Έλεγχος αν υπάρχει χρήστης
+	user, err := s.users.FindByEmail(ctx, email)
+	if err != nil {
+		return fmt.Errorf("failed to fetch user: %w", err)
+	}
+	if user.Mail == "" {
+		return fmt.Errorf("user not found")
+	}
+	if user.Verified {
+		return fmt.Errorf("user already verified")
+	}
+
+	// Δημιουργία verification link (όπως στο Register)
+	link := fmt.Sprintf("http://localhost:8080/verify?uuid=%s", user.UUID)
+
+	// Αποστολή email (προαιρετικά ασύγχρονα)
+	go func() {
+		if err := utils.SendVerificationEmail(user.Mail, link); err != nil {
+			log.Printf("Error resending verification email to %s: %v", user.Mail, err)
+		}
+	}()
+
+	return nil
+}
+
+func (s *UserService) GetByUsername(ctx context.Context, username string) (models.User, error) {
+	return s.users.FindByUsername(ctx, username)
 }

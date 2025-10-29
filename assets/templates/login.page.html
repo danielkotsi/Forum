@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Log In</title>
     <link rel="stylesheet" href="/static/style.css" />
-    <link rel="stylesheet" href="/static/login.css" />
+    <link rel="stylesheet" href="/static/signup_login.css" />
   </head>
   <body>
     <header>
@@ -42,11 +42,19 @@
         <button type="submit">Login</button>
     </form>
     </div>
+    <div class="bottom-blank">
+      </div>
+    <footer>
+     <p class="footer">© 2025 MyForum. All rights reserved.</p>
+    </footer>
 
     <!-- Not verified pop-up -->
   <div class="not verified popup" id="not-verified-popup">
     <div class="popup-content">
       <h2 id="not-verified-message"></h2>
+      <button id="resend-email-btn" style="margin-top: 10px;">
+        Resend Verification Email
+      </button>
       <button onclick="closePopup('not-verified-popup')">Close</button>
     </div>
   </div>
@@ -54,6 +62,7 @@
     const form = document.getElementById('login-form');
     const notVerifiedPopup = document.getElementById('not-verified-popup');
     const notVerifiedMessage = document.getElementById('not-verified-message');
+    const resendEmailBtn = document.getElementById('resend-email-btn');
 
     function showPopup(id) {
       document.getElementById(id).classList.add('show');
@@ -61,14 +70,17 @@
     function closePopup(id) {
       document.getElementById(id).classList.remove('show');
     }
+    let CurrerntUsername = '';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const formData = {
-      username: document.getElementById('username-input').value,
-      password: document.getElementById('password-input').value
-      };
+      const usernameInput = document.getElementById('username-input').value.trim();
+      const passwordInput = document.getElementById('password-input').value;
+
+      CurrerntUsername = usernameInput; // <-- αποθηκεύουμε το username
+
+      const formData = { username: usernameInput, password: passwordInput };
 
       try {
         const response = await fetch('/login', {
@@ -86,7 +98,7 @@
         window.location.href = '/posts';
         } else {
         // Login failed
-         if (data.verified === false) {
+         if (data.verified === false && data.resend === true) {
            // Show not verified popup
            notVerifiedMessage.textContent = data.message || 'Your email is not verified. Please verify your account to continue.';
             showPopup('not-verified-popup');
@@ -102,6 +114,34 @@
         showPopup('not-verified-popup');
       }
     });
+    document.addEventListener('DOMContentLoaded', () => {
+      const resendEmailBtn = document.getElementById('resend-email-btn');
+
+      resendEmailBtn.addEventListener('click', async () => {
+        
+        if (CurrerntUsername === '') {
+          alert('Username is empty.');
+          return;
+        }
+
+        try {
+          const resendResponse = await fetch('/resend-verification', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({ username: CurrerntUsername })
+          });
+
+          const resendData = await resendResponse.json();
+          alert(resendData.message || 'Verification email resent!');
+          document.getElementById('not-verified-popup').classList.remove('show');
+        }catch (error) {
+          console.error(error);
+          alert('Network error while resending email.');
+        }
+      });
+    });
+
   </script>
+  
   </body>
 </html>
