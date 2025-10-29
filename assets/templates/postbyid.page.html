@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/postbyid.css" />
+		<title>Document</title>
+
+
+    <nav class="navbar">
+    <div class="navbar-left">
+      <a href="/" class="logo">.MyForum</a>
+      <div class="line"></div>
+    {{if eq .Homeresponse.Username "guest"}}
+      <div class="user">Guest</div>
+        {{else}}
+        <div class="user">@{{.Homeresponse.Username}}</div>
+        {{end}}
+    </div>
+
+    <div class="navbar-right">
+    {{if eq .Homeresponse.Username "guest"}}
+  <a class="btn" href="/signup">Sign Up</a>
+    <a class="btn" href="/login">Log In</a>
+    {{else}}
+    <form id="logoutForm" action="/logout" method="POST" >
+ <button type="submit" class="logout-btn">Logout</button>
+    </form>
+    </div>
+    {{end}}
+
+    </nav>
+
+<section class="post-section">
+<div class="big-line-top">
+    </div>
+
+
+
+    <article class="post">
+
+      <div class="post-upper">
+
+	  <div class="post-upper-left">
+      <div class="creator">
+	@{{.Response.Post.User_UUID}}
+      </div>
+	  </div>
+
+	  <div class="post-upper-right">
+      <h2 class="title">{{.Response.Post.Title}}</h2>
+	
+	    <div class="categories">
+	{{range .Response.Post.Categories}}
+      <div class="category">
+	{{.}}
+      </div>
+      {{end}}
+	    </div>
+	  </div>
+      </div>
+
+
+
+
+      <div class="post-middle">
+        {{if eq .Response.Post.ImagePath "null"}}
+	{{else}}
+        <img src="../static{{.Response.Post.ImagePath}}" class="image"/>
+	  <div class="image-blank"></div>
+        {{end}}
+      <div class="content">
+	{{.Response.Post.Content}}
+      </div>
+      </div>
+
+
+      <div class="post-lower">
+      <div class="likes">
+	<div class="num">
+	{{.Response.Post.NumberOfLikes}}
+	</div>
+	<div class="like">
+	  like
+      </div>
+      </div>
+
+      
+      <div class="dislikes">
+	<div class="num">
+	{{.Response.Post.NumberOfDislikes}}
+	</div>
+	<div class="like">
+	  dislike
+      </div>
+      </div>
+      <time class="time" datetime="{{.Response.Post.CreationDate}}">{{.Response.Post.CreationDate}}</time>
+      </div>
+
+    </article>
+
+<div class="big-line">
+    </div>
+
+
+
+      <div class="comments-line-container">
+      <div class="comments-line">
+	<div class="like">
+	  Comments
+      </div>
+      <div class="numofcomments">
+	{{.Response.Post.NumberOfComments}}
+	</div>
+    </div>
+      </div>
+
+
+
+<div class="big-line">
+    </div>
+
+
+
+
+
+
+
+      <div class="comments">
+    {{ range .Response.Post.Comments }}
+      <div class="comment">
+  <div class="comment-creator">
+	  @{{.User_UUID}}
+	</div>
+      <div class="comment-content">{{.Content}}</div>
+      </div>
+    {{end}}
+      </div>
+
+    <form action="/create-comment/{{.Response.Post.ID}}" method="POST" class="create-comment">
+        <textarea type="text" name="content" id="content" placeholder="Write a Comment..."></textarea>
+        <button type="submit">Submit Comment</button>
+    </form>
+
+<div class="big-line">
+    </div>
+
+
+    </section>
+
+
+      <div class="bottom-blank">
+      </div>
+
+
+
+  <footer>
+  <p class="footer">© 2025 MyForum. All rights reserved.</p>
+</footer>
+</html>
+
+

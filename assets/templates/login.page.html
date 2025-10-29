@@ -3,15 +3,145 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>Log In</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/signup_login.css" />
   </head>
   <body>
-    <form action="/login" method="POST">
-    <input type="text" name="username" id="username">
-  </input>
-    <input type="text" name="password" id="password">
-  </input>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-left">
+          <a href="/" class="logo">.MyForum</a>
+          <div class="line"></div>
+          <div class="user">Guest</div>
+        </div>
+        <div class="navbar-right">
+          <a class="btn" href="/signup">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+    <div class="login-container">
+      <h1>Login</h1>
+    <form id="login-form" action="/login" method="POST">
+    <div>
+        <label for="username-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff">
+            <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/>
+          </svg>
+        </label>
+        <input required type="text" name="username" id="username-input" placeholder="Username" />
+      </div>
+    <div>
+        <label for="password-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff">
+            <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/>
+          </svg> 
+        </label>
+        <input required type="password" name="password" id="password-input" placeholder="Password" />
+      </div>
         <button type="submit">Login</button>
     </form>
+    </div>
+    <div class="bottom-blank">
+      </div>
+    <footer>
+     <p class="footer">© 2025 MyForum. All rights reserved.</p>
+    </footer>
+
+    <!-- Not verified pop-up -->
+  <div class="not verified popup" id="not-verified-popup">
+    <div class="popup-content">
+      <h2 id="not-verified-message"></h2>
+      <button id="resend-email-btn" style="margin-top: 10px;">
+        Resend Verification Email
+      </button>
+      <button onclick="closePopup('not-verified-popup')">Close</button>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('login-form');
+    const notVerifiedPopup = document.getElementById('not-verified-popup');
+    const notVerifiedMessage = document.getElementById('not-verified-message');
+    const resendEmailBtn = document.getElementById('resend-email-btn');
+
+    function showPopup(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closePopup(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+    let CurrerntUsername = '';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const usernameInput = document.getElementById('username-input').value.trim();
+      const passwordInput = document.getElementById('password-input').value;
+
+      CurrerntUsername = usernameInput; // <-- αποθηκεύουμε το username
+
+      const formData = { username: usernameInput, password: passwordInput };
+
+      try {
+        const response = await fetch('/login', {
+         method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify(formData)
+        });
+    
+
+        const data = await response.json();
+        console.log('Response data:', data);
+  
+        if (data.verified === true && data.success === true) {
+        // Login successful, redirect to dashboard or home page
+        window.location.href = '/posts';
+        } else {
+        // Login failed
+         if (data.verified === false && data.resend === true) {
+           // Show not verified popup
+           notVerifiedMessage.textContent = data.message || 'Your email is not verified. Please verify your account to continue.';
+            showPopup('not-verified-popup');
+            form.reset();
+          } else {
+          alert(data.message || 'Login failed. Please try again.');
+          }
+        }
+      } catch (error) {
+        const li = document.createElement('li');
+        li.textContent = 'Network error. Please try again.';
+        errorList.appendChild(li);
+        showPopup('not-verified-popup');
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      const resendEmailBtn = document.getElementById('resend-email-btn');
+
+      resendEmailBtn.addEventListener('click', async () => {
+        
+        if (CurrerntUsername === '') {
+          alert('Username is empty.');
+          return;
+        }
+
+        try {
+          const resendResponse = await fetch('/resend-verification', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({ username: CurrerntUsername })
+          });
+
+          const resendData = await resendResponse.json();
+          alert(resendData.message || 'Verification email resent!');
+          document.getElementById('not-verified-popup').classList.remove('show');
+        }catch (error) {
+          console.error(error);
+          alert('Network error while resending email.');
+        }
+      });
+    });
+
+  </script>
+  
   </body>
 </html>

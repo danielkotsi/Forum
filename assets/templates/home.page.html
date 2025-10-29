@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>.MyForum</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/home.page.css" />
     <script>
       function confirmLogout() {
         if (confirm("Are you sure you want to logout?")) {
@@ -13,36 +15,337 @@
     </script>
   </head>
   <body>
-    <!-- Hidden logout form -->
-    <form id="logoutForm" action="/logout" method="POST" style="display: none;">
-    </form>
-    
-    <!-- Check if user is signed in by comparing username -->
-    {{if eq .Homeresponse.Username "guest"}}
-      <!-- Show login/signup for guests -->
-      <div>
-        <p>Welcome, Guest!</p>
-        <button><a href="/signup">Sign Up</a></button>
-        <button><a href="/login">Login</a></button>
-      </div>
-    {{else}}
-      <!-- Show user-specific content for signed-in users -->
-      <div>
-        <p>Welcome back, {{.Homeresponse.Username}}!</p>
-        <button><a href="/create-post">Create Post</a></button>
-        <button onclick="confirmLogout()">Logout</button>
-      </div>
-    {{end}}
 
-    <h2>{{.Homeresponse.Category}}</h2>
-    {{ range .Homeresponse.Posts }}
-    <article>
-      <h2>{{.Title}}</h2>
-      <time datetime="{{.CreationDate}}">{{.CreationDate}}</time>
-      <div>
-	{{.Content}}
-      </div>
-    </article>
+
+
+
+
+
+    <!-- here i need to make the navbar -->
+    <nav class="navbar">
+    <div class="navbar-left">
+      <a href="/" class="logo">.MyForum</a>
+      <div class="line"></div>
+    {{if eq .Homeresponse.Username "guest"}}
+      <div class="user">Guest</div>
+        {{else}}
+        <div class="user">@{{.Homeresponse.Username}}</div>
+        {{end}}
+    </div>
+
+    <div class="navbar-right">
+    {{if eq .Homeresponse.Username "guest"}}
+  <a class="btn" href="/signup">Sign Up</a>
+    <a class="btn" href="/login">Log In</a>
+    {{else}}
+    <form id="logoutForm" action="/logout" method="POST" >
+ <button type="submit" class="logout-btn">Logout</button>
+    </form>
+    </div>
     {{end}}
+    <!-- {{if eq .Homeresponse.Username "guest"}} -->
+    <!--   <div> -->
+    <!--     Guest -->
+    <!--   </div> -->
+    <!--     <button><a href="/signup">Sign Up</a></button> -->
+    <!--     <button><a href="/login">Login</a></button> -->
+    <!-- {{else}} -->
+    <!--   <div> -->
+    <!--    @{{.Homeresponse.Username}} -->
+    <!--   </div> -->
+    <!--     <button onclick="confirmLogout()">Logout</button> -->
+    <!-- {{end}} -->
+
+    </nav>
+
+
+
+
+
+
+
+
+    <!-- this is the category form startes here -->
+    <form class="categories" action="/posts" method="GET">
+      <div class="category-images">
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Tech" value="TECH"></input>
+          <img src="../static/images/newtech.jpg" alt="Tech" />
+          <span class="overlay-text">TECH</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Politics" value="Politics"></input>
+          <img src="../static/images/newpolitics.jpg" alt="Politics" />
+          <span class="overlay-text">POLITICS</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Economy" value="Economy"></input>
+          <img src="../static/images/neweconomy.jpg" alt="Economy" />
+          <span class="overlay-text">ECONOMY</span>
+        </label>
+        <label class="image-checkbox">
+          <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input>
+          <img src="../static/images/newecology.jpg" alt="Ecology" />
+          <span class="overlay-text">ECOLOGY</span>
+        </label>
+    </div>
+      <div class="submit-container">
+        <button class="submit-btn" type="submit">Submit Category Filter</button>
+    {{if ne .Homeresponse.Username "guest"}}
+        <button id="create-post-button" class="create-post-btn" type="button" >Create-Post</button>
+        {{end}}
+
+        
+<!-- <script> -->
+<!--         add event listener to view create post section -->
+<!--         </script> -->
+    </div>
+    </form>
+
+<script>
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+  // Load saved state from localStorage
+  checkboxes.forEach(checkbox => {
+    const saved = localStorage.getItem(checkbox.id);
+    if (saved !== null) {
+      checkbox.checked = JSON.parse(saved);
+    }
+
+    // Save state to localStorage on change
+    checkbox.addEventListener('change', () => {
+      localStorage.setItem(checkbox.id, checkbox.checked);
+    });
+  });
+</script>
+    <!-- Hidden logout form -->
+    <!-- <form id="logoutForm" action="/logout" method="POST" style="display: none;"> -->
+    <!-- </form> -->
+    
+    <!---->
+    <!-- <form action="/posts" method="GET"> -->
+    <!--   <label> -->
+    <!--     <input type="checkbox"name="categories" id="Tech" value="TECH"></input> -->
+    <!--     Tech -->
+    <!--   </label> -->
+    <!--   <label> -->
+    <!--     <input type="checkbox"name="categories" id="Politics" value="Politics"></input> -->
+    <!--     Politics -->
+    <!--   </label> -->
+    <!--   <label> -->
+    <!--     <input type="checkbox"name="categories" id="Economy" value="Economy"></input> -->
+    <!--     Economy -->
+    <!--   </label> -->
+    <!--   <label> -->
+    <!--     <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input> -->
+    <!--     Ecology -->
+    <!--   </label> -->
+    <!--     <button type="submit">Submit Category Filter</button> -->
+    <!-- </form> -->
+
+
+
+
+    <div class="main-container">
+
+
+
+
+
+
+    {{if eq .Homeresponse.Username "guest"}}
+      <div class="blank">
+      </div>
+      {{else}}
+      <div id="create-post" class="create-post">
+
+    <form class="form" action="/create-post" method="POST" enctype="multipart/form-data">
+        <div class="form-upper">
+
+            <div class="upper-left">
+        <div class="username">
+                @{{.Homeresponse.Username}}
+        </div>
+            </div>
+
+
+            <div class="upper-right">
+      <input type="text" name="title" id="title" placeholder="Title">
+              <textarea name="content" id="content" placeholder="Content"></textarea> 
+              <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>
+        </div>
+          </div>
+
+
+
+
+
+        <div class="form-lower">
+            <div class="lower-left">
+      <label>
+          <input type="checkbox" name="categories" id="Tech" value="TECH">
+                <span>TECH</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Politics" value="Politics"></input>
+                <span>POLITICS</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Economy" value="Economy"></input>
+                <span>ECONOMY</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input>
+                <span>ECOLOGY</span>
+      </label>
+          </div>
+            <div class="lower-right">
+        <button class="submit-btn" type="submit">Create Post</button>
+        </div>
+        </div>
+    </form>
+
+      </div>
+
+      {{end}}
+
+
+<script>
+  const button = document.getElementById('create-post-button');
+  const div = document.getElementById('create-post');
+
+      div.style.display = 'none'; // Hides the div
+  button.addEventListener('click', () => {
+    if (div.style.display === 'none') {
+      div.style.display = 'block'; // Resets to default
+    } else {
+      div.style.display = 'none'; // Hides the div
+    }
+  });
+</script>
+
+
+
+
+
+      <div class="posts">
+          {{ range .Homeresponse.Posts }}
+
+
+
+        <div class="post">
+
+          <div class="post-line"></div>
+
+          <a href="postbyid/{{.ID}}">
+
+            <article id="{{.ID}}">
+
+              <div class="post-upper">
+                <div class="post-upper-left">
+            <div class="creator" >
+	      @{{.User_UUID}}
+            </div>
+                  {{if eq .ImagePath "null"}}
+                  {{else}}
+                  <img src="../static{{.ImagePath}}" class="image"/>
+                  {{end}}
+            </div>
+
+                <div class="post-upper-right">
+            <h2 class="post-title">{{.Title}}</h2>
+
+                  <div class="post-categories">
+	      {{ range .Categories}}
+            <div class="post-category">
+                {{.}}
+            </div>
+              {{end}}
+            </div>
+
+            <div class="post-content">
+	      {{.Content}}
+            </div>
+
+
+            </div>
+
+              </div>
+
+
+
+
+
+              <div class="post-lower">
+                <div class="likes">
+            <div>
+	      {{.NumberOfLikes}}
+            </div>
+          {{if  .Liked }}
+          <form  action="like-post/{{.ID}}" method="POST">
+            <input type="submit" class="liked" value="like"></input>
+              </form>
+              {{else}}
+          <form action="like-post/{{.ID}}" method="POST">
+            <input type="submit" value="like" class="unliked"></input>
+              </form>
+              {{end}}
+                </div>
+
+                <div class="dislikes">
+            <div>
+	      {{.NumberOfDislikes}}
+            </div>
+              {{if  .Disliked }}
+          <form action="dislike-post/{{.ID}}" method="POST">
+            <input type="submit" class="liked" value="dislike"></input>
+              </form>
+              {{else}}
+          <form action="dislike-post/{{.ID}}" method="POST">
+            <input type="submit" value="dislike" class="unliked"></input>
+              </form>
+              {{end}}
+                  </div>
+
+
+
+
+                <div class="comments">
+            <div>
+	      {{.NumberOfComments}}
+            </div>
+              <div>Comments</div>
+                </div>
+
+            <time class="time" datetime="{{.CreationDate}}">{{.CreationDate}}</time>
+              </div>
+
+
+
+          </article>
+          </a>
+        </div>
+        {{end}}
+
+
+<div class="big-line">
+    </div>
+
+      </div>
+
+
+
+
+
+
+    </div>
+
+      <div class="bottom-blank">
+      </div>
+
+  <footer>
+  <p class="footer">© 2025 MyForum. All rights reserved.</p>
+</footer>
+
   </body>
 </html>

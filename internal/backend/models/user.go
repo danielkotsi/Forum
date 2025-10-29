@@ -9,4 +9,5 @@ type User struct {
 	Password     string
 	Role         string
 	CreationDate time.Time
+	Verified     bool
 }

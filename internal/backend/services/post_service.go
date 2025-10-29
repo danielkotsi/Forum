@@ -1,10 +1,15 @@
-// internal/services/post_service.go
 package services
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
+	"forum/internal/utils"
+	"log"
+	"net/http"
+	"strings"
 	"time"
 )
 
@@ -14,10 +19,103 @@ type PostService struct {
 
 func NewPostService(pr repository.PostRepository) *PostService { return &PostService{posts: pr} }
 
-func (s *PostService) List(ctx context.Context) ([]models.Post, error) {
-	return s.posts.List(ctx)
+func (s *PostService) List(ctx context.Context, r *http.Request) (resp models.PostResponse, err error) {
+
+	var username string
+	var categories []string
+	user := ctx.Value("user").(models.User)
+	if (user == models.User{}) {
+		username = "guest"
+	} else {
+		username = user.Username
+	}
+
+	postCategories := utils.FindParamsFromURL(r, "category")
+	if postCategories == nil {
+		categories = append(resp.Category, "all")
+	} else {
+		categories = make([]string, len(postCategories))
+		copy(categories, postCategories)
+	}
+	fmt.Println(postCategories)
+
+	allPosts, err := s.posts.ListByCategory(ctx, postCategories)
+	if err != nil {
+		return models.PostResponse{}, err
+	}
+
+	resp = models.PostResponse{
+		Posts:    allPosts,
+		Username: username,
+		Category: categories,
+	}
+	fmt.Println(resp.Username, resp.Category)
+	return resp, nil
 }
 
-func (s *PostService) Create(ctx context.Context, title, content string) error {
-	return s.posts.Create(ctx, title, content, time.Now().Unix())
+func (s *PostService) FindPostbyID(ctx context.Context, r *http.Request) (models.PostByIdResponse, error) {
+	var username string
+	var response models.PostByIdResponse
+
+	user := ctx.Value("user").(models.User)
+	if (user == models.User{}) {
+		username = "guest"
+	} else {
+		username = user.Username
+	}
+
+	post_id := strings.TrimPrefix(r.URL.Path, "/postbyid/")
+	post, err := s.posts.FindPostbyID(ctx, post_id)
+	if err != nil {
+		return response, err
+	}
+	response.Username = username
+	response.Post = post
+
+	return response, nil
+}
+
+func (s *PostService) CreateComment(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/create-comment/")
+
+	decoder := json.NewDecoder(r.Body)
+	var commentContent string
+	if err := decoder.Decode(&commentContent); err != nil {
+		return err
+	}
+
+	fmt.Println(commentContent)
+	return s.posts.CreateComment(ctx, commentContent, user.UUID, post_id, time.Now())
+}
+func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user models.User) error {
+	decoder := json.NewDecoder(r.Body)
+	var postInfo models.PostInfo
+	if err := decoder.Decode(&postInfo); err != nil {
+		return err
+	}
+
+	fmt.Println(postInfo.Categories)
+	return s.posts.CreatePost(ctx, &postInfo, user.UUID, time.Now().Unix())
+}
+
+func (s *PostService) LikePost(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/like-post/")
+	fmt.Println(post_id)
+	err := s.posts.LikeButton(ctx, post_id, user)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+func (s *PostService) DislikePost(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/dislike-post/")
+	fmt.Println(post_id)
+	err := s.posts.DislikeButton(ctx, post_id, user)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
 }

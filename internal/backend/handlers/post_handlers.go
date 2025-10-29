@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"encoding/json"
+	"errors"
 	"forum/internal/backend/models"
 	"forum/internal/backend/services"
 	"forum/internal/utils"
@@ -13,49 +13,115 @@ type PostHandler struct {
 	PostService *services.PostService
 }
 
-func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request, user models.User) {
+func (h *PostHandler) GetHome(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
-	allPosts, err := h.PostService.List(r.Context())
+	resp, err := h.PostService.List(r.Context(), r)
 	if err != nil {
-		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
-	}
-
-	resp := models.PostResponse{
-		Posts:    allPosts,
-		Category: "all",
-	}
-	if (user == models.User{}) {
-		resp.Username = "guest"
-	} else {
-		resp.Username = user.Username
 	}
 
 	utils.JsonResponse(w, resp, 200)
 }
 
-func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		utils.ErrorResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+func (h *PostHandler) GetPostByID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
-	decoder := json.NewDecoder(r.Body)
-	var posty struct {
-		Username string
-		Content  string
-	}
-	if err := decoder.Decode(&posty); err != nil {
+	resp, err := h.PostService.FindPostbyID(r.Context(), r)
+	if err != nil {
 		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 
-	if err := h.PostService.Create(r.Context(), posty.Username, posty.Content); err != nil {
-		utils.ErrorResponse(w, err.Error(), http.StatusInternalServerError)
+	utils.JsonResponse(w, resp, 200)
+}
+
+func (h *PostHandler) CreateComment(w http.ResponseWriter, r *http.Request) {
+
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if (user == models.User{}) {
+		utils.JsonResponse(w, "User Action from guest", http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.CreateComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "Comment Successfully created", 200)
+}
+func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if (user == models.User{}) {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+	if err := h.PostService.CreatePost(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	utils.JsonResponse(w, "Post created", 200)
+}
+
+func (h *PostHandler) LikePost(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	user := r.Context().Value("user").(models.User)
+	if (user == models.User{}) {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+	if err := h.PostService.LikePost(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "User Liked Post", 200)
+}
+
+func (h *PostHandler) DislikePost(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if (user == models.User{}) {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.DislikePost(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "User Disliked Post", 200)
 }

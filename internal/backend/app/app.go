@@ -3,7 +3,9 @@ package app
 
 import (
 	"database/sql"
+	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"forum/internal/backend/db/sqlite"
@@ -16,14 +18,18 @@ import (
 
 func New() (http.Handler, *sql.DB) {
 	CONFIG := utils.DecodeConf()
-	db := sqlite.NewDatabase(&CONFIG)
+	logfile, err := os.OpenFile("../../back-up/update-up-migration.sql", os.O_APPEND|os.O_CREATE|os.O_RDWR, 0644)
+	if err != nil {
+		log.Println(err)
+	}
+	db := sqlite.NewDatabase(&CONFIG, logfile)
 
 	idleTTL := time.Duration(time.Minute) * time.Duration(CONFIG.Durations.IdleTTL)
 	absoluteTTL := time.Duration(time.Hour) * time.Duration(CONFIG.Durations.AbsoluteTTL)
 	// Repos
-	postRepo := sqlite.NewPostRepo(db)
-	userRepo := sqlite.NewUserRepo(db)
-	sessionRepo := sqlite.NewSessionRepo(db)
+	postRepo := sqlite.NewPostRepo(db, logfile)
+	userRepo := sqlite.NewUserRepo(db, logfile)
+	sessionRepo := sqlite.NewSessionRepo(db, logfile)
 
 	// Services
 	postService := services.NewPostService(postRepo)

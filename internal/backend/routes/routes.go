@@ -5,7 +5,6 @@ import (
 
 	"forum/internal/backend/handlers"
 	"forum/internal/backend/middleware"
-	"forum/internal/backend/models"
 )
 
 type Router struct {
@@ -19,19 +18,21 @@ func (r *Router) Setup() http.Handler {
 	mux := http.NewServeMux()
 
 	// Posts
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, req *http.Request) {
-		user := req.Context().Value("user") // assert to models.User in handler
-		//why do we do this assertion? Doesn't this assertion happen after the middleware if we do it like this?
-		r.PostHandler.GetHome(w, req, user.(models.User))
-	})
+	mux.HandleFunc("GET /", r.PostHandler.GetHome)
+	mux.HandleFunc("GET /postbyid/", r.PostHandler.GetPostByID)
 	mux.HandleFunc("POST /store-post", r.PostHandler.StorePost)
+	mux.HandleFunc("POST /create-comment/", r.PostHandler.CreateComment)
+	mux.HandleFunc("POST /like-post/", r.PostHandler.LikePost)
+	mux.HandleFunc("POST /dislike-post/", r.PostHandler.DislikePost)
 
 	// Users
-	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)
+	mux.HandleFunc("POST /signup", r.UserHandler.CreateUser)
+	mux.HandleFunc("GET /verify", r.UserHandler.VerifyEmail)
 
 	// Sessions
 	mux.HandleFunc("POST /login", r.SessionHandler.LoginUser)
 	mux.HandleFunc("POST /logout", r.SessionHandler.LogoutUser)
+	mux.HandleFunc("POST /resend-verification", r.SessionHandler.ResendVerificationEmail)
 
 	// Wrap with middleware
 	return r.AuthMiddleware.Handler(mux)
