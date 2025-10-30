@@ -61,7 +61,7 @@ absoluteExpiration DATETIME NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS comments (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id BLOB PRIMARY KEY ,
     content TEXT NOT NULL,
     user_uuid TEXT NOT NULL,
     post_id INTEGER NOT NULL,

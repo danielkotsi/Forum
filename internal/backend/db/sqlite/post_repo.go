@@ -137,9 +137,10 @@ func (r *PostRepo) RemoveNotification(ctx context.Context, user_uuid string, act
 }
 
 func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt time.Time) error {
-	q := "insert into comments(content,user_uuid,post_id,created_at) values(?,?,?,?);"
+	q := "insert into comments(id,content,user_uuid,post_id,created_at) values(?,?,?,?,?);"
 
-	_, err := r.DBlogger.LogExecContext(ctx, q, commentContent, user_uuid, post_id, createdAt)
+	comment_id, _ := uuid.NewV4()
+	_, err := r.DBlogger.LogExecContext(ctx, q, comment_id, commentContent, user_uuid, post_id, createdAt)
 	if err != nil {
 		return err
 	}
@@ -149,7 +150,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "commented on post", post_id)
+	err = r.AddActivity(ctx, user_uuid, "commented on post", comment_id.String())
 	if err != nil {
 		return err
 	}
@@ -674,11 +675,21 @@ func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user model
 
 // to do
 func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
+	query := "insert into activities(user_uuid,action,post_id) values(?,?,?);"
+	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	if err != nil {
+		return err
+	}
 	return nil
 }
 
 // to do
 func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
+	query := "delete from activities where user_uuid==? and action==? and post_id==?"
+	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	if err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -688,5 +699,22 @@ func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id str
 	if err != nil {
 		return err
 	}
+	return nil
+}
+
+func (r *PostRepo) RemoveComment(ctx context.Context, user_uuid string, comment_id string) error {
+	err := r.RemoveActivity(ctx, user_uuid, "commented on post", comment_id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// to do
+func (r *PostRepo) EditComment(ctx context.Context, user_uuid string, content string, comment_id string) error {
+	return nil
+}
+
+func (r *PostRepo) EditPost(ctx context.Context, user_uuid string, content string, post_id string) error {
 	return nil
 }

@@ -19,7 +19,7 @@ type Post struct {
 }
 
 type Comment struct {
-	ID               int
+	ID               string
 	Content          string
 	User_UUID        string
 	Post_id          string
