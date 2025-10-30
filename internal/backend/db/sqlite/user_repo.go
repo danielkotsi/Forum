@@ -210,6 +210,7 @@ func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *model
 	return nil
 }
 
+// to do
 func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) error {
 	return nil
 }

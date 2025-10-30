@@ -22,6 +22,15 @@ CREATE TABLE IF NOT EXISTS post_categories (
     FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS activities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_uuid blob not null,
+    action text not null,
+    post_id BLOB NOT NULL ,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE
+    CHECK ((action IS 'liked post') OR (action IS 'disliked post') OR (action IS 'disliked comment') OR(action IS 'liked comment') OR (action IS 'commented on post') OR (action is 'created post'))
+);
 CREATE TABLE IF NOT EXISTS notifications (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_uuid blob not null,

@@ -66,6 +66,12 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 	if err != nil {
 		return err
 	}
+
+	err = r.AddActivity(ctx, user_uuid, "created post", post_id.String())
+	if err != nil {
+		return err
+	}
+
 	return err
 }
 
@@ -139,6 +145,11 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 	}
 
 	err = r.AddNotification(ctx, user_uuid, "commented on your post", post_id, "post")
+	if err != nil {
+		return err
+	}
+
+	err = r.AddActivity(ctx, user_uuid, "commented on post", post_id)
 	if err != nil {
 		return err
 	}
@@ -573,8 +584,16 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
+		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		if err != nil {
+			return err
+		}
 	case "dislike":
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat); err != nil {
+			return err
+		}
+		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
+		if err != nil {
 			return err
 		}
 	}
@@ -600,6 +619,12 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
+
+		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		if err != nil {
+			return err
+		}
+
 		return nil
 	case "dislike":
 		_, err := r.DBlogger.LogExecContext(ctx, query, user.UUID, post_id, false, true)
@@ -607,6 +632,11 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 			return err
 		}
 		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat)
+		if err != nil {
+			return err
+		}
+
+		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
 		if err != nil {
 			return err
 		}
@@ -638,6 +668,25 @@ func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user model
 		if err := r.AddReactionToPost(ctx, post_id, user, "dislike", onwhat); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// to do
+func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
+	return nil
+}
+
+// to do
+func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
+	return nil
+}
+
+// to do
+func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id string) error {
+	err := r.RemoveActivity(ctx, user_uuid, "created post", post_id)
+	if err != nil {
+		return err
 	}
 	return nil
 }
