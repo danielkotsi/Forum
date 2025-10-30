@@ -138,7 +138,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 		return err
 	}
 
-	err = r.AddNotification(ctx, user_uuid, "commented on post", post_id, "post")
+	err = r.AddNotification(ctx, user_uuid, "commented on your post", post_id, "post")
 	if err != nil {
 		return err
 	}
@@ -570,11 +570,11 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 	}
 	switch typeofreaction {
 	case "like":
-		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat); err != nil {
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
 	case "dislike":
-		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat); err != nil {
+		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
 	}
@@ -596,7 +596,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
-		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("liked your %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -606,7 +606,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 		if err != nil {
 			return err
 		}
-		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
+		err = r.AddNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}

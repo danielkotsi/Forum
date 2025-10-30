@@ -49,6 +49,22 @@
     </nav>
 
 
+    {{ range .profileresponse.Notifications}}
+    <div class="notifications" >
+
+      <div class="notification-description">
+        {{if eq .Comment.ID nil}}
+        {{.Username}} {{.Action}} "{{.Post.Title}}"
+        {{else}}
+        {{.Username}} {{.Action}} {{.Comment.Content}} on post "{{.Post.Title}}"
+    {{end}}
+      </div>
+                  {{if eq .Post.ImagePath "null"}}
+                  {{else}}
+                  <img src="../static{{.Post.ImagePath}}" class="notification-image"/>
+                  {{end}}
+    </div>
+    {{end}}
 
     <div class="main-container">
 

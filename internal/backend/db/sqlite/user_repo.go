@@ -181,7 +181,7 @@ func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.U
 
 // THIS IS NOT READY
 func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *models.User) error {
-	query := "select distinct users.username,action,notifications.post_id,seen,content,comments.user_uuid,comments.created_at,comments.post_id from notifications join comments on notifications.post_id==comments.id join users on notifications.user_uuid==users.uuid where comments.user_uuid==? ;"
+	query := "select distinct users.username,action,notifications.post_id,seen,comments.content,comments.user_uuid,comments.created_at,comments.post_id,posts.title,posts.image from notifications join comments on notifications.post_id==comments.id join posts on comments.post_id==posts.id join users on notifications.user_uuid==users.uuid where comments.user_uuid==? ;"
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
 	if err != nil {
@@ -191,7 +191,7 @@ func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *model
 	for rows.Next() {
 		var not models.Notification
 		var postime time.Time
-		if err := rows.Scan(&not.Username, &not.Action, &not.Comment.ID, &not.Seen, &not.Comment.Content, &not.Comment.User_UUID, &not.Comment.CreationDate, &not.Comment.Post_id); err != nil {
+		if err := rows.Scan(&not.Username, &not.Action, &not.Comment.ID, &not.Seen, &not.Comment.Content, &not.Comment.User_UUID, &not.Comment.CreationDate, &not.Comment.Post_id, &not.Post.Title, &not.Post.ImagePath); err != nil {
 			return err
 		}
 		not.Comment.CreationDate = postime.Format("2006-01-02 15:04:05")
