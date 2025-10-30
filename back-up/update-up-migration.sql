@@ -814,3 +814,8 @@ insert into comments(content,user_uuid,post_id,created_at) values('hello everyon
 insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','75',true,false);
 insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your comment','75',false);
 update notifications set seen=true where id=='25' 
+delete from reactions where comment_id=='75' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your comment' and post_id=='75';
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','75',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your comment','75',false);
+update notifications set seen=true where id=='26' 

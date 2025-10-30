@@ -197,7 +197,7 @@ func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *model
 	for rows.Next() {
 		var not models.Notification
 		var postime time.Time
-		if err := rows.Scan(&not.ID, &not.Username, &not.Action, &not.Comment.ID, &not.Seen, &not.Comment.Content, &not.Comment.User_UUID, &not.Comment.CreationDate, &not.Comment.Post_id, &not.Post.Title, &not.Post.ImagePath); err != nil {
+		if err := rows.Scan(&not.ID, &not.Username, &not.Action, &not.Comment.ID, &not.Seen, &not.Comment.Content, &not.Comment.User_UUID, &not.Comment.CreationDate, &not.Post.ID, &not.Post.Title, &not.Post.ImagePath); err != nil {
 			return err
 		}
 		not.Comment.CreationDate = postime.Format("2006-01-02 15:04:05")
