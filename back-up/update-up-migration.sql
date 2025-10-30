@@ -650,3 +650,28 @@ insert into comments(content,user_uuid,post_id,created_at) values('i made a comm
 insert into notifications(user_uuid,action,post_id,seen) values('74646c44-d51a-461a-841b-ff92c8643322','commented on your post','63300bfd-ea0d-43bc-a7d4-c5291778b154',false);
 insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','67',true,false);
 insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your comment','67',false);
+DELETE FROM sessions WHERE cookie = '8838f95a-2f5a-49f7-abc4-d4cdfe4094a4';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','b7c4e02c-9bfe-496e-a524-7112ad5c3db5','2025-10-30 10:35:40.578236315 +0000 UTC m=+19.717365001','2025-10-30 11:05:40.578236315 +0000 UTC m=+1819.717365001','2025-10-30 11:35:40.578236315 +0000 UTC m=+3619.717365001');
+DELETE FROM sessions WHERE cookie = 'b7c4e02c-9bfe-496e-a524-7112ad5c3db5';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','88757cff-37be-4d4e-8582-6654abeaa462','2025-10-30 10:51:14.261077345 +0000 UTC m=+953.400206031','2025-10-30 11:21:14.261077345 +0000 UTC m=+2753.400206031','2025-10-30 11:35:40.578236315 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'afe2aedc-bbb1-4a2a-83b6-f9f67fb2b993';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','e648491e-b5b1-4b18-83da-46504e35aa8c','2025-10-30 10:52:25.001378655 +0000 UTC m=+1024.140507339','2025-10-30 11:22:25.001378655 +0000 UTC m=+2824.140507339','2025-10-30 11:52:25.001378655 +0000 UTC m=+4624.140507339');
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','63300bfd-ea0d-43bc-a7d4-c5291778b154',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','63300bfd-ea0d-43bc-a7d4-c5291778b154',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','1d99818a-d291-4965-b708-b7e4f01e95a8',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','1d99818a-d291-4965-b708-b7e4f01e95a8',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',false);
+insert into comments(content,user_uuid,post_id,created_at) values('hello
+','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','65586a29-0d42-48eb-81e3-fcb49192011b','2025-10-30 10:52:42.953040136 +0000 UTC m=+1042.092168822');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','65586a29-0d42-48eb-81e3-fcb49192011b',false);
+insert into comments(content,user_uuid,post_id,created_at) values('hello again','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','65586a29-0d42-48eb-81e3-fcb49192011b','2025-10-30 10:52:50.392236855 +0000 UTC m=+1049.531365536');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','65586a29-0d42-48eb-81e3-fcb49192011b',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','344c0457-0a23-4c14-b509-7e390ab3eecd',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','344c0457-0a23-4c14-b509-7e390ab3eecd',false);
+DELETE FROM sessions WHERE cookie = '88757cff-37be-4d4e-8582-6654abeaa462';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','bfdb093f-bf09-43bc-8cdf-9183ef733e92','2025-10-30 11:06:49.283107094 +0000 UTC m=+1888.422235780','2025-10-30 11:36:49.283107094 +0000 UTC m=+3688.422235780','2025-10-30 11:35:40.578236315 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'bfdb093f-bf09-43bc-8cdf-9183ef733e92';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','88343bab-e60a-4924-b460-6f85feb37b8e','2025-10-30 11:23:42.925050272 +0000 UTC m=+2902.064178952','2025-10-30 11:53:42.925050272 +0000 UTC m=+4702.064178952','2025-10-30 11:35:40.578236315 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '88343bab-e60a-4924-b460-6f85feb37b8e';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','8db44fa9-805c-4f5b-b706-7e7801f97b9e','2025-10-30 11:38:20.231948107 +0000 UTC m=+3779.371076786','2025-10-30 12:08:20.231948107 +0000 UTC m=+5579.371076786','2025-10-30 12:38:20.231948107 +0000 UTC m=+7379.371076786');

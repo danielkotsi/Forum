@@ -2,6 +2,7 @@
 
 body {
   font-family: 'Kaisei Opti', serif;
+  position:relative;
 }
 
 body::before {
@@ -61,7 +62,9 @@ line-height: 3.9rem;
 }
 
 .notification-container{
+  cursor:pointer;
   position:relative;
+  z-index:2000;
 }
 .badge {
       position: absolute;
@@ -369,3 +372,44 @@ background-color: transparent;      /* green background */
 
 
 
+.notifications{
+  background:#26282a;
+  height:88vh;
+  position:fixed;
+z-index:1000;
+  top:5rem;
+  right:12rem;
+  border-radius:5px;
+  padding:2rem;
+  display:none;
+  align-items:center;
+  flex-direction:column;
+  overflow-y:auto;
+}
+
+.notification{
+  width:90%;
+  display:flex;
+  justify-content:space-between;
+}
+
+.notification-seen{
+  opacity:0.6;
+  width:90%;
+  display:flex;
+  justify-content:space-between;
+}
+.notification-image{
+  height:10vh;
+  width:auto;
+}
+
+.not-line{
+  width:93%;
+  height: 1px;
+  opacity:0.4;
+  margin-top:10px;
+  margin-bottom:10px;
+  flex-shrink:0;
+  background-color: white;
+}
