@@ -51,7 +51,6 @@ if (div) {
 
 //add event listeners to react on click
 likebtns.forEach((btn) => {
-	console.log(btn.id);
 
 	btn.addEventListener('click', async (e) => {
 		e.preventDefault();
@@ -81,7 +80,6 @@ likebtns.forEach((btn) => {
 
 
 dislikebtns.forEach((btn) => {
-	console.log(btn.id);
 
 	btn.addEventListener('click', async (e) => {
 		e.preventDefault();

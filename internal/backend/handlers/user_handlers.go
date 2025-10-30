@@ -60,3 +60,19 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 
 	utils.JsonResponse(w, resp, 200)
 }
+
+func (h *UserHandler) SeeNotification(w http.ResponseWriter, r *http.Request) {
+
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	err := h.UserService.SeeNotification(r.Context(), r)
+	if err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "Notification Seen Successfully", 200)
+}

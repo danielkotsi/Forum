@@ -15,6 +15,7 @@ type User struct {
 }
 
 type Notification struct {
+	ID       int
 	Username string
 	Action   string
 	Post     Post

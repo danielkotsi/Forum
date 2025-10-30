@@ -28,6 +28,7 @@ func (router *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /login", router.PostHandlers.PostLogin)
 	mux.HandleFunc("POST /logout", router.PostHandlers.PostLogout)
 	mux.HandleFunc("GET /profile", router.GetHandlers.GetProfile)
+	mux.HandleFunc("POST /see-notification/", router.PostHandlers.PostSeeNotification)
 
 	// posts and comments pages
 	mux.HandleFunc("GET /posts", router.GetHandlers.GetHome)

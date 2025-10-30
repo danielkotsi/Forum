@@ -675,3 +675,142 @@ DELETE FROM sessions WHERE cookie = 'bfdb093f-bf09-43bc-8cdf-9183ef733e92';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','88343bab-e60a-4924-b460-6f85feb37b8e','2025-10-30 11:23:42.925050272 +0000 UTC m=+2902.064178952','2025-10-30 11:53:42.925050272 +0000 UTC m=+4702.064178952','2025-10-30 11:35:40.578236315 +0000 UTC');
 DELETE FROM sessions WHERE cookie = '88343bab-e60a-4924-b460-6f85feb37b8e';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','8db44fa9-805c-4f5b-b706-7e7801f97b9e','2025-10-30 11:38:20.231948107 +0000 UTC m=+3779.371076786','2025-10-30 12:08:20.231948107 +0000 UTC m=+5579.371076786','2025-10-30 12:38:20.231948107 +0000 UTC m=+7379.371076786');
+DELETE FROM sessions WHERE cookie = '8db44fa9-805c-4f5b-b706-7e7801f97b9e';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','6fa2c15e-33d5-4066-8597-1e2847d86194','2025-10-30 12:18:25.498971833 +0000 UTC m=+17.095810038','2025-10-30 12:48:25.498971833 +0000 UTC m=+1817.095810038','2025-10-30 13:18:25.498971833 +0000 UTC m=+3617.095810038');
+DELETE FROM sessions WHERE cookie = 'e648491e-b5b1-4b18-83da-46504e35aa8c';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','d48eecdd-890f-445e-ae59-f67a63bf0213','2025-10-30 12:18:37.155506551 +0000 UTC m=+28.752344755','2025-10-30 12:48:37.155506551 +0000 UTC m=+1828.752344755','2025-10-30 13:18:37.155506551 +0000 UTC m=+3628.752344755');
+insert into comments(content,user_uuid,post_id,created_at) values('hello there','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','65586a29-0d42-48eb-81e3-fcb49192011b','2025-10-30 12:18:58.836751266 +0000 UTC m=+50.433589471');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','65586a29-0d42-48eb-81e3-fcb49192011b',false);
+DELETE FROM sessions WHERE cookie = '6fa2c15e-33d5-4066-8597-1e2847d86194';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','08f5953c-c2e0-4caf-b573-740d5acbb6ae','2025-10-30 12:34:32.94425798 +0000 UTC m=+984.541096191','2025-10-30 13:04:32.94425798 +0000 UTC m=+2784.541096191','2025-10-30 13:18:25.498971833 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'd48eecdd-890f-445e-ae59-f67a63bf0213';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','58d83f86-2e6f-4042-bd94-4160fa372dd1','2025-10-30 12:44:10.194229062 +0000 UTC m=+12.962481086','2025-10-30 13:14:10.194229062 +0000 UTC m=+1812.962481086','2025-10-30 13:18:37.155506551 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '08f5953c-c2e0-4caf-b573-740d5acbb6ae';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','5a8d4ba5-c6df-4310-bc76-94815165c9c8','2025-10-30 12:44:22.339453512 +0000 UTC m=+25.107705541','2025-10-30 13:14:22.339453512 +0000 UTC m=+1825.107705541','2025-10-30 13:44:22.339453512 +0000 UTC m=+3625.107705541');
+insert into comments(content,user_uuid,post_id,created_at) values('i will put another comment here to check the notifications','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','344c0457-0a23-4c14-b509-7e390ab3eecd','2025-10-30 12:45:03.603916842 +0000 UTC m=+66.372168867');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','344c0457-0a23-4c14-b509-7e390ab3eecd',false);
+delete from reactions where post_id=='63300bfd-ea0d-43bc-a7d4-c5291778b154' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='63300bfd-ea0d-43bc-a7d4-c5291778b154';
+delete from reactions where post_id=='d5fae8b3-f295-4974-b4c9-c04b06fae9f5' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from reactions where post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00';
+delete from reactions where post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','f73717b1-455c-4f45-ada5-cfe44729b078',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your post','f73717b1-455c-4f45-ada5-cfe44729b078',false);
+delete from reactions where post_id=='f73717b1-455c-4f45-ada5-cfe44729b078' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='disliked your post' and post_id=='f73717b1-455c-4f45-ada5-cfe44729b078';
+delete from reactions where post_id=='65586a29-0d42-48eb-81e3-fcb49192011b' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='65586a29-0d42-48eb-81e3-fcb49192011b';
+delete from reactions where post_id=='344c0457-0a23-4c14-b509-7e390ab3eecd' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='344c0457-0a23-4c14-b509-7e390ab3eecd';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',false);
+delete from reactions where post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','1d99818a-d291-4965-b708-b7e4f01e95a8',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your post','1d99818a-d291-4965-b708-b7e4f01e95a8',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','65586a29-0d42-48eb-81e3-fcb49192011b',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','65586a29-0d42-48eb-81e3-fcb49192011b',false);
+insert into comments(content,user_uuid,post_id,created_at) values('comment','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','344c0457-0a23-4c14-b509-7e390ab3eecd','2025-10-30 12:56:38.264542843 +0000 UTC m=+134.669461515');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','344c0457-0a23-4c14-b509-7e390ab3eecd',false);
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','48',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your comment','48',false);
+DELETE FROM sessions WHERE cookie = '5a8d4ba5-c6df-4310-bc76-94815165c9c8';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','f8e6bb49-2277-46a2-938c-1dce87deb2fa','2025-10-30 12:59:39.78984977 +0000 UTC m=+316.194768441','2025-10-30 13:29:39.78984977 +0000 UTC m=+2116.194768441','2025-10-30 13:44:22.339453512 +0000 UTC');
+insert into reactions (user_uuid,post_id,like,dislike) values ('74646c44-d51a-461a-841b-ff92c8643322','1d99818a-d291-4965-b708-b7e4f01e95a8',true,false);
+delete from reactions where post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00' and user_uuid='74646c44-d51a-461a-841b-ff92c8643322';
+insert into reactions (user_uuid,post_id,like,dislike) values ('74646c44-d51a-461a-841b-ff92c8643322','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',true,false);
+insert into reactions (user_uuid,comment_id,like,dislike) values ('74646c44-d51a-461a-841b-ff92c8643322','48',false,true);
+DELETE FROM sessions WHERE cookie = 'f8e6bb49-2277-46a2-938c-1dce87deb2fa';
+DELETE FROM sessions WHERE cookie = '58d83f86-2e6f-4042-bd94-4160fa372dd1';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','4eca41e3-5fbf-43db-99fe-9d8265394b1a','2025-10-30 13:01:09.519167702 +0000 UTC m=+405.924086373','2025-10-30 13:31:09.519167702 +0000 UTC m=+2205.924086373','2025-10-30 13:18:37.155506551 +0000 UTC');
+delete from reactions where post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='disliked your post' and post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','1d99818a-d291-4965-b708-b7e4f01e95a8',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','1d99818a-d291-4965-b708-b7e4f01e95a8',false);
+delete from reactions where post_id=='65586a29-0d42-48eb-81e3-fcb49192011b' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='65586a29-0d42-48eb-81e3-fcb49192011b';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','65586a29-0d42-48eb-81e3-fcb49192011b',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your post','65586a29-0d42-48eb-81e3-fcb49192011b',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','492b5feb-49fe-4f4b-9f99-2e8c061b0e70',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','492b5feb-49fe-4f4b-9f99-2e8c061b0e70',false);
+insert into comments(content,user_uuid,post_id,created_at) values('hello','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','3b9acd36-d12e-4ee8-abef-f4b1e0ac5c0b','2025-10-30 13:01:29.806878792 +0000 UTC m=+426.211797462');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','3b9acd36-d12e-4ee8-abef-f4b1e0ac5c0b',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','a393dc00-2a39-4849-a9ef-e02e5f7ca2b9',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','a393dc00-2a39-4849-a9ef-e02e5f7ca2b9',false);
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','46',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your comment','46',false);
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','87ed1011-a5bf-4d9e-9a33-f0a312f14124','2025-10-30 13:02:00.419161711 +0000 UTC m=+456.824080387','2025-10-30 13:32:00.419161711 +0000 UTC m=+2256.824080387','2025-10-30 14:02:00.419161711 +0000 UTC m=+4056.824080387');
+delete from reactions where post_id=='d20f2030-8f1e-4a31-b6aa-033bf5f7f46f' and user_uuid='74646c44-d51a-461a-841b-ff92c8643322';
+update notifications set seen=true where id=='11' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+update notifications set seen=true where id=='10' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+update notifications set seen=true where id=='10' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+DELETE FROM sessions WHERE cookie = '87ed1011-a5bf-4d9e-9a33-f0a312f14124';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','c1e396be-a583-4893-9f9e-d91bcaace44c','2025-10-30 13:17:18.923925974 +0000 UTC m=+94.978238132','2025-10-30 13:47:18.923925974 +0000 UTC m=+1894.978238132','2025-10-30 14:02:00.419161711 +0000 UTC');
+update notifications set seen=true where id=='10' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+update notifications set seen=true where id=='11' 
+update notifications set seen=true where id=='11' 
+update notifications set seen=true where id=='11' 
+update notifications set seen=true where id=='11' 
+update notifications set seen=true where id=='11' 
+DELETE FROM sessions WHERE cookie = 'c1e396be-a583-4893-9f9e-d91bcaace44c';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','fe9f31ca-cab1-41a1-8f66-eecda0e42881','2025-10-30 13:20:50.556307687 +0000 UTC m=+76.695233886','2025-10-30 13:50:50.556307687 +0000 UTC m=+1876.695233886','2025-10-30 14:20:50.556307687 +0000 UTC m=+3676.695233886');
+update notifications set seen=true where id=='10' 
+update notifications set seen=true where id=='12' 
+update notifications set seen=true where id=='14' 
+update notifications set seen=true where id=='13' 
+update notifications set seen=true where id=='15' 
+DELETE FROM sessions WHERE cookie = '4eca41e3-5fbf-43db-99fe-9d8265394b1a';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','47260362-7a23-44f1-9bd7-6c19c0438c47','2025-10-30 13:31:13.684086298 +0000 UTC m=+699.823012499','2025-10-30 14:01:13.684086298 +0000 UTC m=+2499.823012499','2025-10-30 14:31:13.684086298 +0000 UTC m=+4299.823012499');
+delete from reactions where post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','1d99818a-d291-4965-b708-b7e4f01e95a8',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','1d99818a-d291-4965-b708-b7e4f01e95a8',false);
+update notifications set seen=true where id=='16' 
+delete from reactions where post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your post','4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00',false);
+update notifications set seen=true where id=='17' 
+delete from reactions where post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='1d99818a-d291-4965-b708-b7e4f01e95a8';
+delete from reactions where post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='disliked your post' and post_id=='4ec5f3be-3e4d-49b6-aa14-6b7b1fe10d00';
+delete from reactions where post_id=='65586a29-0d42-48eb-81e3-fcb49192011b' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='disliked your post' and post_id=='65586a29-0d42-48eb-81e3-fcb49192011b';
+delete from reactions where post_id=='492b5feb-49fe-4f4b-9f99-2e8c061b0e70' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='492b5feb-49fe-4f4b-9f99-2e8c061b0e70';
+delete from reactions where post_id=='a393dc00-2a39-4849-a9ef-e02e5f7ca2b9' and user_uuid='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c';
+delete from notifications where user_uuid=='2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c' and action=='liked your post' and post_id=='a393dc00-2a39-4849-a9ef-e02e5f7ca2b9';
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','c04195c7-665b-4b7d-bfe8-230ed9295afb',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','c04195c7-665b-4b7d-bfe8-230ed9295afb',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','b206619b-0a0a-4e77-99fe-181b84a40a58',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','b206619b-0a0a-4e77-99fe-181b84a40a58',false);
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','cd04a509-2630-4d26-aad4-0e15ccb6e3e9',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','cd04a509-2630-4d26-aad4-0e15ccb6e3e9',false);
+insert into comments(content,user_uuid,post_id,created_at) values('hello
+','2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','cd04a509-2630-4d26-aad4-0e15ccb6e3e9','2025-10-30 13:34:29.317042264 +0000 UTC m=+895.455968459');
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','commented on your post','cd04a509-2630-4d26-aad4-0e15ccb6e3e9',false);
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','41',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your comment','41',false);
+update notifications set seen=true where id=='22' 
+update notifications set seen=true where id=='22' 
+update notifications set seen=true where id=='21' 
+update notifications set seen=true where id=='20' 
+update notifications set seen=true where id=='18' 
+update notifications set seen=true where id=='19' 
+DELETE FROM sessions WHERE cookie = 'fe9f31ca-cab1-41a1-8f66-eecda0e42881';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','2a6c4c54-724d-4b51-95c2-66f4bbe09654','2025-10-30 13:36:07.247145688 +0000 UTC m=+993.386071883','2025-10-30 14:06:07.247145688 +0000 UTC m=+2793.386071883','2025-10-30 14:20:50.556307687 +0000 UTC');
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','47',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','disliked your comment','47',false);
+update notifications set seen=true where id=='23' 
+insert into reactions (user_uuid,post_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','344c0457-0a23-4c14-b509-7e390ab3eecd',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your post','344c0457-0a23-4c14-b509-7e390ab3eecd',false);
+update notifications set seen=true where id=='24' 
+insert into comments(content,user_uuid,post_id,created_at) values('hello everyone','74646c44-d51a-461a-841b-ff92c8643322','344c0457-0a23-4c14-b509-7e390ab3eecd','2025-10-30 13:37:15.68529639 +0000 UTC m=+1061.824222585');
+insert into reactions (user_uuid,comment_id,like,dislike) values ('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','75',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('2930dcc2-fcbd-4983-b1e3-9a3debc2ac6c','liked your comment','75',false);
+update notifications set seen=true where id=='25' 

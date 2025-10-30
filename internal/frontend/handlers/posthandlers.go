@@ -218,3 +218,24 @@ func (h *PostHandlers) PostDislikePostOrComment(w http.ResponseWriter, r *http.R
 	}
 	utils.SuccessResponse(w, "Successful reaction from user", 200)
 }
+
+func (h *PostHandlers) PostSeeNotification(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	urltocallbackend := r.URL.Path
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, &bytes.Buffer{})
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+	utils.SuccessResponse(w, "Successfully seen notification", 200)
+}

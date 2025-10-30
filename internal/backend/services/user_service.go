@@ -6,6 +6,7 @@ import (
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/gofrs/uuid"
@@ -46,6 +47,19 @@ func (s *UserService) CountUnseenNotifications(profresp *models.ProfileResponse)
 	profresp.UnseenNotifications = counter
 }
 
+func (s *UserService) SeeNotification(ctx context.Context, r *http.Request) error {
+	user := ctx.Value("user").(models.User)
+	if user.UUID == "" {
+		return errors.New("User Action from Guest")
+	}
+
+	userId := user.UUID
+	notId := strings.TrimPrefix(r.URL.Path, "/see-notification/")
+	if err := s.users.SeeNotification(ctx, notId, userId); err != nil {
+		return err
+	}
+	return nil
+}
 func (s *UserService) Register(ctx context.Context, mail, username, password, role string) error {
 	uid, _ := uuid.NewV4()
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)

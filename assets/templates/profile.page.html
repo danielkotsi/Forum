@@ -54,7 +54,7 @@
       <h2 class="title">Notifications</h2>
       <div class="not-line"></div>
     {{ range .profileresponse.Notifications}}
-      <div class="notification{{if .Seen }}-seen{{end}}" >
+      <a href="postbyid/{{.Post.ID}}" id="{{.ID}}" name="notification{{if .Seen }}-seen{{end}}" class="notification{{if .Seen }}-seen{{end}}" >
 
       <div class="notification-description">
         {{if eq .Comment.ID 0}}
@@ -67,8 +67,8 @@
                   {{else}}
                   <img src="../static{{.Post.ImagePath}}" class="notification-image"/>
                   {{end}}
+      </a>
 
-    </div>
       <div class="not-line"></div>
     {{end}}
     </div>
