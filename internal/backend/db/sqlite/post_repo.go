@@ -438,19 +438,9 @@ func (r *PostRepo) FindIfUserReactedOnComment(ctx context.Context, p *models.Com
 		counter++
 	}
 
-	if !liked && !disliked {
-		return nil
-	}
-	switch liked {
-	case true:
-		p.Liked = true
-		return nil
-	case false:
-		p.Disliked = true
-		return nil
-	default:
-		return nil
-	}
+	p.Liked = liked
+	p.Disliked = disliked
+	return nil
 }
 
 func (r *PostRepo) FindCommentCreator(ctx context.Context, p *models.Comment) error {
