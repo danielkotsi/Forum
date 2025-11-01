@@ -24,6 +24,8 @@ func (router *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /create-comment/", router.PostHandlers.PostCreateComment)
 	mux.HandleFunc("GET /signup", router.GetHandlers.GetSignUpPage)
 	mux.HandleFunc("POST /signup", router.PostHandlers.PostSignUp)
+	mux.HandleFunc("GET /auth/signup", router.GetHandlers.GetSocialSignup)
+	mux.HandleFunc("GET /auth/callback", router.GetHandlers.GetSocialSignupCallback)
 	mux.HandleFunc("GET /verify", router.GetHandlers.VerifyEmail)
 	mux.HandleFunc("POST /like-post/", router.PostHandlers.PostLikePost)
 	mux.HandleFunc("POST /dislike-post/", router.PostHandlers.PostDislikePost)

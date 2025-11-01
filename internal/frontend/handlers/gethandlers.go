@@ -197,6 +197,48 @@ func (h *GetHandlers) VerifyEmail(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (h *GetHandlers) GetSocialSignup(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	provider := r.URL.Query().Get("provider")
+	if provider == "" {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Missing provider"), 400)
+		return
+	}
+
+	log.Printf("Social signup initiated for provider: %s", provider)
+
+	backendBase := "http://localhost:8080"
+	target := fmt.Sprintf("%s/auth/signup?provider=%s", backendBase, provider)
+	http.Redirect(w, r, target, http.StatusFound)
+}
+
+func (h *GetHandlers) GetSocialSignupCallback(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	backendURL := "/auth/callback?" + r.URL.RawQuery
+	resp, err := h.FrontEndService.Do(r, w, "GET", backendURL, nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode == http.StatusOK {
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	} else {
+		http.Redirect(w, r, "/signup?error=social_auth_failed", http.StatusFound)
+	}
+
+}
+
 // func (h *GetHandlers) GetUserHome(w http.ResponseWriter, r *http.Request) {
 // }
 //

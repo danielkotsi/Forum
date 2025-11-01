@@ -234,3 +234,51 @@ footer {
 .bottom-blank {
   height: 60px; /* Adjust this value based on your footer height */
 }
+
+.social-login {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.social-login p {
+  margin-bottom: 0.5rem;
+  color: #ccc;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+  text-decoration: none;
+  color: white;
+}
+
+.social-btn svg {
+  height: 20px;
+  width: 20px;
+}
+
+.google-btn { background: #db4437; }
+
+.google-btn:hover { background: #c33d31; }
+
+.github-btn { background: #24292e; }
+
+.github-btn:hover { background: #000; }
+
+.facebook-btn { background: #1877f2; }
+
+.facebook-btn:hover { background: #145db8; }

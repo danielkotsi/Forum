@@ -5,13 +5,15 @@ import (
 
 	"forum/internal/backend/handlers"
 	"forum/internal/backend/middleware"
+	"forum/internal/utils"
 )
 
 type Router struct {
-	PostHandler    *handlers.PostHandler
-	UserHandler    *handlers.UserHandler
-	SessionHandler *handlers.SessionHandler
-	AuthMiddleware *middleware.AuthMiddleware
+	PostHandler       *handlers.PostHandler
+	UserHandler       *handlers.UserHandler
+	SocialAuthHandler *handlers.SocialAuthHandler
+	SessionHandler    *handlers.SessionHandler
+	AuthMiddleware    *middleware.AuthMiddleware
 }
 
 func (r *Router) Setup() http.Handler {
@@ -28,6 +30,17 @@ func (r *Router) Setup() http.Handler {
 	// Users
 	mux.HandleFunc("POST /signup", r.UserHandler.CreateUser)
 	mux.HandleFunc("GET /verify", r.UserHandler.VerifyEmail)
+
+	// Social signup
+	mux.HandleFunc("GET /auth/signup", r.SocialAuthHandler.RedirectToProvider)
+	mux.HandleFunc("GET /auth/callback", r.SocialAuthHandler.Callback)
+	mux.HandleFunc("GET /debug/auth", func(w http.ResponseWriter, req *http.Request) {
+		utils.JsonResponse(w, map[string]interface{}{
+			"google_client_id": r.SocialAuthHandler.ClientIDs["google"],
+			"github_client_id": r.SocialAuthHandler.ClientIDs["github"],
+			"redirect_uris":    r.SocialAuthHandler.RedirectURIs,
+		}, http.StatusOK)
+	})
 
 	// Sessions
 	mux.HandleFunc("POST /login", r.SessionHandler.LoginUser)
