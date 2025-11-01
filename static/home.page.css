@@ -36,6 +36,10 @@ body::before {
   gap: 15px; /* space between right items */
 }
 
+a{
+  text-decoration:none;
+  color:inherit;
+}
 
 .logo{
   font-weight: normal;

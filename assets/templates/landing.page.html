@@ -19,11 +19,15 @@
 
 
     <!-- here i need to make the navbar -->
-    <nav class="navbar">
+<nav class="navbar">
     <div class="navbar-left">
       <a href="/" class="logo">.MyForum</a>
       <div class="line"></div>
+    {{if eq .Homeresponse.Username "guest"}}
       <div class="user">Guest</div>
+        {{else}}
+        <div class="user">@{{.Homeresponse.Username}}</div>
+        {{end}}
     </div>
 
     <div class="navbar-right">
