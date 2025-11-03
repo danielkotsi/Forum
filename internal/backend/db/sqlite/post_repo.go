@@ -67,7 +67,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "created post", post_id.String())
+	err = r.AddActivity(ctx, user_uuid, "created post", post_id.String(), "post")
 	if err != nil {
 		return err
 	}
@@ -150,7 +150,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "commented on post", comment_id.String())
+	err = r.AddActivity(ctx, user_uuid, "commented on post", comment_id.String(), "comment")
 	if err != nil {
 		return err
 	}
@@ -585,7 +585,7 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
-		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -593,7 +593,7 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
-		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
+		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -621,7 +621,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 			return err
 		}
 
-		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id)
+		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -637,7 +637,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 			return err
 		}
 
-		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id)
+		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -673,9 +673,8 @@ func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user model
 	return nil
 }
 
-// to do
-func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
-	query := "insert into activities(user_uuid,action,post_id) values(?,?,?);"
+func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action string, post_id string, onwhat string) error {
+	query := fmt.Sprintf("insert into activities(user_uuid,action,%v_id) values(?,?,?);", onwhat)
 	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {
 		return err
@@ -684,8 +683,8 @@ func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action str
 }
 
 // to do
-func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action string, post_id string) error {
-	query := "delete from activities where user_uuid==? and action==? and post_id==?"
+func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action string, post_id string, onwhat string) error {
+	query := fmt.Sprintf("delete from activities where user_uuid==? and action==? and %v_id==?", onwhat)
 	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {
 		return err
@@ -695,7 +694,7 @@ func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action 
 
 // to do
 func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id string) error {
-	err := r.RemoveActivity(ctx, user_uuid, "created post", post_id)
+	err := r.RemoveActivity(ctx, user_uuid, "created post", post_id, "post")
 	if err != nil {
 		return err
 	}
@@ -703,7 +702,7 @@ func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id str
 }
 
 func (r *PostRepo) RemoveComment(ctx context.Context, user_uuid string, comment_id string) error {
-	err := r.RemoveActivity(ctx, user_uuid, "commented on post", comment_id)
+	err := r.RemoveActivity(ctx, user_uuid, "commented on post", comment_id, "comment")
 	if err != nil {
 		return err
 	}
