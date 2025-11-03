@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS activities (
     action text not null,
     post_id BLOB ,
     comment_id BLOB  ,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
     FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE
     CHECK ((action IS 'liked post') OR (action IS 'disliked post') OR (action IS 'disliked comment') OR(action IS 'liked comment') OR (action IS 'commented on post') OR (action is 'created post'))

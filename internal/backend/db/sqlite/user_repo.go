@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/utils"
 	"os"
@@ -212,5 +213,66 @@ func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *model
 
 // to do
 func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) error {
+	user.Activities = make([]models.Activity, 0)
+	err := r.FindActivitiesForPosts(ctx, user)
+	if err != nil {
+		return err
+	}
+	err = r.FindActivitiesForComments(ctx, user)
+	if err != nil {
+		return err
+	}
+	fmt.Println(user.Activities)
+	return nil
+}
+
+func (r *UserRepo) FindActivitiesForPosts(ctx context.Context, user *models.User) error {
+	query := "select action,posts.id,posts.title,posts.content,posts.user_uuid,posts.image,activities.created_at from activities join posts on activities.post_id==posts.id where activities.user_uuid==?;"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var act models.Activity
+		var postime time.Time
+		if err := rows.Scan(&act.Action, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &act.CreationDate); err != nil {
+			return err
+		}
+		err = r.PostRepo.FindPostInfo(ctx, &act.Post)
+		if err != nil {
+			return err
+		}
+		act.CreationDate = postime.Format("2006-01-02 15:04:05")
+		user.Activities = append(user.Activities, act)
+	}
+	return nil
+}
+
+func (r *UserRepo) FindActivitiesForComments(ctx context.Context, user *models.User) error {
+	query := "select action,comments.id,comments.content,comments.user_uuid,posts.id,posts.title,posts.content,posts.user_uuid,posts.image,activities.created_at from activities join comments on activities.comment_id==comments.id join posts on comments.post_id==posts.id where activities.user_uuid==?"
+	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
+	if err != nil {
+		return err
+	}
+
+	for rows.Next() {
+		var act models.Activity
+		var postime time.Time
+		if err := rows.Scan(&act.Action, &act.Comment.ID, &act.Comment.Content, &act.Comment.User_UUID, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &act.CreationDate); err != nil {
+			return err
+		}
+		err = r.PostRepo.FindPostInfo(ctx, &act.Post)
+		if err != nil {
+			return err
+		}
+		err = r.PostRepo.FindCommentInfo(ctx, &act.Comment)
+		if err != nil {
+			return err
+		}
+		act.CreationDate = postime.Format("2006-01-02 15:04:05")
+		user.Activities = append(user.Activities, act)
+	}
 	return nil
 }

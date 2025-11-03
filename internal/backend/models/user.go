@@ -25,9 +25,8 @@ type Notification struct {
 }
 
 type Activity struct {
-	ID       int
-	Username string
-	Action   string
-	Post     Post
-	Comment  Comment
+	Action       string
+	Post         Post
+	Comment      Comment
+	CreationDate string
 }

@@ -57,7 +57,7 @@
       <a href="postbyid/{{.Post.ID}}" id="{{.ID}}" name="notification{{if .Seen }}-seen{{end}}" class="notification{{if .Seen }}-seen{{end}}" >
 
       <div class="notification-description">
-        {{if eq .Comment.ID 0}}
+        {{if eq .Comment.ID ""}}
         {{.Username}} {{.Action}} "{{.Post.Title}}"
         {{else}}
         {{.Username}} {{.Action}} "{{.Comment.Content}}" on post "{{.Post.Title}}"

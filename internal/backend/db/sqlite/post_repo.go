@@ -674,8 +674,8 @@ func (r *PostRepo) DislikeButton(ctx context.Context, post_id string, user model
 }
 
 func (r *PostRepo) AddActivity(ctx context.Context, user_uuid string, action string, post_id string, onwhat string) error {
-	query := fmt.Sprintf("insert into activities(user_uuid,action,%v_id) values(?,?,?);", onwhat)
-	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
+	query := fmt.Sprintf("insert into activities(user_uuid,action,%v_id,created_at) values(?,?,?,datetime(?, 'unixepoch'));", onwhat)
+	_, err := r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id, time.Now().Unix())
 	if err != nil {
 		return err
 	}
