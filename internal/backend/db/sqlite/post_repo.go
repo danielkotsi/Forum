@@ -694,7 +694,12 @@ func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action 
 
 // to do
 func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id string) error {
-	err := r.RemoveActivity(ctx, user_uuid, "created post", post_id, "post")
+	query := "delete from posts where id==? and user_uuid==?"
+	_, err := r.DBlogger.LogExecContext(ctx, query, post_id, user_uuid)
+	if err != nil {
+		return err
+	}
+	err = r.RemoveActivity(ctx, user_uuid, "created post", post_id, "post")
 	if err != nil {
 		return err
 	}

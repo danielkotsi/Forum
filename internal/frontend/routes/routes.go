@@ -42,6 +42,7 @@ func (router *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /dislike-comment/", router.PostHandlers.PostDislikePostOrComment)
 	mux.HandleFunc("GET /create-post", router.GetHandlers.GetCreatePost)
 	mux.HandleFunc("POST /create-post", router.PostHandlers.PostStorePost)
+	mux.HandleFunc("POST /remove-post/", router.PostHandlers.PostRemovePost)
 
 	return router.RateLimitingMiddleware.Handler(mux)
 }

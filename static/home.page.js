@@ -3,6 +3,8 @@ const button = document.getElementById('create-post-button');
 const div = document.getElementById('create-post');
 const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
+const deletebtns = document.getElementsByName('delete-post-btn');
+const editbtns = document.getElementsByName('edit-post-btn');
 
 function confirmLogout() {
 	if (confirm("Are you sure you want to logout?")) {
@@ -49,15 +51,14 @@ if (div) {
 }
 
 
-//add event listeners to react on click
-likebtns.forEach((btn) => {
+function reactonpostorcomment(btn, url) {
 
 	btn.addEventListener('click', async (e) => {
 		e.preventDefault();
 
 
 		try {
-			const response = await fetch('/like-post/' + btn.id, {
+			const response = await fetch(url + btn.id, {
 				method: 'POST',
 			});
 
@@ -76,37 +77,25 @@ likebtns.forEach((btn) => {
 		}
 
 	});
+}
+//add event listeners to react on click
+likebtns.forEach((btn) => {
+	reactonpostorcomment(btn, '/like-post/');
 });
 
 
 dislikebtns.forEach((btn) => {
-
-	btn.addEventListener('click', async (e) => {
-		e.preventDefault();
-
-
-		try {
-			const response = await fetch('/dislike-post/' + btn.id, {
-				method: 'POST',
-			});
-
-			const data = await response.json();
-
-			if (data.success) {
-				console.log('success');
-				window.location.reload();
-			} else {
-				showPopup('error-popup');
-				console.log('error');
-			}
-		} catch (error) {
-			showPopup('error-popup');
-			console.log(error);
-		}
-
-	});
-
+	reactonpostorcomment(btn, '/dislike-post/');
 });
+
+deletebtns.forEach((btn) => {
+	reactonpostorcomment(btn, '/remove-post/');
+});
+
+// this one is commented out cause it is going to need some stuff in the body, we will maybe do it with a form
+// editbtns.forEach((btn) => {
+// 	reactonpostorcomment(btn, '/edit-post/');
+// });
 
 
 

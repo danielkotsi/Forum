@@ -15,4 +15,5 @@ type PostRepository interface {
 	CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt time.Time) error
 	LikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error
 	DislikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error
+	RemovePost(ctx context.Context, user_uuid string, post_id string) error
 }

@@ -176,6 +176,10 @@
             </div>
 
                 <div class="post-upper-right">
+                  {{if eq .User_UUID $.Homeresponse.Username}}
+                  <button name="delete-post-btn" class="button" id="{{.ID}}">Delete</button>
+                  <button name="edit-post-btn" class="button" id="{{.ID}}">Edit</button>
+                  {{end}}
             <h2 class="post-title">{{.Title}}</h2>
 
                   <div class="post-categories">

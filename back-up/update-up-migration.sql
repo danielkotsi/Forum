@@ -941,3 +941,11 @@ update notifications set seen=true where id=='5'
 update notifications set seen=true where id=='4' 
 DELETE FROM sessions WHERE cookie = '4214601c-13ad-4ae5-9486-a0c712b61a6f';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','7a5ac96f-deff-4e6d-877a-2473a028d657','2025-11-03 18:20:15.964143153 +0000 UTC m=+45.262388420','2025-11-03 18:50:15.964143153 +0000 UTC m=+1845.262388420','2025-11-03 18:35:43.300498384 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '7a5ac96f-deff-4e6d-877a-2473a028d657';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','478be858-c174-44d4-be8f-518f1f4b4c9b','2025-11-03 20:03:26.823722429 +0000 UTC m=+3135.164390873','2025-11-03 20:33:26.823722429 +0000 UTC m=+4935.164390873','2025-11-03 21:03:26.823722429 +0000 UTC m=+6735.164390873');
+DELETE FROM sessions WHERE cookie = '478be858-c174-44d4-be8f-518f1f4b4c9b';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','36febd31-3691-4764-a4d1-5d7c47de82f3','2025-11-03 20:26:46.102497499 +0000 UTC m=+12.734104181','2025-11-03 20:56:46.102497499 +0000 UTC m=+1812.734104181','2025-11-03 21:03:26.823722429 +0000 UTC');
+delete from posts where id=='1ff336ed-7f68-47df-9e4a-263072169359' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from activities where user_uuid=='74646c44-d51a-461a-841b-ff92c8643322' and action=='created post' and post_id=='1ff336ed-7f68-47df-9e4a-263072169359'
+delete from posts where id=='8d650674-c7e5-4445-b64c-7a5bd53c9be0' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from activities where user_uuid=='74646c44-d51a-461a-841b-ff92c8643322' and action=='created post' and post_id=='8d650674-c7e5-4445-b64c-7a5bd53c9be0'

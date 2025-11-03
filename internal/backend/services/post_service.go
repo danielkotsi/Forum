@@ -132,3 +132,13 @@ func (s *PostService) DislikeComment(ctx context.Context, r *http.Request, user 
 	}
 	return nil
 }
+
+func (s *PostService) RemovePost(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/remove-post/")
+	err := s.posts.RemovePost(ctx, user.UUID, post_id)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
