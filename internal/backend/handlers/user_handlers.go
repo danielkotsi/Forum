@@ -54,6 +54,7 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 
 	resp.Username = user.Username
 	resp.Notifications = user.Notifications
+	resp.Activities = user.Activities
 	resp.LikedPosts = user.LikedPosts
 	resp.CreatedPosts = user.CreatedPosts
 	h.UserService.CountUnseenNotifications(&resp)

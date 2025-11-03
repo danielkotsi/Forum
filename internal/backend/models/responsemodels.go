@@ -9,6 +9,7 @@ type PostResponse struct {
 type ProfileResponse struct {
 	Username            string         `json:"username"`
 	Notifications       []Notification `json:"notifications"`
+	Activities          []Activity     `json:"activities"`
 	UnseenNotifications int            `json:"unseennotifications"`
 	LikedPosts          []Post         `json:"liked"`
 	CreatedPosts        []Post         `json:"created"`
