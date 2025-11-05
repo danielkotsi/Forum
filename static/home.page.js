@@ -92,10 +92,27 @@ deletebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/remove-post/');
 });
 
-// this one is commented out cause it is going to need some stuff in the body, we will maybe do it with a form
-// editbtns.forEach((btn) => {
-// 	reactonpostorcomment(btn, '/edit-post/');
-// });
+editbtns.forEach((btn) => {
+	const article = document.getElementById('article-' + btn.id);
+	const editform = document.getElementById('edit-form-' + btn.id);
+	editform.style.display = 'none';
+
+	btn.addEventListener('click', function(e) {
+		e.preventDefault();
+
+		if (article.style.display === 'none') {
+			article.style.display = 'flex'; // Resets to default
+		} else {
+			article.style.display = 'none'; // Hides the div
+		}
+
+		if (editform.style.display === 'none') {
+			editform.style.display = 'flex'; // Resets to default
+		} else {
+			editform.style.display = 'none'; // Hides the div
+		}
+	});
+});
 
 
 

@@ -161,7 +161,48 @@
           <div class="post-line"></div>
 
 
-            <article id="{{.ID}}">
+                  {{if eq .User_UUID $.Homeresponse.Username}}
+          <form class="form" id="edit-form-{{.ID}}" name="edit-form" action="/edit-post" method="POST" enctype="multipart/form-data">
+        <div class="form-upper">
+
+            <div class="upper-left">
+        <div class="username">
+                @{{.User_UUID}}
+        </div>
+            </div>
+            <div class="upper-right">
+                        <input type="text" name="title" id="title" value="{{.Title}}" placeholder="Title">
+                        <textarea name="content" id="content"  placeholder="Content">{{.Content}}</textarea> 
+<label for="image">Select a different image</label>
+              <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>
+        </div>
+          </div>
+        <div class="form-lower">
+            <div class="lower-left">
+      <label>
+          <input type="checkbox" name="categories" id="Tech" value="TECH">
+                <span>TECH</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Politics" value="Politics"></input>
+                <span>POLITICS</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Economy" value="Economy"></input>
+                <span>ECONOMY</span>
+      </label>
+      <label>
+        <input type="checkbox"name="categories" id="Ecology" value="Ecology"></input>
+                <span>ECOLOGY</span>
+      </label>
+          </div>
+            <div class="lower-right">
+        <button class="submit-btn" type="submit">Submit Edit</button>
+        </div>
+        </div>
+    </form>
+                  {{end}}
+            <article id="article-{{.ID}}">
 
           <a href="postbyid/{{.ID}}">
               <div class="post-upper">

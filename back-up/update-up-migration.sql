@@ -949,3 +949,11 @@ delete from posts where id=='1ff336ed-7f68-47df-9e4a-263072169359' and user_uuid
 delete from activities where user_uuid=='74646c44-d51a-461a-841b-ff92c8643322' and action=='created post' and post_id=='1ff336ed-7f68-47df-9e4a-263072169359'
 delete from posts where id=='8d650674-c7e5-4445-b64c-7a5bd53c9be0' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
 delete from activities where user_uuid=='74646c44-d51a-461a-841b-ff92c8643322' and action=='created post' and post_id=='8d650674-c7e5-4445-b64c-7a5bd53c9be0'
+DELETE FROM sessions WHERE cookie = '36febd31-3691-4764-a4d1-5d7c47de82f3';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','d3ec57aa-e2b4-4138-944c-60cdd3a76300','2025-11-05 15:15:09.810214632 +0000 UTC m=+247.271944094','2025-11-05 15:45:09.810214632 +0000 UTC m=+2047.271944094','2025-11-05 16:15:09.810214632 +0000 UTC m=+3847.271944094');
+DELETE FROM sessions WHERE cookie = 'd3ec57aa-e2b4-4138-944c-60cdd3a76300';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','8c3ff210-cee2-41f5-8959-9cc44cbb3469','2025-11-05 15:33:23.090135094 +0000 UTC m=+1340.551864552','2025-11-05 16:03:23.090135094 +0000 UTC m=+3140.551864552','2025-11-05 16:15:09.810214632 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '8c3ff210-cee2-41f5-8959-9cc44cbb3469';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','bdb78c8a-1a61-4a8a-a2a2-8b0b5ef8ecf9','2025-11-05 15:53:52.421985494 +0000 UTC m=+2569.883714950','2025-11-05 16:23:52.421985494 +0000 UTC m=+4369.883714950','2025-11-05 16:15:09.810214632 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'bdb78c8a-1a61-4a8a-a2a2-8b0b5ef8ecf9';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','1b104dd9-a543-4560-91cd-9e9905a32246','2025-11-05 15:57:41.199388894 +0000 UTC m=+2798.661118349','2025-11-05 16:27:41.199388894 +0000 UTC m=+4598.661118349','2025-11-05 16:57:41.199388894 +0000 UTC m=+6398.661118349');
