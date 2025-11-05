@@ -720,14 +720,22 @@ func (r *PostRepo) EditComment(ctx context.Context, user_uuid string, content st
 }
 
 func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error {
-	query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
-
-	_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, createdAt, post_id, user_uuid)
-	if err != nil {
-		return err
+	switch postinfo.ImagePath {
+	case "null":
+		query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
+		_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, createdAt, post_id, user_uuid)
+		if err != nil {
+			return err
+		}
+	default:
+		query := "update posts set title=?,content=?,image=?, created_at=? where id==? and user_uuid==?"
+		_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, postinfo.ImagePath, createdAt, post_id, user_uuid)
+		if err != nil {
+			return err
+		}
 	}
 
-	err = r.RemovePostFromOldCategories(ctx, post_id)
+	err := r.RemovePostFromOldCategories(ctx, post_id)
 	if err != nil {
 		return err
 	}

@@ -1002,3 +1002,20 @@ update posts set title='asdtrh',content='hello', created_at=1762375881 where pos
 update posts set title='asdtrh',content='hello', created_at=1762375926 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
 delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
 insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762375926, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = '21645403-fbf5-4a7f-8aed-5020dc6cc057';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('74646c44-d51a-461a-841b-ff92c8643322','0d079f24-1eb9-4319-aee2-5f3289f58a37','2025-11-05 21:20:43.48940266 +0000 UTC m=+21.292402276','2025-11-05 21:50:43.48940266 +0000 UTC m=+1821.292402276','2025-11-05 21:51:13.359882909 +0000 UTC');
+update posts set title='asdtrh',content='this is new', created_at=1762377654 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
+insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762377654, 'unixepoch'));
+update posts set title='asdtrh',content='this is new and new', created_at=1762377699 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
+insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762377699, 'unixepoch'));
+update posts set title='asdtrh',content='this is new and anothet new', created_at=1762377768 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
+insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762377768, 'unixepoch'));
+update posts set title='asdtrh',content='this is new and ano', created_at=1762378084 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
+insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762378084, 'unixepoch'));
+update posts set title='asdtrh',content='this is new and ano',image='/postimages/diamond.jpg', created_at=1762378116 where id=='cc748c43-09d3-4e46-8c49-806c7fe9e264' and user_uuid=='74646c44-d51a-461a-841b-ff92c8643322'
+delete from post_categories where post_id=='cc748c43-09d3-4e46-8c49-806c7fe9e264'
+insert into activities(user_uuid,action,post_id,created_at) values('74646c44-d51a-461a-841b-ff92c8643322','editted post','cc748c43-09d3-4e46-8c49-806c7fe9e264',datetime(1762378116, 'unixepoch'));
