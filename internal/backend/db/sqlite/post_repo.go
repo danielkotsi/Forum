@@ -62,7 +62,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 		return err
 	}
 
-	err = r.InsertPostToPost_CategoriesTable(ctx, post_id, postinfo.Categories)
+	err = r.InsertPostToPost_CategoriesTable(ctx, post_id.String(), postinfo.Categories)
 	if err != nil {
 		return err
 	}
@@ -157,7 +157,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 	return nil
 }
 
-func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id uuid.UUID, categories []string) error {
+func (r *PostRepo) InsertPostToPost_CategoriesTable(ctx context.Context, post_id string, categories []string) error {
 	category_ids, err := r.ReturnCategoriesId(ctx, categories)
 	if err != nil {
 		return err
@@ -719,6 +719,39 @@ func (r *PostRepo) EditComment(ctx context.Context, user_uuid string, content st
 	return nil
 }
 
-func (r *PostRepo) EditPost(ctx context.Context, user_uuid string, content string, post_id string) error {
+func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error {
+	query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
+
+	_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, createdAt, post_id, user_uuid)
+	if err != nil {
+		return err
+	}
+
+	err = r.RemovePostFromOldCategories(ctx, post_id)
+	if err != nil {
+		return err
+	}
+	err = r.InsertPostToPost_CategoriesTable(ctx, post_id, postinfo.Categories)
+	if err != nil {
+		return err
+	}
+
+	err = r.AddActivity(ctx, user_uuid, "editted post", post_id, "post")
+	if err != nil {
+		return err
+	}
+
+	return err
+}
+
+func (r *PostRepo) RemovePostFromOldCategories(ctx context.Context, post_id string) error {
+
+	query := "delete from post_categories where post_id==?"
+
+	_, err := r.DBlogger.LogExecContext(ctx, query, post_id)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }

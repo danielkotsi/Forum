@@ -43,6 +43,7 @@ func (router *Router) Setup() http.Handler {
 	mux.HandleFunc("GET /create-post", router.GetHandlers.GetCreatePost)
 	mux.HandleFunc("POST /create-post", router.PostHandlers.PostStorePost)
 	mux.HandleFunc("POST /remove-post/", router.PostHandlers.PostRemovePost)
+	mux.HandleFunc("POST /edit-post/", router.PostHandlers.PostEditPost)
 
 	return router.RateLimitingMiddleware.Handler(mux)
 }

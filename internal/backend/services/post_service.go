@@ -93,6 +93,16 @@ func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user mode
 	return s.posts.CreatePost(ctx, &postInfo, user.UUID, time.Now().Unix())
 }
 
+func (s *PostService) EditPost(ctx context.Context, r *http.Request, user models.User) error {
+	post_id := strings.TrimPrefix(r.URL.Path, "/edit-post/")
+	decoder := json.NewDecoder(r.Body)
+	var postInfo models.PostInfo
+	if err := decoder.Decode(&postInfo); err != nil {
+		return err
+	}
+
+	return s.posts.EditPost(ctx, &postInfo, post_id, user.UUID, time.Now().Unix())
+}
 func (s *PostService) LikePost(ctx context.Context, r *http.Request, user models.User) error {
 	post_id := strings.TrimPrefix(r.URL.Path, "/like-post/")
 	err := s.posts.LikeButton(ctx, post_id, user, "post")

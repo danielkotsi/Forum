@@ -12,6 +12,7 @@ type PostRepository interface {
 	FindPostInfo(ctx context.Context, p *models.Post) error
 	FindPostbyID(ctx context.Context, post_id string) (models.Post, error)
 	CreatePost(ctx context.Context, postinfo *models.PostInfo, user_uuid string, createdAt int64) error
+	EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error
 	CreateComment(ctx context.Context, commentContent string, user_uuid string, post_id string, createdAt time.Time) error
 	LikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error
 	DislikeButton(ctx context.Context, post_id string, user models.User, onwhat string) error

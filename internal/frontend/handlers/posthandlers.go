@@ -7,9 +7,8 @@ import (
 	"fmt"
 	"forum/internal/frontend/repositories"
 	"forum/internal/utils"
-	"io"
+	"log"
 	"net/http"
-	"os"
 	"strings"
 )
 
@@ -23,34 +22,11 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := r.ParseMultipartForm(20); err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not parse form:%v", err), 500)
-	}
-	var postFormValues struct {
-		Title      string   `json:"title"`
-		Content    string   `json:"content"`
-		Categories []string `json:"categories"`
-		ImagePath  string   `json:"imagepath"`
-	}
-	postFormValues.Title = r.Form["title"][0]
-	postFormValues.Content = r.Form["content"][0]
-	postFormValues.Categories = r.Form["categories"]
-	file, fileheader, err := r.FormFile("image")
+	data, err, status := h.FrontEndService.GetFormData(r)
 	if err != nil {
-		postFormValues.ImagePath = "null"
-	} else {
-
-		filename := fileheader.Filename
-		postFormValues.ImagePath = "/postimages/" + filename
-		imagedata, err := io.ReadAll(file)
-		if err != nil {
-			h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("could not read file :%v", err), 500)
-		}
-
-		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+		log.Println(err)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error Getting Post Data from request :%v", err), status)
 	}
-
-	data, _ := json.Marshal(postFormValues)
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
 	if err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
@@ -259,4 +235,33 @@ func (h *PostHandlers) PostRemovePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	utils.SuccessResponse(w, "User Successfully deleted post", 200)
+}
+
+func (h *PostHandlers) PostEditPost(w http.ResponseWriter, r *http.Request) {
+	urltocallbackend := r.URL.Path
+	if r.Method != http.MethodPost {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	data, err, status := h.FrontEndService.GetFormData(r)
+	if err != nil {
+		log.Println(err)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error Getting Data from Request :%v", err), status)
+		return
+	}
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+
+	defer resp.Body.Close()
+	http.Redirect(w, r, "/posts", http.StatusFound)
 }

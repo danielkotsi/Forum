@@ -2,12 +2,14 @@ package front_end_repo
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"forum/internal/backend/models"
 	"html/template"
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -31,6 +33,47 @@ func (a *FrontEndRepo) api(path string) string {
 	return a.Config.Api.Api_base_url + path
 }
 
+func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, status int) {
+	if err := r.ParseMultipartForm(20000000); err != nil {
+		return nil, err, 500
+	}
+	var postFormValues struct {
+		Title      string   `json:"title"`
+		Content    string   `json:"content"`
+		Categories []string `json:"categories"`
+		ImagePath  string   `json:"imagepath"`
+	}
+	postFormValues.Title = r.Form["title"][0]
+	if postFormValues.Title == "" {
+		return nil, errors.New("Post To be Created has no Title "), 400
+	}
+	postFormValues.Content = r.Form["content"][0]
+	if postFormValues.Content == "" {
+		return nil, errors.New("Post To be Created has no Content"), 400
+	}
+	postFormValues.Categories = r.Form["categories"]
+	file, fileheader, err := r.FormFile("image")
+	if err != nil {
+		postFormValues.ImagePath = "null"
+	} else {
+
+		size := fileheader.Size
+		if size > 20000000 {
+			return nil, errors.New("File Larger than 20mb"), 400
+		}
+		filename := fileheader.Filename
+		postFormValues.ImagePath = "/postimages/" + filename
+		imagedata, err := io.ReadAll(file)
+		if err != nil {
+			return nil, fmt.Errorf("could not read file :%v", err), 500
+		}
+
+		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+	}
+
+	data, _ = json.Marshal(postFormValues)
+	return data, nil, 0
+}
 func (a *FrontEndRepo) FrontEndServerErrorwithHTML(w http.ResponseWriter, err error, status int) error {
 	log.Println(err)
 	w.WriteHeader(500)
