@@ -618,4 +618,13 @@ background-color: transparent;      /* green background */
 
 
 
-
+.close-edit{
+  width:2rem;
+  height:2rem;
+  color:white;
+  cursor: pointer;            /* pointer on hover */
+}
+.close-edit-button-container{
+  display:flex;
+  justify-content:flex-end;
+}

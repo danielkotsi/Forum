@@ -95,6 +95,7 @@ deletebtns.forEach((btn) => {
 editbtns.forEach((btn) => {
 	const article = document.getElementById('article-' + btn.id);
 	const editform = document.getElementById('edit-form-' + btn.id);
+	const closeditbtns = document.getElementById('close-edit-' + btn.id);
 	editform.style.display = 'none';
 
 	btn.addEventListener('click', function(e) {
@@ -112,7 +113,22 @@ editbtns.forEach((btn) => {
 			editform.style.display = 'none'; // Hides the div
 		}
 	});
+	closeditbtns.addEventListener('click', () => {
+		console.log('hello');
+		editform.style.display = 'none';
+		article.style.display = 'flex';
+	});
 });
 
 
+// closeditbtns.forEach((btn) => {
+// 	const article = document.getElementById('article-' + btn.id);
+// 	const editform = document.getElementById('edit-form-' + btn.id);
+//
+// 	btn.addEventListener('click', () => {
+// 		console.log('hello');
+// 		editform.style.display = 'none';
+// 		article.style.display = 'flex';
+// 	});
+// });
 
