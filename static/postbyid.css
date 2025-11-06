@@ -448,3 +448,40 @@ background-color: transparent;      /* green background */
   padding:10px 20px;
   font-size:10px;
 }
+
+.edit-comment-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
+
+
+.delete-comment-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
+.delete-btn{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+
+.edit-button{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+.edit-delete-container{
+  display:flex;
+  gap:20px;
+  justify-content:flex-end;
+}
+.close-comment-edit{
+  width:2rem;
+  height:2rem;
+  color:white;
+  cursor: pointer;            /* pointer on hover */
+}
+.close-comment-edit-button-container{
+  display:flex;
+  justify-content:flex-end;
+}

@@ -2,6 +2,8 @@ const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
 const commentdislikebtns = document.getElementsByName('comment-dislike-btn');
 const commentlikebtns = document.getElementsByName('comment-like-btn');
+const editcommentbtns = document.getElementsByName('edit-comment-btn-container');
+const deletecommentbtns = document.getElementsByName('delete-comment-btn-container');
 
 function showPopup(id) {
 	document.getElementById(id).classList.add('show');
@@ -53,4 +55,33 @@ dislikebtns.forEach((btn) => {
 
 commentdislikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/dislike-comment/');
+});
+
+editcommentbtns.forEach((btn) => {
+	console.log('hello');
+	const edit_comment = document.getElementById('edit-comment-' + btn.id);
+	const comment = document.getElementById('comment-' + btn.id);
+	const closcommentedit = document.getElementById('close-edit-comment-button-container-' + btn.id);
+	comment.style.display = 'none';
+
+	btn.addEventListener('click', function(e) {
+		e.preventDefault();
+
+		if (edit_comment.style.display === 'none') {
+			edit_comment.style.display = 'flex'; // Resets to default
+		} else {
+			edit_comment.style.display = 'none'; // Hides the div
+		}
+
+		if (comment.style.display === 'none') {
+			comment.style.display = 'flex'; // Resets to default
+		} else {
+			comment.style.display = 'none'; // Hides the div
+		}
+	});
+	closcommentedit.addEventListener('click', () => {
+		console.log('hello');
+		comment.style.display = 'none';
+		edit_comment.style.display = 'flex';
+	});
 });
