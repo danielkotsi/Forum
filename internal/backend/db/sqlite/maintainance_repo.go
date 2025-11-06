@@ -27,6 +27,7 @@ func (db *Database) Initialize() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	newdb.Exec("PRAGMA foreign_keys=ON;")
 	db.DB = newdb
 	if err := db.CleanUpDatabase(); err != nil {
 		log.Println(err)

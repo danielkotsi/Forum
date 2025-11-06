@@ -1,4 +1,12 @@
 drop table if exists activities;
+drop table if exists categories;
+drop table if exists posts;
+drop table if exists post_categories;
+drop table if exists users;
+drop table if exists notifications;
+drop table if exists comments;
+drop table if exists sessions;
+drop table if exists reactions;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -76,7 +84,7 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE TABLE IF NOT EXISTS reactions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_uuid TEXT NOT NULL,
-    post_id INTEGER,
+    post_id blob,
     comment_id INTEGER,
     like bool,
     dislike bool,
