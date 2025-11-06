@@ -92,4 +92,7 @@ CREATE TABLE IF NOT EXISTS reactions (
 );
 
 
-
+INSERT INTO categories(name ) values('Tech');
+INSERT INTO categories(name ) values('Politics');
+INSERT INTO categories(name ) values('Economy');
+INSERT INTO categories(name ) values('Ecology');

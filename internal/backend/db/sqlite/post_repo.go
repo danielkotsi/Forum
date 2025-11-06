@@ -62,6 +62,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 		return err
 	}
 
+	fmt.Println("hello", postinfo.Categories)
 	err = r.InsertPostToPost_CategoriesTable(ctx, post_id.String(), postinfo.Categories)
 	if err != nil {
 		return err

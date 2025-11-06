@@ -1,4 +1,5 @@
-const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+const checkboxes = document.getElementsByName('categories');
+const create_checkboxes = document.getElementsByName('create-categories');
 const button = document.getElementById('create-post-button');
 const div = document.getElementById('create-post');
 const likebtns = document.getElementsByName('like-btn');
@@ -37,6 +38,17 @@ checkboxes.forEach(checkbox => {
 
 
 
+create_checkboxes.forEach(checkbox => {
+	const saved = localStorage.getItem(checkbox.id);
+	if (saved !== null) {
+		checkbox.checked = JSON.parse(saved);
+	}
+
+	// Save state to localStorage on change
+	checkbox.addEventListener('change', () => {
+		localStorage.setItem(checkbox.id, checkbox.checked);
+	});
+});
 
 
 if (div) {

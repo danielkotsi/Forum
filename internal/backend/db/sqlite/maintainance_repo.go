@@ -2,7 +2,6 @@ package sqlite
 
 import (
 	"database/sql"
-	"fmt"
 	"forum/internal/backend/models"
 	"log"
 	"os"
@@ -53,7 +52,6 @@ func (db *Database) CleanUpDatabase() error {
 func (db *Database) Maintain() error {
 	query := "DELETE FROM sessions WHERE expiration < ?;"
 
-	fmt.Println("hello")
 	_, err := db.DB.Exec(query, time.Now())
 	if err != nil {
 		log.Println(err)

@@ -109,3 +109,34 @@ delete from posts where id=='3a4b3036-62c3-4977-a6ee-9f9c7eb2ce36' and user_uuid
 delete from activities where user_uuid=='b52f2e16-4bde-47c1-b288-cc07eab180d5' and action=='created post' and post_id=='3a4b3036-62c3-4977-a6ee-9f9c7eb2ce36'
 delete from posts where id=='401ed19d-116b-4347-b4d4-fe32f3ea7e79' and user_uuid=='b52f2e16-4bde-47c1-b288-cc07eab180d5'
 delete from activities where user_uuid=='b52f2e16-4bde-47c1-b288-cc07eab180d5' and action=='created post' and post_id=='401ed19d-116b-4347-b4d4-fe32f3ea7e79'
+DELETE FROM sessions WHERE cookie = '1aac7440-4b9c-40de-871a-bb4a19c49ba2';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','e90109ef-01f8-4a02-bead-dfb5f68ca994','2025-11-06 19:26:51.801996239 +0000 UTC m=+336.441682985','2025-11-06 19:56:51.801996239 +0000 UTC m=+2136.441682985','2025-11-06 20:26:51.801996239 +0000 UTC m=+3936.441682985');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('04907e29-82c3-4e36-b054-4807d9d8f71a','awrhqa','astehag','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457219, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','04907e29-82c3-4e36-b054-4807d9d8f71a',datetime(1762457219, 'unixepoch'));
+update posts set title='awrhqa',content='astehag', created_at=1762457223 where id=='04907e29-82c3-4e36-b054-4807d9d8f71a' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='04907e29-82c3-4e36-b054-4807d9d8f71a'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','04907e29-82c3-4e36-b054-4807d9d8f71a',datetime(1762457223, 'unixepoch'));
+update posts set title='awrhqa',content='astehag', created_at=1762457227 where id=='04907e29-82c3-4e36-b054-4807d9d8f71a' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='04907e29-82c3-4e36-b054-4807d9d8f71a'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','04907e29-82c3-4e36-b054-4807d9d8f71a',datetime(1762457227, 'unixepoch'));
+update posts set title='awrhqa',content='astehag', created_at=1762457232 where id=='04907e29-82c3-4e36-b054-4807d9d8f71a' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='04907e29-82c3-4e36-b054-4807d9d8f71a'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','04907e29-82c3-4e36-b054-4807d9d8f71a',datetime(1762457232, 'unixepoch'));
+update posts set title='awrhqa',content='astehag', created_at=1762457241 where id=='04907e29-82c3-4e36-b054-4807d9d8f71a' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='04907e29-82c3-4e36-b054-4807d9d8f71a'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','04907e29-82c3-4e36-b054-4807d9d8f71a',datetime(1762457241, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('2d18b84a-4eb5-4fcb-ba72-2c32c3ea276c','dryh','sfryjw','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457252, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','2d18b84a-4eb5-4fcb-ba72-2c32c3ea276c',datetime(1762457252, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('b6d7a798-34d5-4719-812d-144d814266b7','afr','arfhg','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457359, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','b6d7a798-34d5-4719-812d-144d814266b7',datetime(1762457359, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('6ce2e162-efa4-480f-ba09-e7d0682fe982','asrgh','awrgh','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457525, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','6ce2e162-efa4-480f-ba09-e7d0682fe982',datetime(1762457525, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('30ab37d5-8491-4ab3-92be-7706d28403c0','adtrh','aerh','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457576, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','30ab37d5-8491-4ab3-92be-7706d28403c0',datetime(1762457576, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('49531461-b218-4818-be59-2159632c317f','ASDERG','ASRH','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762457951, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','49531461-b218-4818-be59-2159632c317f',datetime(1762457951, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'e90109ef-01f8-4a02-bead-dfb5f68ca994';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','1df0a2ba-d8da-47f3-ad20-955b6d62c2b1','2025-11-06 19:46:01.023566741 +0000 UTC m=+18.060011185','2025-11-06 20:16:01.023566741 +0000 UTC m=+1818.060011185','2025-11-06 20:26:51.801996239 +0000 UTC');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('35b478f3-ec04-4fef-9a81-b39e973cdddc','asdfrh','asrgh','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762458364, 'unixepoch'));
+insert into post_categories (post_id,category_id) values('35b478f3-ec04-4fef-9a81-b39e973cdddc',2);
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','35b478f3-ec04-4fef-9a81-b39e973cdddc',datetime(1762458364, 'unixepoch'));

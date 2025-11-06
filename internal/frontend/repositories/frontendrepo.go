@@ -71,6 +71,7 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
 	}
 
+	fmt.Println(postFormValues)
 	data, _ = json.Marshal(postFormValues)
 	return data, nil, 0
 }
