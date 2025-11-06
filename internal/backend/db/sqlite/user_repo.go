@@ -188,7 +188,7 @@ func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.U
 
 // THIS IS NOT READY
 func (r *UserRepo) FindNotificationsForComments(ctx context.Context, user *models.User) error {
-	query := "select notifications.id,users.username,action,notifications.post_id,seen,comments.content,comments.user_uuid,comments.created_at,comments.post_id,posts.title,posts.image from notifications join comments on notifications.post_id==comments.id join posts on comments.post_id==posts.id join users on notifications.user_uuid==users.uuid where comments.user_uuid==? ;"
+	query := "select notifications.id,users.username,action,notifications.comment_id,seen,comments.content,comments.user_uuid,comments.created_at,comments.post_id,posts.title,posts.image from notifications join comments on notifications.comment_id==comments.id join posts on comments.post_id==posts.id join users on notifications.user_uuid==users.uuid where comments.user_uuid==? ;"
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
 	if err != nil {

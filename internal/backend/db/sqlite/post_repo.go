@@ -110,7 +110,7 @@ func (r *PostRepo) AddNotification(ctx context.Context, user_uuid string, action
 	if UserIsCreator {
 		return nil
 	}
-	query := "insert into notifications(user_uuid,action,post_id,seen) values(?,?,?,false);"
+	query := fmt.Sprintf("insert into notifications(user_uuid,action,%v_id,seen) values(?,?,?,false);", onwhat)
 
 	_, err = r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {
@@ -127,7 +127,7 @@ func (r *PostRepo) RemoveNotification(ctx context.Context, user_uuid string, act
 	if UserIsCreator {
 		return nil
 	}
-	query := "delete from notifications where user_uuid==? and action==? and post_id==?;"
+	query := fmt.Sprintf("delete from notifications where user_uuid==? and action==? and %v_id==?;", onwhat)
 
 	_, err = r.DBlogger.LogExecContext(ctx, query, user_uuid, action, post_id)
 	if err != nil {

@@ -1,12 +1,4 @@
-drop table if exists activities;
-drop table if exists categories;
-drop table if exists posts;
-drop table if exists post_categories;
-drop table if exists users;
 drop table if exists notifications;
-drop table if exists comments;
-drop table if exists sessions;
-drop table if exists reactions;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,10 +38,13 @@ CREATE TABLE IF NOT EXISTS notifications (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_uuid blob not null,
     action text not null,
-    post_id BLOB NOT NULL ,
+    post_id BLOB  ,
+    comment_id BLOB  ,
     seen BOOL NOT NULL,
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (comment_id) REFERENCES comments (id) ON DELETE CASCADE,
     FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE
+    CHECK ((post_id IS NOT NULL AND comment_id IS NULL) OR (post_id IS NULL AND comment_id IS NOT NULL))
     CHECK ((action IS 'liked your post') OR (action IS 'disliked your post') OR (action IS 'disliked your comment') OR(action IS 'liked your comment') OR (action IS 'commented on your post'))
 );
 
