@@ -4,8 +4,8 @@ const button = document.getElementById('create-post-button');
 const div = document.getElementById('create-post');
 const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
-const deletebtns = document.getElementsByName('delete-post-btn');
-const editbtns = document.getElementsByName('edit-post-btn');
+const deletebtns = document.getElementsByName('delete-btn-container');
+const editbtns = document.getElementsByName('edit-btn-container');
 
 function confirmLogout() {
 	if (confirm("Are you sure you want to logout?")) {
@@ -105,6 +105,7 @@ deletebtns.forEach((btn) => {
 });
 
 editbtns.forEach((btn) => {
+	console.log('hello');
 	const article = document.getElementById('article-' + btn.id);
 	const editform = document.getElementById('edit-form-' + btn.id);
 	const closeditbtns = document.getElementById('close-edit-' + btn.id);

@@ -140,3 +140,11 @@ INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) V
 INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('35b478f3-ec04-4fef-9a81-b39e973cdddc','asdfrh','asrgh','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','null', datetime(1762458364, 'unixepoch'));
 insert into post_categories (post_id,category_id) values('35b478f3-ec04-4fef-9a81-b39e973cdddc',2);
 insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','created post','35b478f3-ec04-4fef-9a81-b39e973cdddc',datetime(1762458364, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = '1df0a2ba-d8da-47f3-ad20-955b6d62c2b1';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','1d7e1571-4d84-4b22-92f9-f7e0cf5f2f8d','2025-11-06 20:25:58.825992861 +0000 UTC m=+1812.349046225','2025-11-06 20:55:58.825992861 +0000 UTC m=+3612.349046225','2025-11-06 21:25:58.825992861 +0000 UTC m=+5412.349046225');
+insert into comments(id,content,user_uuid,post_id,created_at) values('466ef836-aaab-4fc3-af41-ffde9a61c3be','sdfrbgqwertfbh','4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','35b478f3-ec04-4fef-9a81-b39e973cdddc','2025-11-06 20:26:02.365686422 +0000 UTC m=+1815.888739800');
+insert into activities(user_uuid,action,comment_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','commented on post','466ef836-aaab-4fc3-af41-ffde9a61c3be',datetime(1762460762, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = '1d7e1571-4d84-4b22-92f9-f7e0cf5f2f8d';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','fd7fd069-4442-4475-ac7f-bdf128d96633','2025-11-06 20:46:15.568708559 +0000 UTC m=+3029.091761918','2025-11-06 21:16:15.568708559 +0000 UTC m=+4829.091761918','2025-11-06 21:25:58.825992861 +0000 UTC');
+delete from posts where id=='35b478f3-ec04-4fef-9a81-b39e973cdddc' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from activities where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='created post' and post_id=='35b478f3-ec04-4fef-9a81-b39e973cdddc'

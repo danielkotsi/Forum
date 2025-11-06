@@ -614,10 +614,32 @@ background-color: transparent;      /* green background */
 }
 
 
+.edit-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
 
 
+.delete-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
+.delete-btn{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
 
-
+.edit-button{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+.delete-edit-container{
+  display:flex;
+  gap:20px;
+  justify-content:flex-end;
+}
 .close-edit{
   width:2rem;
   height:2rem;
