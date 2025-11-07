@@ -2,6 +2,8 @@ const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
 const commentdislikebtns = document.getElementsByName('comment-dislike-btn');
 const commentlikebtns = document.getElementsByName('comment-like-btn');
+const editpostbtns = document.getElementsByName('edit-post-btn-container');
+const deletepostbtns = document.getElementsByName('delete-post-btn-container');
 const editcommentbtns = document.getElementsByName('edit-comment-btn-container');
 const deletecommentbtns = document.getElementsByName('delete-comment-btn-container');
 
@@ -83,5 +85,34 @@ editcommentbtns.forEach((btn) => {
 		console.log('hello');
 		edit_comment.style.display = 'none';
 		comment.style.display = 'flex';
+	});
+});
+
+editpostbtns.forEach((btn) => {
+	console.log('hello');
+	const edit_post = document.getElementById('edit-post');
+	const post = document.getElementById('post');
+	const clospostedit = document.getElementById('close-post-edit');
+	edit_post.style.display = 'none';
+
+	btn.addEventListener('click', function(e) {
+		e.preventDefault();
+
+		if (post.style.display === 'none') {
+			post.style.display = 'flex'; // Resets to default
+		} else {
+			post.style.display = 'none'; // Hides the div
+		}
+
+		if (edit_post.style.display === 'none') {
+			edit_post.style.display = 'flex'; // Resets to default
+		} else {
+			edit_post.style.display = 'none'; // Hides the div
+		}
+	});
+	clospostedit.addEventListener('click', () => {
+		console.log('hello');
+		edit_post.style.display = 'none';
+		post.style.display = 'flex';
 	});
 });

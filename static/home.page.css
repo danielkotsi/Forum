@@ -650,3 +650,11 @@ background-color: transparent;      /* green background */
   display:flex;
   justify-content:flex-end;
 }
+
+
+.edit-post-upper-right{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+  width:86%;
+}

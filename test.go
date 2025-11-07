@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func main() {
+func test() {
 	x := 0
 	x++
 	x--

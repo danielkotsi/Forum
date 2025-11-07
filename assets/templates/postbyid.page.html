@@ -53,13 +53,13 @@
 {{if eq .Response.Post.User_UUID $.Response.Username}}
 
 
-          <form class="form" id="edit-form-{{.Response.Post.ID}}" name="edit-form" action="/edit-post/{{.Response.Post.ID}}" method="POST" enctype="multipart/form-data">
+          <form class="edit-post-form" id="edit-post" name="edit-form" action="/edit-post/{{.Response.Post.ID}}" method="POST" enctype="multipart/form-data">
 
 
 
 
-            <div class="close-post-edit-button-container">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="close-post-edit" name="close-edit" id="close-edit-{{.Response.Post.ID}}">
+            <div class="close-edit-post-button-container" id="close-edit-post-button-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="close-post-edit" name="close-edit" id="close-post-edit">
   <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 </svg>
             </div>
@@ -67,33 +67,33 @@
 
 
 
-        <div class="form-upper">
+        <div class="edit-post-form-upper">
 
 
-            <div class="upper-left">
-        <div class="username">
+            <div class="edit-post-upper-left">
+        <div class="edit-post-username">
                 @{{.Response.Post.User_UUID}}
         </div>
             </div>
-            <div class="upper-right">
-                        <input type="text" name="title" id="title" value="{{.Response.Post.Title}}" placeholder="Title">
-                        <textarea name="content" id="content"  placeholder="Content">{{.Content}}</textarea> 
+            <div class="edit-post-upper-right">
+                        <input type="text" name="title" id="title" class="edit-post-title" value="{{.Response.Post.Title}}" placeholder="Title">
+                        <textarea name="content" id="content"  placeholder="Content" class="edit-post-content">{{.Response.Post.Content}}</textarea> 
                   {{if eq .Response.Post.ImagePath "null"}}
                   {{else}}
-                  <img src="../static{{.Response.Post.ImagePath}}" class="image"/>
+                  <img src="../static{{.Response.Post.ImagePath}}" class="edit-image"/>
                   {{end}}
 <label for="image">Select a different image</label>
               <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>
         </div>
           </div>
-        <div class="form-lower">
+        <div class="edit-post-form-lower">
             <div class="lower-left">
       <label><input type="checkbox" name="create-categories" id="Tech" value="TECH"><span>TECH</span></label>
       <label><input type="checkbox"name="create-categories" id="Politics" value="Politics"></input><span>POLITICS</span></label>
       <label><input type="checkbox"name="create-categories" id="Economy" value="Economy"></input><span>ECONOMY</span></label>
       <label><input type="checkbox"name="create-categories" id="Ecology" value="Ecology"></input><span>ECOLOGY</span></label>
           </div>
-            <div class="lower-right">
+            <div class="edit-post-lower-right">
         <button class="submit-btn" type="submit">Submit Edit</button>
         </div>
         </div>
@@ -108,7 +108,7 @@
 
 
 
-    <article class="post">
+    <article class="post" id="post">
 
       <div class="post-upper">
 
@@ -120,6 +120,7 @@
 
 	  <div class="post-upper-right">
 
+	    {{if eq .Response.Post.User_UUID .Response.Username}}
 
 	    <div class="edit-delete-post-buttons">
                   <div name="delete-post-btn-container" class="delete-post-btn-container" id="{{.ID}}">
@@ -135,6 +136,7 @@
 </svg>
                   </div>
 	    </div>
+	    {{end}}
 
 
       <h2 class="title">{{.Response.Post.Title}}</h2>

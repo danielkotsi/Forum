@@ -123,6 +123,8 @@ line-height: 3.9rem;
 
 .post{
   width:87%;
+  display:flex;
+  flex-direction:column;
 }
 
 .post-upper{
@@ -618,4 +620,181 @@ background-color: transparent;      /* green background */
 .close-post-edit-button-container{
   display:flex;
   justify-content:flex-end;
+}
+
+.edit-post-title {
+background-color: rgba(124,121,121,0.6);
+  padding-top:0px;
+  padding-left:10px;
+  opacity:0.6;
+  border: none;
+  border-radius: 0.8rem;
+  z-index:2;
+  height:2.7rem;
+  font-family: 'Kaisei Opti', serif;
+  font-size:1.5rem;
+  color: white;
+}
+
+.edit-post-title:focus {
+background-color: rgba(124,121,121,0.6);
+  padding-top:0px;
+  padding-left:16px;
+  opacity:0.6;
+  border: none;
+  outline:none;
+  border-radius: 0.8rem;
+  z-index:2;
+  height:2.7rem;
+}
+
+
+
+.edit-post-title::placeholder {
+  font-family: 'Kaisei Opti', serif;
+  font-size:1.5rem;
+  color: white;
+  opacity:0.4;
+}
+.edit-post-title:focus::placeholder {
+  color: transparent;
+}
+
+
+
+.edit-post-content {
+  height:78%;
+background-color: rgba(124,121,121,0.6);
+  opacity:0.6;
+  border: 1px solid #555;
+  padding: 10px;
+  border-radius: 0.8rem;
+  font-family: 'Kaisei Opti', serif;
+  color: white;
+  z-index:2;
+  line-height:normal;
+  vertical-align:top;
+  text-align:left;
+  font-size:1rem;
+}
+
+#content::placeholder {
+  font-family: 'Kaisei Opti', serif;
+  color: white;
+  opacity:0.4;
+}
+#content:focus::placeholder {
+  color: transparent;
+}
+
+
+#content:focus{
+  height:60%;
+  border:none;
+  outline:none;
+background-color: rgba(124,121,121,0.6);
+  opacity:0.6;
+  border: 1px solid #555;
+  padding: 10px;
+  border-radius: 0.8rem;
+  font-family: 'Kaisei Opti', serif;
+  color: white;
+  z-index:2;
+  line-height:normal;
+  vertical-align:top;
+  text-align:left;
+}
+
+
+input[type="checkbox"]{
+  appearance:none;
+  width:0;
+  height:0;
+  border:0;
+}
+label span{
+  font-size:26px;
+  cursor:pointer;
+  padding:0px 20px;
+  opacity:0.6;
+transition: font-size 0.2s ease;
+}
+
+label span:hover{
+  opacity:1;
+  font-size:22px;
+}
+
+input[type="checkbox"]:checked + span {
+  line-height:2rem;
+  font-size: 24px;
+  opacity:1;
+}
+.submit-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.submit-btn{
+  padding: 15px 20px;        /* space inside button */
+  font-size: 19px;            /* text size */
+  font-family: 'Kaisei Opti', serif; /* font */
+  font-weight:bold;
+  background-color: white;  /* button color */
+  color: black;               /* text color */
+  border: none;               /* remove default border */
+  border-radius: 2px;         /* rounded corners */
+  cursor: pointer;            /* pointer on hover */
+}
+.edit-image{
+  width: 20rem;
+  height: auto;
+  border-radius: 5px;
+}
+
+.edit-post-form{
+  width:87%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+
+.edit-post-form-upper{
+  display:flex;
+  flex:1;
+  gap:50px;
+  justify-content:space-between;
+  margin-top:1.8rem;
+  margin-bottom:0rem;
+  margin-left:2.4rem;
+  margin-right:3.3rem;
+}
+
+.edit-post-upper-right{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+  width:86%;
+}
+
+.edit-post-form-lower{
+  display:flex;
+  justify-content:flex-end;
+}
+.close-edit-post-button-container{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.close-post-edit{
+  width:2rem;
+  height:2rem;
+  color:white;
+  cursor: pointer;            /* pointer on hover */
+}
+.edit-post-username{
+  font-size:1.7rem;
 }
