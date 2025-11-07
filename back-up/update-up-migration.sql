@@ -324,3 +324,17 @@ update posts set title='jdfghjdyhk',content='hello there ', created_at=176254296
 delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
 insert into post_categories (post_id,category_id) values('e6f65f38-d3ba-4301-b02f-f44deaf5e095',4);
 insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762542968, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'f28aecaa-c508-48e7-b607-c8e6ce67f109';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','feafb620-284a-426c-81e7-816345c98a9a','2025-11-07 19:55:16.117297994 +0000 UTC m=+2426.147135471','2025-11-07 20:25:16.117297994 +0000 UTC m=+4226.147135471','2025-11-07 20:55:16.117297994 +0000 UTC m=+6026.147135471');
+update posts set title='jdfghjdyhk',content='hello ', created_at=1762545324 where id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762545324, 'unixepoch'));
+update posts set title='jdfghjdyhk',content='hello there', created_at=1762545451 where id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762545451, 'unixepoch'));
+update posts set title='jdfghjdyhk',content='hello there ba', created_at=1762545492 where id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762545492, 'unixepoch'));
+update posts set title='jdfghjdyhk',content='hello there', created_at=1762545556 where id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762545556, 'unixepoch'));

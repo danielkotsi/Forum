@@ -6,6 +6,7 @@ const editpostbtns = document.getElementsByName('edit-post-btn-container');
 const deletepostbtns = document.getElementsByName('delete-post-btn-container');
 const editcommentbtns = document.getElementsByName('edit-comment-btn-container');
 const deletecommentbtns = document.getElementsByName('delete-comment-btn-container');
+const editpost = document.getElementById('edit-post');
 
 function showPopup(id) {
 	document.getElementById(id).classList.add('show');
@@ -115,4 +116,31 @@ editpostbtns.forEach((btn) => {
 		edit_post.style.display = 'none';
 		post.style.display = 'flex';
 	});
+});
+
+editpost.addEventListener('submit', async (e) => {
+	e.preventDefault;
+	const formData = new FormData(editpost);
+	console.log(editpost.action);
+
+	console.log(formData);
+	try {
+		const response = await fetch(editpost.action, {
+			method: 'POST',
+			body: formData
+		});
+
+		const data = await response.json();
+
+		if (data.success) {
+			console.log('success');
+			window.location.reload();
+		} else {
+			showPopup('error-popup');
+			console.log('error');
+		}
+	} catch (error) {
+		showPopup('error-popup');
+		console.log(error);
+	}
 });
