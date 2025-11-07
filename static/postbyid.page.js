@@ -62,26 +62,26 @@ editcommentbtns.forEach((btn) => {
 	const edit_comment = document.getElementById('edit-comment-' + btn.id);
 	const comment = document.getElementById('comment-' + btn.id);
 	const closcommentedit = document.getElementById('close-edit-comment-button-container-' + btn.id);
-	comment.style.display = 'none';
+	edit_comment.style.display = 'none';
 
 	btn.addEventListener('click', function(e) {
 		e.preventDefault();
-
-		if (edit_comment.style.display === 'none') {
-			edit_comment.style.display = 'flex'; // Resets to default
-		} else {
-			edit_comment.style.display = 'none'; // Hides the div
-		}
 
 		if (comment.style.display === 'none') {
 			comment.style.display = 'flex'; // Resets to default
 		} else {
 			comment.style.display = 'none'; // Hides the div
 		}
+
+		if (edit_comment.style.display === 'none') {
+			edit_comment.style.display = 'flex'; // Resets to default
+		} else {
+			edit_comment.style.display = 'none'; // Hides the div
+		}
 	});
 	closcommentedit.addEventListener('click', () => {
 		console.log('hello');
-		comment.style.display = 'none';
-		edit_comment.style.display = 'flex';
+		edit_comment.style.display = 'none';
+		comment.style.display = 'flex';
 	});
 });

@@ -154,3 +154,5 @@ insert into comments(id,content,user_uuid,post_id,created_at) values('693f00ff-4
 insert into activities(user_uuid,action,comment_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','commented on post','693f00ff-40c7-403a-9868-73aea9aab8b3',datetime(1762463755, 'unixepoch'));
 DELETE FROM sessions WHERE cookie = '8c317ca7-025f-4e1a-8139-507e9efe7399';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','ee2ef945-ade0-4c0a-be32-6454f914d86c','2025-11-06 21:40:27.714788437 +0000 UTC m=+6281.237841797','2025-11-06 22:10:27.714788437 +0000 UTC m=+8081.237841797','2025-11-06 22:40:27.714788437 +0000 UTC m=+9881.237841797');
+DELETE FROM sessions WHERE cookie = 'ee2ef945-ade0-4c0a-be32-6454f914d86c';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','984d2eac-a3e2-4772-8956-96b7ee6eb834','2025-11-07 12:31:38.167484827 +0000 UTC m=+70.714857019','2025-11-07 13:01:38.167484827 +0000 UTC m=+1870.714857019','2025-11-07 13:31:38.167484827 +0000 UTC m=+3670.714857019');

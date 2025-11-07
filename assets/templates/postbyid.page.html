@@ -142,10 +142,11 @@
 
       <div class="comments">
     {{ range .Response.Post.Comments }}
-	<form action="/edit-comment/{{.ID}}" method="POST" id="edit-comment-{{.ID}}">
-	  <textarea type="text" name="content" id="content" placeholder="Write a Comment...">{{.Content}}</textarea>
-        <button type="submit">Edit Comment</button>
+	<form action="/edit-comment/{{.ID}}" class="edit-comment-form" method="POST" id="edit-comment-{{.ID}}">
+	  <textarea type="text" name="content" id="content" placeholder="Write a Comment..." class="edit-comment-textarea">{{.Content}}</textarea>
 	  <div class="close-edit-comment-button-container" id="close-edit-comment-button-container-{{.ID}}">
+
+        <button type="submit">Edit Comment</button>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="close-comment-edit" name="close-comment-edit" id="close-comment-edit-{{.ID}}">
   <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 </svg>
@@ -165,7 +166,7 @@
 </svg>
 	      </div>
 	    </div>
-	      <div>
+	      <div class="reactions-and-username">
 	    <div class="comment-reactions">
 	    <div class="com-likes">
 	  <div class="comment-numoflikes">{{.NumberOfLikes}}</div>
@@ -188,13 +189,13 @@
 	  @{{.User_UUID}}
 	</div>
 	  </div>
-      <div class="comment-content">{{.Content}}</div>
       </div>
+      <div class="comment-content">{{.Content}}</div>
     {{end}}
       </div>
 
     <form action="/create-comment/{{.Response.Post.ID}}" method="POST" class="create-comment">
-        <textarea type="text" name="content" id="content" placeholder="Write a Comment..."></textarea>
+        <textarea type="text" name="content" id="content" class="create-comment-textarea" placeholder="Write a Comment..."></textarea>
         <button type="submit">Submit Comment</button>
     </form>
 
