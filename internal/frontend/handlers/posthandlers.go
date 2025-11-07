@@ -23,7 +23,6 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data, err, status := h.FrontEndService.GetFormData(r)
-	fmt.Println(data)
 	if err != nil {
 		log.Println(err)
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error Getting Post Data from request :%v", err), status)

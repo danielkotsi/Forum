@@ -3,6 +3,7 @@ package services
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
 	"forum/internal/utils"
@@ -89,6 +90,7 @@ func (s *PostService) CreatePost(ctx context.Context, r *http.Request, user mode
 	if err := decoder.Decode(&postInfo); err != nil {
 		return err
 	}
+	fmt.Println("hello from services", postInfo.Categories)
 
 	return s.posts.CreatePost(ctx, &postInfo, user.UUID, time.Now().Unix())
 }

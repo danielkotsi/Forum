@@ -132,6 +132,12 @@ line-height: 3.9rem;
   justify-content:flex-end;
 }
 
+.post-upper-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+}
+
 .post-upper-left{
   flex:1;
 }
@@ -573,3 +579,43 @@ background-color: transparent;      /* green background */
   text-align:left;
 }
 
+
+
+
+
+.edit-post-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
+
+
+.delete-post-btn-container{
+  cursor:pointer;
+  z-index:2000;
+}
+.delete-post-btn{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+
+.edit-post-button{
+  width:2rem;
+  height:2rem;
+  color:white;
+}
+.edit-delete-post-buttons{
+  display:flex;
+  gap:20px;
+  justify-content:flex-end;
+}
+.close-post-edit{
+  width:2rem;
+  height:2rem;
+  color:white;
+  cursor: pointer;            /* pointer on hover */
+}
+.close-post-edit-button-container{
+  display:flex;
+  justify-content:flex-end;
+}
