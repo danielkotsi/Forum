@@ -142,6 +142,7 @@
 
       <div class="comments">
     {{ range .Response.Post.Comments }}
+	{{if eq .User_UUID $.Response.Username}}
 	<form action="/edit-comment/{{.ID}}" class="edit-comment-form" method="POST" id="edit-comment-{{.ID}}">
 	  <textarea type="text" name="content" id="content" placeholder="Write a Comment..." class="edit-comment-textarea">{{.Content}}</textarea>
         <button type="submit">Edit Comment</button>
@@ -152,8 +153,10 @@
 </svg>
             </div>
     </form>
+	    {{end}}
 	<div class="comment" id="comment-{{.ID}}">
 	  <div class="comment-left">
+	{{if eq .User_UUID $.Response.Username}}
 	    <div class="edit-delete-container">
 	      <div name="delete-comment-btn-container" class="delete-comment-btn-container" id="{{.ID}}">
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="delete-btn">
@@ -166,6 +169,7 @@
 </svg>
 	      </div>
 	    </div>
+	    {{end}}
 	      <div class="reactions-and-username">
 	    <div class="comment-reactions">
 	    <div class="com-likes">
@@ -191,6 +195,7 @@
 	  </div>
       </div>
       <div class="comment-content">{{.Content}}</div>
+      </div>
     {{end}}
       </div>
 

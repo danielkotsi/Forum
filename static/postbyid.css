@@ -290,6 +290,7 @@ background-color: transparent;      /* green background */
 }
 
 .create-comment{
+  width:87%;
   display:flex;
   gap:20px;
   margin-top:1rem;
