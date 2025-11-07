@@ -263,5 +263,6 @@ func (h *PostHandlers) PostEditPost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	defer resp.Body.Close()
+	utils.SuccessResponse(w, "Post was successfully editted", 200)
 	http.Redirect(w, r, "/posts", http.StatusFound)
 }

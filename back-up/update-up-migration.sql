@@ -316,3 +316,11 @@ DELETE FROM sessions WHERE cookie = '4df0de4c-7af1-484c-a016-99ed5ba931fe';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('b52f2e16-4bde-47c1-b288-cc07eab180d5','9df56e65-ef43-465c-8f37-9984b121c47b','2025-11-07 17:53:03.218550864 +0000 UTC m=+12550.207233844','2025-11-07 18:23:03.218550864 +0000 UTC m=+14350.207233844','2025-11-07 18:53:03.218550864 +0000 UTC m=+16150.207233844');
 DELETE FROM sessions WHERE cookie = '2cf20cd6-f4d0-4c78-9b61-29666a8335c5';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','93852e61-f463-46fd-89e0-695b13492652','2025-11-07 18:02:21.698423029 +0000 UTC m=+13108.687106012','2025-11-07 18:32:21.698423029 +0000 UTC m=+14908.687106012','2025-11-07 18:45:33.279048383 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '93852e61-f463-46fd-89e0-695b13492652';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','9e799dc8-bed3-4cee-aebb-aa783bad39cf','2025-11-07 18:56:57.754709566 +0000 UTC m=+21.345480091','2025-11-07 19:26:57.754709566 +0000 UTC m=+1821.345480091','2025-11-07 19:56:57.754709566 +0000 UTC m=+3621.345480091');
+DELETE FROM sessions WHERE cookie = '9e799dc8-bed3-4cee-aebb-aa783bad39cf';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','f28aecaa-c508-48e7-b607-c8e6ce67f109','2025-11-07 19:12:18.746565795 +0000 UTC m=+65.791621303','2025-11-07 19:42:18.746565795 +0000 UTC m=+1865.791621303','2025-11-07 19:56:57.754709566 +0000 UTC');
+update posts set title='jdfghjdyhk',content='hello there ', created_at=1762542968 where id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+delete from post_categories where post_id=='e6f65f38-d3ba-4301-b02f-f44deaf5e095'
+insert into post_categories (post_id,category_id) values('e6f65f38-d3ba-4301-b02f-f44deaf5e095',4);
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted post','e6f65f38-d3ba-4301-b02f-f44deaf5e095',datetime(1762542968, 'unixepoch'));

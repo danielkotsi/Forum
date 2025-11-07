@@ -6,6 +6,7 @@ const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
 const deletebtns = document.getElementsByName('delete-btn-container');
 const editbtns = document.getElementsByName('edit-btn-container');
+const editforms = document.getElementsByName('edit-form')
 
 function confirmLogout() {
 	if (confirm("Are you sure you want to logout?")) {
@@ -134,14 +135,32 @@ editbtns.forEach((btn) => {
 });
 
 
-// closeditbtns.forEach((btn) => {
-// 	const article = document.getElementById('article-' + btn.id);
-// 	const editform = document.getElementById('edit-form-' + btn.id);
-//
-// 	btn.addEventListener('click', () => {
-// 		console.log('hello');
-// 		editform.style.display = 'none';
-// 		article.style.display = 'flex';
-// 	});
-// });
+editforms.forEach((form) => {
 
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const formData = new FormData(form);
+		console.log(form.action);
+
+		console.log(formData);
+		try {
+			const response = await fetch(form.action, {
+				method: 'POST',
+				body: formData
+			});
+
+			const data = await response.json();
+
+			if (data.success) {
+				console.log('success');
+				window.location.reload();
+			} else {
+				showPopup('error-popup');
+				console.log('error');
+			}
+		} catch (error) {
+			showPopup('error-popup');
+			console.log(error);
+		}
+	});
+});
