@@ -88,7 +88,7 @@
           </div>
         <div class="edit-post-form-lower">
             <div class="lower-left">
-      <label><input type="checkbox" name="create-categories" id="Tech" value="TECH"><span>TECH</span></label>
+      <label><input type="checkbox" name="create-categories" id="Tech" value="Tech"><span>TECH</span></label>
       <label><input type="checkbox"name="create-categories" id="Politics" value="Politics"></input><span>POLITICS</span></label>
       <label><input type="checkbox"name="create-categories" id="Economy" value="Economy"></input><span>ECONOMY</span></label>
       <label><input type="checkbox"name="create-categories" id="Ecology" value="Ecology"></input><span>ECOLOGY</span></label>
@@ -224,7 +224,7 @@
       <div class="comments">
     {{ range .Response.Post.Comments }}
 	{{if eq .User_UUID $.Response.Username}}
-	<form action="/edit-comment/{{.ID}}" class="edit-comment-form" method="POST" id="edit-comment-{{.ID}}">
+	<form action="/edit-comment/{{.ID}}" class="edit-comment-form" name="edit-comment-form" method="POST" id="edit-comment-{{.ID}}">
 	  <textarea type="text" name="content" id="content" placeholder="Write a Comment..." class="edit-comment-textarea">{{.Content}}</textarea>
         <button type="submit">Edit Comment</button>
 	  <div class="close-edit-comment-button-container" id="close-edit-comment-button-container-{{.ID}}">

@@ -45,7 +45,7 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 
 func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	urltocallbackend := r.URL.Path
@@ -102,7 +102,7 @@ func (h *PostHandlers) PostLogin(w http.ResponseWriter, r *http.Request) {
 
 func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 
@@ -135,7 +135,7 @@ func (h *PostHandlers) PostSignUp(w http.ResponseWriter, r *http.Request) {
 
 func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/logout", &bytes.Buffer{})
@@ -155,7 +155,7 @@ func (h *PostHandlers) PostLogout(w http.ResponseWriter, r *http.Request) {
 
 func (h *PostHandlers) PostLikePostOrComment(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	urltocallbackend := r.URL.Path
@@ -176,7 +176,7 @@ func (h *PostHandlers) PostLikePostOrComment(w http.ResponseWriter, r *http.Requ
 
 func (h *PostHandlers) PostDislikePostOrComment(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	urltocallbackend := r.URL.Path
@@ -197,7 +197,7 @@ func (h *PostHandlers) PostDislikePostOrComment(w http.ResponseWriter, r *http.R
 
 func (h *PostHandlers) PostSeeNotification(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	urltocallbackend := r.URL.Path
@@ -218,7 +218,7 @@ func (h *PostHandlers) PostSeeNotification(w http.ResponseWriter, r *http.Reques
 
 func (h *PostHandlers) PostRemovePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
 	urltocallbackend := r.URL.Path
@@ -235,6 +235,27 @@ func (h *PostHandlers) PostRemovePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	utils.SuccessResponse(w, "User Successfully deleted post", 200)
+}
+
+func (h *PostHandlers) PostRemoveComment(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+	urltocallbackend := r.URL.Path
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, &bytes.Buffer{})
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+	utils.SuccessResponse(w, "User Successfully deleted comment", 200)
 }
 
 func (h *PostHandlers) PostEditPost(w http.ResponseWriter, r *http.Request) {
@@ -264,5 +285,29 @@ func (h *PostHandlers) PostEditPost(w http.ResponseWriter, r *http.Request) {
 
 	defer resp.Body.Close()
 	utils.SuccessResponse(w, "Post was successfully editted", 200)
-	http.Redirect(w, r, "/posts", http.StatusFound)
+}
+
+func (h *PostHandlers) PostEditComment(w http.ResponseWriter, r *http.Request) {
+	urltocallbackend := r.URL.Path
+	if r.Method != http.MethodPost {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+	content := r.FormValue("content")
+
+	data, _ := json.Marshal(content)
+
+	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode >= 400 {
+		h.FrontEndService.ErrorFromBackEndHtml(resp, w)
+		return
+	}
+
+	utils.SuccessResponse(w, "Comment was successfully editted", 200)
 }

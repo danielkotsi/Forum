@@ -23,11 +23,13 @@ func (r *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /store-post", r.PostHandler.StorePost)
 	mux.HandleFunc("POST /edit-post/", r.PostHandler.EditPost)
 	mux.HandleFunc("POST /create-comment/", r.PostHandler.CreateComment)
+	mux.HandleFunc("POST /edit-comment/", r.PostHandler.EditComment)
 	mux.HandleFunc("POST /like-post/", r.PostHandler.LikePost)
 	mux.HandleFunc("POST /like-comment/", r.PostHandler.LikeComment)
 	mux.HandleFunc("POST /dislike-post/", r.PostHandler.DislikePost)
 	mux.HandleFunc("POST /dislike-comment/", r.PostHandler.DislikeComment)
 	mux.HandleFunc("POST /remove-post/", r.PostHandler.RemovePost)
+	mux.HandleFunc("POST /remove-comment/", r.PostHandler.RemoveComment)
 
 	// Users
 	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)

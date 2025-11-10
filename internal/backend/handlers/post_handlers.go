@@ -106,6 +106,28 @@ func (h *PostHandler) EditPost(w http.ResponseWriter, r *http.Request) {
 	utils.JsonResponse(w, "Post created", 200)
 }
 
+func (h *PostHandler) EditComment(w http.ResponseWriter, r *http.Request) {
+
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if user.UUID == "" {
+		utils.JsonResponse(w, "User Action from guest", http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.EditComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "Comment Successfully created", 200)
+}
+
 func (h *PostHandler) LikePost(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -205,4 +227,25 @@ func (h *PostHandler) RemovePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	utils.JsonResponse(w, "User Deleted Post", 200)
+}
+
+func (h *PostHandler) RemoveComment(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		utils.JsonResponse(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user := r.Context().Value("user").(models.User)
+	if user.UUID == "" {
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		return
+
+	}
+
+	if err := h.PostService.RemoveComment(r.Context(), r, user); err != nil {
+		log.Println(err)
+		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	utils.JsonResponse(w, "User Deleted Comment", 200)
 }

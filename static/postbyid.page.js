@@ -7,6 +7,7 @@ const deletepostbtns = document.getElementsByName('delete-post-btn-container');
 const editcommentbtns = document.getElementsByName('edit-comment-btn-container');
 const deletecommentbtns = document.getElementsByName('delete-comment-btn-container');
 const editpost = document.getElementById('edit-post');
+const editcomment = document.getElementsByName('edit-comment-form');
 
 function showPopup(id) {
 	document.getElementById(id).classList.add('show');
@@ -58,6 +59,10 @@ dislikebtns.forEach((btn) => {
 
 commentdislikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/dislike-comment/');
+});
+
+deletecommentbtns.forEach((btn) => {
+	reactonpostorcomment(btn, '/remove-comment/');
 });
 
 editcommentbtns.forEach((btn) => {
@@ -119,15 +124,16 @@ editpostbtns.forEach((btn) => {
 });
 
 editpost.addEventListener('submit', async (e) => {
-	e.preventDefault;
-	const formData = new FormData(editpost);
+	e.preventDefault();
+
+	const formdata = new FormData(editpost);
 	console.log(editpost.action);
 
-	console.log(formData);
+	console.log(formdata);
 	try {
 		const response = await fetch(editpost.action, {
-			method: 'POST',
-			body: formData
+			method: 'post',
+			body: formdata
 		});
 
 		const data = await response.json();
@@ -136,11 +142,39 @@ editpost.addEventListener('submit', async (e) => {
 			console.log('success');
 			window.location.reload();
 		} else {
-			showPopup('error-popup');
+			showpopup('error-popup');
 			console.log('error');
 		}
 	} catch (error) {
-		showPopup('error-popup');
+		showpopup('error-popup');
 		console.log(error);
 	}
+});
+
+editcomment.forEach((form) => {
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const formdata = new FormData(form);
+		console.log(form.action);
+
+		try {
+			const response = await fetch(form.action, {
+				method: 'post',
+				body: formdata
+			});
+
+			const data = await response.json();
+
+			if (data.success) {
+				console.log('success');
+				window.location.reload();
+			} else {
+				showpopup('error-popup');
+				console.log('error');
+			}
+		} catch (error) {
+			showpopup('error-popup');
+			console.log(error);
+		}
+	});
 });

@@ -700,24 +700,30 @@ func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id str
 	if err != nil {
 		return err
 	}
-	err = r.RemoveActivity(ctx, user_uuid, "created post", post_id, "post")
-	if err != nil {
-		return err
-	}
 	return nil
 }
 
 func (r *PostRepo) RemoveComment(ctx context.Context, user_uuid string, comment_id string) error {
-	err := r.RemoveActivity(ctx, user_uuid, "commented on post", comment_id, "comment")
+	query := "delete from comments where id==? and user_uuid==?"
+	_, err := r.DBlogger.LogExecContext(ctx, query, comment_id, user_uuid)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-// to do
-func (r *PostRepo) EditComment(ctx context.Context, user_uuid string, content string, comment_id string) error {
-	return nil
+func (r *PostRepo) EditComment(ctx context.Context, content string, comment_id string, user_uuid string, createdAt int64) error {
+	query := "update comments set content=?, created_at=? where id==? and user_uuid==?"
+	_, err := r.DBlogger.LogExecContext(ctx, query, content, createdAt, comment_id, user_uuid)
+	if err != nil {
+		return err
+	}
+	err = r.AddActivity(ctx, user_uuid, "editted comment", comment_id, "comment")
+	if err != nil {
+		return err
+	}
+
+	return err
 }
 
 func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error {

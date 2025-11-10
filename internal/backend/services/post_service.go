@@ -105,6 +105,18 @@ func (s *PostService) EditPost(ctx context.Context, r *http.Request, user models
 
 	return s.posts.EditPost(ctx, &postInfo, post_id, user.UUID, time.Now().Unix())
 }
+
+func (s *PostService) EditComment(ctx context.Context, r *http.Request, user models.User) error {
+	comment_id := strings.TrimPrefix(r.URL.Path, "/edit-comment/")
+	decoder := json.NewDecoder(r.Body)
+	var content string
+	if err := decoder.Decode(&content); err != nil {
+		return err
+	}
+
+	return s.posts.EditComment(ctx, content, comment_id, user.UUID, time.Now().Unix())
+}
+
 func (s *PostService) LikePost(ctx context.Context, r *http.Request, user models.User) error {
 	post_id := strings.TrimPrefix(r.URL.Path, "/like-post/")
 	err := s.posts.LikeButton(ctx, post_id, user, "post")
@@ -148,6 +160,16 @@ func (s *PostService) DislikeComment(ctx context.Context, r *http.Request, user 
 func (s *PostService) RemovePost(ctx context.Context, r *http.Request, user models.User) error {
 	post_id := strings.TrimPrefix(r.URL.Path, "/remove-post/")
 	err := s.posts.RemovePost(ctx, user.UUID, post_id)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+func (s *PostService) RemoveComment(ctx context.Context, r *http.Request, user models.User) error {
+	comment_id := strings.TrimPrefix(r.URL.Path, "/remove-comment/")
+	err := s.posts.RemoveComment(ctx, user.UUID, comment_id)
 	if err != nil {
 		log.Println(err)
 		return err
