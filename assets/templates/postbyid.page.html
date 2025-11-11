@@ -225,7 +225,7 @@
     {{ range .Response.Post.Comments }}
 	{{if eq .User_UUID $.Response.Username}}
 	<form action="/edit-comment/{{.ID}}" class="edit-comment-form" name="edit-comment-form" method="POST" id="edit-comment-{{.ID}}">
-	  <textarea type="text" name="content" id="content" placeholder="Write a Comment..." class="edit-comment-textarea">{{.Content}}</textarea>
+	  <textarea type="text" name="comment-content" id="comment-content" placeholder="Write a Comment..." class="edit-comment-textarea">{{.Content}}</textarea>
         <button type="submit">Edit Comment</button>
 	  <div class="close-edit-comment-button-container" id="close-edit-comment-button-container-{{.ID}}">
 
@@ -281,7 +281,7 @@
       </div>
 
     <form action="/create-comment/{{.Response.Post.ID}}" method="POST" class="create-comment">
-        <textarea type="text" name="content" id="content" class="create-comment-textarea" placeholder="Write a Comment..."></textarea>
+        <textarea type="text" name="comment-content" id="comment-content" class="create-comment-textarea" placeholder="Write a Comment..."></textarea>
         <button type="submit">Submit Comment</button>
     </form>
 

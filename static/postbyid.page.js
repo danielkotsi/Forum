@@ -123,33 +123,35 @@ editpostbtns.forEach((btn) => {
 	});
 });
 
-editpost.addEventListener('submit', async (e) => {
-	e.preventDefault();
+if (editpost) {
+	editpost.addEventListener('submit', async (e) => {
+		e.preventDefault();
 
-	const formdata = new FormData(editpost);
-	console.log(editpost.action);
+		const formdata = new FormData(editpost);
+		console.log(editpost.action);
 
-	console.log(formdata);
-	try {
-		const response = await fetch(editpost.action, {
-			method: 'post',
-			body: formdata
-		});
+		console.log(formdata);
+		try {
+			const response = await fetch(editpost.action, {
+				method: 'post',
+				body: formdata
+			});
 
-		const data = await response.json();
+			const data = await response.json();
 
-		if (data.success) {
-			console.log('success');
-			window.location.reload();
-		} else {
-			showpopup('error-popup');
-			console.log('error');
+			if (data.success) {
+				console.log('success');
+				window.location.reload();
+			} else {
+				showPopup('error-popup');
+				console.log('error');
+			}
+		} catch (error) {
+			showPopup('error-popup');
+			console.log(error);
 		}
-	} catch (error) {
-		showpopup('error-popup');
-		console.log(error);
-	}
-});
+	});
+}
 
 editcomment.forEach((form) => {
 	form.addEventListener('submit', async (e) => {
@@ -169,11 +171,11 @@ editcomment.forEach((form) => {
 				console.log('success');
 				window.location.reload();
 			} else {
-				showpopup('error-popup');
+				showPopup('error-popup');
 				console.log('error');
 			}
 		} catch (error) {
-			showpopup('error-popup');
+			showPopup('error-popup');
 			console.log(error);
 		}
 	});

@@ -49,7 +49,7 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	urltocallbackend := r.URL.Path
-	content := r.FormValue("content")
+	content := r.FormValue("comment-content")
 
 	data, _ := json.Marshal(content)
 
@@ -293,7 +293,7 @@ func (h *PostHandlers) PostEditComment(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
-	content := r.FormValue("content")
+	content := r.FormValue("comment-content")
 
 	data, _ := json.Marshal(content)
 
