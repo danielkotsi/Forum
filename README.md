@@ -15,8 +15,6 @@ to do:
 TO DO FOR SUBMIT:
 -Ensure that only one session is active for a user
 
--Fix the content input on focus
-
 -Fix the category checkboxes. The get all stored toghether and then the categories chosen in the edit post are used as filter.
 I want to make the checkboxes in the edit post to be checked based on the categories of the post.
 Also the ability to choose to remove an image from the post must be given to the user.
@@ -25,6 +23,5 @@ Also the ability to choose to remove an image from the post must be given to the
 
 -error page in general
 
-
--Fix the front end for the activities and created posts and liked posts.
+-Fix the front end for the activities and created posts and liked posts.(on going)
 

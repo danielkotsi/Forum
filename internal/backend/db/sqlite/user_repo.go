@@ -161,7 +161,6 @@ func (r *UserRepo) FindUserNotifications(ctx context.Context, user *models.User)
 	return nil
 }
 
-// THIS IS WHAT I AM WORKING ON
 func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.User) error {
 	query := "select notifications.id,users.username,action,post_id,seen,title,content,posts.user_uuid,image,posts.created_at from notifications join posts on notifications.post_id==posts.id join users on notifications.user_uuid==users.uuid where posts.user_uuid==? ;"
 

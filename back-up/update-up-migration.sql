@@ -592,3 +592,28 @@ insert into activities(user_uuid,action,comment_id,created_at) values('4cdd05c1-
 update comments set content='lets change that 
 ', created_at=1762876948 where id=='756e050a-7c7c-4deb-aad3-081d64d1909b' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
 insert into activities(user_uuid,action,comment_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted comment','756e050a-7c7c-4deb-aad3-081d64d1909b',datetime(1762876948, 'unixepoch'));
+delete from reactions where post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916' and user_uuid='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3';
+delete from notifications where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='disliked your post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916';
+delete from activities where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='disliked post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916'
+insert into reactions (user_uuid,post_id,like,dislike) values ('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','2a959f77-e3d7-4933-bc9e-79a95f39b916',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','liked your post','2a959f77-e3d7-4933-bc9e-79a95f39b916',false);
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','liked post','2a959f77-e3d7-4933-bc9e-79a95f39b916',datetime(1762877063, 'unixepoch'));
+delete from reactions where post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916' and user_uuid='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3';
+delete from notifications where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='liked your post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916';
+delete from activities where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='liked post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916'
+insert into reactions (user_uuid,post_id,like,dislike) values ('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','2a959f77-e3d7-4933-bc9e-79a95f39b916',false,true);
+insert into notifications(user_uuid,action,post_id,seen) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','disliked your post','2a959f77-e3d7-4933-bc9e-79a95f39b916',false);
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','disliked post','2a959f77-e3d7-4933-bc9e-79a95f39b916',datetime(1762877065, 'unixepoch'));
+delete from reactions where post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916' and user_uuid='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3';
+delete from notifications where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='disliked your post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916';
+delete from activities where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='disliked post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916'
+insert into reactions (user_uuid,post_id,like,dislike) values ('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','2a959f77-e3d7-4933-bc9e-79a95f39b916',true,false);
+insert into notifications(user_uuid,action,post_id,seen) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','liked your post','2a959f77-e3d7-4933-bc9e-79a95f39b916',false);
+insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','liked post','2a959f77-e3d7-4933-bc9e-79a95f39b916',datetime(1762877066, 'unixepoch'));
+delete from reactions where post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916' and user_uuid='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3';
+delete from notifications where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='liked your post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916';
+delete from activities where user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3' and action=='liked post' and post_id=='2a959f77-e3d7-4933-bc9e-79a95f39b916'
+update comments set content='lets see', created_at=1762877075 where id=='8fb36ea0-fd11-4569-95c2-adcef70ee76d' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+insert into activities(user_uuid,action,comment_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','editted comment','8fb36ea0-fd11-4569-95c2-adcef70ee76d',datetime(1762877075, 'unixepoch'));
+delete from comments where id=='8fb36ea0-fd11-4569-95c2-adcef70ee76d' and user_uuid=='4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3'
+update notifications set seen=true where id=='1' 
