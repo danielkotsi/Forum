@@ -7,7 +7,9 @@ const liked_section = document.getElementById('liked-section');
 const activity_section = document.getElementById('activity-section');
 const likedposts = document.getElementById('liked-posts');
 const createdposts = document.getElementById('created-posts');
+const activityelements = document.getElementById('activity-elements');
 const sections = [created_section, liked_section, activity_section];
+const elements = [createdposts, likedposts, activityelements];
 
 liked_section.style.opacity = '0.4';
 activity_section.style.opacity = '0.4';
@@ -55,7 +57,21 @@ sections.forEach((section) => {
 			sections.forEach((sec) => {
 				sec.style.opacity = '0.4';
 			});
+			elements.forEach((element) => {
+				element.style.display = 'none';
+			});
 			section.style.opacity = '1';
+			switch (section.getAttribute('name')) {
+				case "liked":
+					likedposts.style.display = 'flex';
+					break;
+				case "created":
+					createdposts.style.display = 'flex';
+					break;
+				case "activity":
+					activityelements.style.display = 'flex';
+					break;
+			};
 		}
 	});
 });

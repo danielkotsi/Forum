@@ -138,6 +138,7 @@ func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error 
 		if err := rows.Scan(&p.ID, &p.Title, &p.Content, &p.User_UUID, &p.ImagePath, &postime); err != nil {
 			return err
 		}
+
 		p.CreationDate = postime.Format("2006-01-02 15:04:05")
 		err = r.PostRepo.FindPostInfo(ctx, &p)
 		if err != nil {
@@ -175,6 +176,7 @@ func (r *UserRepo) FindNotificationsForPosts(ctx context.Context, user *models.U
 		if err := rows.Scan(&not.ID, &not.Username, &not.Action, &not.Post.ID, &not.Seen, &not.Post.Title, &not.Post.Content, &not.Post.User_UUID, &not.Post.ImagePath, &not.Post.CreationDate); err != nil {
 			return err
 		}
+
 		not.Post.CreationDate = postime.Format("2006-01-02 15:04:05")
 		err = r.PostRepo.FindPostInfo(ctx, &not.Post)
 		if err != nil {
@@ -221,7 +223,6 @@ func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) er
 	if err != nil {
 		return err
 	}
-	fmt.Println(user.Activities)
 	return nil
 }
 
@@ -243,6 +244,7 @@ func (r *UserRepo) FindActivitiesForPosts(ctx context.Context, user *models.User
 		if err != nil {
 			return err
 		}
+		fmt.Println(act.CreationDate)
 		act.CreationDate = postime.Format("2006-01-02 15:04:05")
 		user.Activities = append(user.Activities, act)
 	}

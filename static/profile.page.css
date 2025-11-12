@@ -141,7 +141,7 @@ line-height: 3.9rem;
   width:87vw;
 }
 .liked-posts{
-  display:flex;
+  display:none;
   flex-direction:column;
   width:87vw;
 }
@@ -436,14 +436,25 @@ z-index:1000;
 
 .liked-section{
   cursor:pointer;
-  opacity:0.4;
 }
 .created-section{
   cursor:pointer;
-  opacity:1;
 }
 
 .activity-section{
   cursor:pointer;
-  opacity:0.4;
 }
+.activity-elements{
+  flex-direction:column;
+}
+
+.activity{
+  width:87vw;
+  display:flex;
+  gap:3rem;
+}
+
+.activity-right{
+  flex:1;
+}
+

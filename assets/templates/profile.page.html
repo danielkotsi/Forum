@@ -77,9 +77,9 @@
 
 
       <div class="profile-sections">
-      <h2 class="liked-section" id="liked-section">Liked Posts</h2>
-      <h2 class="created-section" id="created-section">Created Posts</h2>
-      <h2 class="activity-section" id="activity-section">Activity</h2>
+      <h2 class="liked-section" name="liked" id="liked-section">Liked Posts</h2>
+      <h2 class="created-section" name="created" id="created-section">Created Posts</h2>
+      <h2 class="activity-section" name="activity" id="activity-section">Activity</h2>
       </div>
       <div class="liked-posts" id="liked-posts">
           {{ range .profileresponse.LikedPosts }}
@@ -271,6 +271,103 @@
 
 
 
+      </div>
+
+      <div class="activity-elements" id="activity-elements">
+      {{range .profileresponse.Activities}}
+          <div class="post-line"></div>
+        <div class="activity">
+
+
+          <div class="activity-left">
+          <div class="action">{{.Action}}</div>
+          </div>
+          <div class="activity-right">
+        <div class="post">
+
+
+
+            <article id="{{.Post.ID}}">
+
+          <a href="postbyid/{{.Post.ID}}">
+              <div class="post-upper">
+                <div class="post-upper-left">
+            <div class="creator" >
+	      @{{.Post.User_UUID}}
+            </div>
+                  {{if eq .Post.ImagePath "null"}}
+                  {{else}}
+                  <img src="../static{{.Post.ImagePath}}" class="image"/>
+                  {{end}}
+            </div>
+
+                <div class="post-upper-right">
+            <h2 class="post-title">{{.Post.Title}}</h2>
+
+                  <div class="post-categories">
+	      {{ range .Post.Categories}}
+            <div class="post-category">
+                {{.}}
+            </div>
+              {{end}}
+            </div>
+
+            <div class="post-content">
+	      {{.Post.Content}}
+            </div>
+
+
+            </div>
+
+              </div>
+          </a>
+
+
+              <div class="post-lower">
+                <div class="likes">
+            <div>
+	      {{.Post.NumberOfLikes}}
+            </div>
+          {{if  .Post.Liked }}
+                <button name="like-btn" id="{{.Post.ID}}" class="liked">like </button>
+              {{else}}
+                <button name="like-btn" id="{{.Post.ID}}" class="unliked">like</button>
+              {{end}}
+                </div>
+
+                <div class="dislikes">
+            <div>
+	      {{.Post.NumberOfDislikes}}
+            </div>
+              {{if  .Post.Disliked }}
+                <button name="dislike-btn" id="{{.Post.ID}}" class="liked">dislike</button>
+              {{else}}
+                <button name="dislike-btn" id="{{.Post.ID}}" class="unliked">dislike</button>
+              {{end}}
+                  </div>
+
+
+
+
+                <div class="comments">
+            <div>
+	      {{.Post.NumberOfComments}}
+            </div>
+              <div>Comments</div>
+                </div>
+
+            <time class="time" datetime="{{.Post.CreationDate}}">{{.Post.CreationDate}}</time>
+              </div>
+
+
+
+          </article>
+        </div>
+          </div>
+
+
+        </div>
+        {{end}}
       </div>
 
 
