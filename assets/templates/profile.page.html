@@ -76,8 +76,12 @@
     <div class="main-container">
 
 
-      <div class="posts">
-      <h2>Liked Posts</h2>
+      <div class="profile-sections">
+      <h2 class="liked-section" id="liked-section">Liked Posts</h2>
+      <h2 class="created-section" id="created-section">Created Posts</h2>
+      <h2 class="activity-section" id="activity-section">Activity</h2>
+      </div>
+      <div class="liked-posts" id="liked-posts">
           {{ range .profileresponse.LikedPosts }}
 
 
@@ -171,8 +175,7 @@
 
       </div>
 
-      <div class="posts">
-      <h2>Created Posts</h2>
+      <div class="created-posts" id="created-posts">
 
           {{ range .profileresponse.CreatedPosts }}
 

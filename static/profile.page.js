@@ -2,7 +2,16 @@ const notificationsbutton = document.getElementById('notification-button');
 
 const notificationcontainer = document.getElementById('notifications');
 const unseennotifications = document.getElementsByName('notification');
+const created_section = document.getElementById('created-section');
+const liked_section = document.getElementById('liked-section');
+const activity_section = document.getElementById('activity-section');
+const likedposts = document.getElementById('liked-posts');
+const createdposts = document.getElementById('created-posts');
+const sections = [created_section, liked_section, activity_section];
 
+liked_section.style.opacity = '0.4';
+activity_section.style.opacity = '0.4';
+created_section.style.opacity = '1';
 notificationsbutton.addEventListener("click", () => {
 	if (notificationcontainer.style.display === 'flex') {
 		notificationcontainer.style.display = 'none'
@@ -32,6 +41,21 @@ unseennotifications.forEach((not) => {
 			}
 		} catch (error) {
 			console.log(error);
+		}
+	});
+});
+
+
+
+
+sections.forEach((section) => {
+	section.addEventListener('click', () => {
+
+		if (section.style.opacity === '0.4') {
+			sections.forEach((sec) => {
+				sec.style.opacity = '0.4';
+			});
+			section.style.opacity = '1';
 		}
 	});
 });
