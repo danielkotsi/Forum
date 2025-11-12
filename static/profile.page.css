@@ -454,6 +454,9 @@ z-index:1000;
   gap:3rem;
 }
 
+.activity-left{
+  width:30%;
+}
 .activity-right{
   flex:1;
 }

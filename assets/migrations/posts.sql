@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS activities (
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
     FOREIGN KEY (comment_id) REFERENCES comments (id) ON DELETE CASCADE,
     FOREIGN KEY (user_uuid) REFERENCES users (uuid) ON DELETE CASCADE
-    CHECK ((action IS 'editted comment') OR (action IS 'editted post') OR (action IS 'liked post') OR (action IS 'disliked post') OR (action IS 'disliked comment') OR(action IS 'liked comment') OR (action IS 'commented on post') OR (action is 'created post'))
+    CHECK ((action IS 'editted') OR  (action IS 'liked') OR (action IS 'disliked')OR (action IS 'commented') OR (action is 'created'))
     CHECK ((post_id IS NOT NULL AND comment_id IS NULL) OR (post_id IS NULL AND comment_id IS NOT NULL))
 );
 CREATE TABLE IF NOT EXISTS notifications (

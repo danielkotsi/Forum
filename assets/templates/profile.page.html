@@ -57,11 +57,11 @@
       <a href="postbyid/{{.Post.ID}}" id="{{.ID}}" name="notification{{if .Seen }}-seen{{end}}" class="notification{{if .Seen }}-seen{{end}}" >
 
       <div class="notification-description">
-        {{if eq .Comment.ID ""}}
-        {{.Username}} {{.Action}} "{{.Post.Title}}"
-        {{else}}
+            {{if eq .Comment.ID ""}}
+        {{.Username}} {{.Action}}  "{{.Post.Title}}"
+              {{else}}
         {{.Username}} {{.Action}} "{{.Comment.Content}}" on post "{{.Post.Title}}"
-    {{end}}
+              {{end}}
       </div>
                   {{if eq .Post.ImagePath "null"}}
                   {{else}}
@@ -278,9 +278,18 @@
           <div class="post-line"></div>
         <div class="activity">
 
-
           <div class="activity-left">
-          <div class="action">{{.Action}}</div>
+          <div class="activity-description">
+        {{if eq .Comment.ID ""}}
+        {{$.profileresponse.Username}} {{.Action}} post:"{{.Post.Title}}"
+        {{else}}
+        {{$.profileresponse.Username}} {{.Action}} comment:"{{.Comment.Content}}" on post: "{{.Post.Title}}"
+    {{end}}
+            </div>
+            <!-- {{if eq .Comment.Content ""}} -->
+            <!-- {{else}} -->
+            <!-- <div class="comment-content">{{.Comment.Content}}</div> -->
+            <!-- {{end}} -->
           </div>
           <div class="activity-right">
         <div class="post">
@@ -368,6 +377,7 @@
 
         </div>
         {{end}}
+        <div class="big-line"></div>
       </div>
 
 

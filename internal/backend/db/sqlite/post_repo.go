@@ -68,7 +68,7 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "created post", post_id.String(), "post")
+	err = r.AddActivity(ctx, user_uuid, "created", post_id.String(), "post")
 	if err != nil {
 		return err
 	}
@@ -151,7 +151,7 @@ func (r *PostRepo) CreateComment(ctx context.Context, commentContent string, use
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "commented on post", comment_id.String(), "comment")
+	err = r.AddActivity(ctx, user_uuid, "commented", comment_id.String(), "comment")
 	if err != nil {
 		return err
 	}
@@ -622,7 +622,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 			return err
 		}
 
-		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
+		err = r.AddActivity(ctx, user.UUID, "liked", post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -638,7 +638,7 @@ func (r *PostRepo) AddReactionToPost(ctx context.Context, post_id string, user m
 			return err
 		}
 
-		err = r.AddActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
+		err = r.AddActivity(ctx, user.UUID, "disliked", post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -718,7 +718,7 @@ func (r *PostRepo) EditComment(ctx context.Context, content string, comment_id s
 	if err != nil {
 		return err
 	}
-	err = r.AddActivity(ctx, user_uuid, "editted comment", comment_id, "comment")
+	err = r.AddActivity(ctx, user_uuid, "editted", comment_id, "comment")
 	if err != nil {
 		return err
 	}
@@ -751,7 +751,7 @@ func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post
 		return err
 	}
 
-	err = r.AddActivity(ctx, user_uuid, "editted post", post_id, "post")
+	err = r.AddActivity(ctx, user_uuid, "editted", post_id, "post")
 	if err != nil {
 		return err
 	}
