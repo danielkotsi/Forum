@@ -93,6 +93,9 @@ func (h *GetHandlers) GetProfile(w http.ResponseWriter, r *http.Request) {
 
 	utils.ReversePosts(&profile.LikedPosts)
 	utils.ReversePosts(&profile.CreatedPosts)
+	for _, j := range profile.Activities {
+		fmt.Println(j.CreationDate)
+	}
 	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "profile.page.html", map[string]models.ProfileResponse{"profileresponse": profile}); err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
 	}

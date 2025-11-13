@@ -54,7 +54,7 @@ func (h *PostHandler) CreateComment(w http.ResponseWriter, r *http.Request) {
 
 	user := r.Context().Value("user").(models.User)
 	if user.UUID == "" {
-		utils.JsonResponse(w, "User Action from guest", http.StatusInternalServerError)
+		utils.JsonResponse(w, "User Action from guest", http.StatusBadRequest)
 		return
 
 	}
@@ -74,7 +74,7 @@ func (h *PostHandler) StorePost(w http.ResponseWriter, r *http.Request) {
 
 	user := r.Context().Value("user").(models.User)
 	if user.UUID == "" {
-		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusBadRequest)
 		return
 
 	}
@@ -115,7 +115,7 @@ func (h *PostHandler) EditComment(w http.ResponseWriter, r *http.Request) {
 
 	user := r.Context().Value("user").(models.User)
 	if user.UUID == "" {
-		utils.JsonResponse(w, "User Action from guest", http.StatusInternalServerError)
+		utils.JsonResponse(w, "User Action from guest", http.StatusBadRequest)
 		return
 
 	}
@@ -237,7 +237,7 @@ func (h *PostHandler) RemoveComment(w http.ResponseWriter, r *http.Request) {
 
 	user := r.Context().Value("user").(models.User)
 	if user.UUID == "" {
-		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusInternalServerError)
+		utils.JsonResponse(w, error.Error(errors.New("User Action from guest")), http.StatusBadRequest)
 		return
 
 	}

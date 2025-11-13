@@ -225,6 +225,10 @@ func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) er
 	if err != nil {
 		return err
 	}
+	user.Activities = utils.SortActivities(user.Activities)
+	for _, j := range user.Activities {
+		fmt.Println(j.CreationDate)
+	}
 	return nil
 }
 
@@ -239,14 +243,13 @@ func (r *UserRepo) FindActivitiesForPosts(ctx context.Context, user *models.User
 	for rows.Next() {
 		var act models.Activity
 		var postime time.Time
-		if err := rows.Scan(&act.Action, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &act.CreationDate); err != nil {
+		if err := rows.Scan(&act.Action, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &postime); err != nil {
 			return err
 		}
 		err = r.PostRepo.FindPostInfo(ctx, &act.Post)
 		if err != nil {
 			return err
 		}
-		fmt.Println(act.CreationDate)
 		act.CreationDate = postime.Format("2006-01-02 15:04:05")
 		user.Activities = append(user.Activities, act)
 	}
@@ -263,7 +266,7 @@ func (r *UserRepo) FindActivitiesForComments(ctx context.Context, user *models.U
 	for rows.Next() {
 		var act models.Activity
 		var postime time.Time
-		if err := rows.Scan(&act.Action, &act.Comment.ID, &act.Comment.Content, &act.Comment.User_UUID, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &act.CreationDate); err != nil {
+		if err := rows.Scan(&act.Action, &act.Comment.ID, &act.Comment.Content, &act.Comment.User_UUID, &act.Post.ID, &act.Post.Title, &act.Post.Content, &act.Post.User_UUID, &act.Post.ImagePath, &postime); err != nil {
 			return err
 		}
 		err = r.PostRepo.FindPostInfo(ctx, &act.Post)
