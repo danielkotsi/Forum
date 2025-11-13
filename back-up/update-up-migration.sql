@@ -881,3 +881,7 @@ DELETE FROM sessions WHERE cookie = '574c08b8-3c49-4d6d-8079-08ed18dc8c88';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','c320ceb5-3ad3-4d3c-9401-dc4cbef7098f','2025-11-13 16:12:18.25062796 +0000 UTC m=+14.858472149','2025-11-13 16:42:18.25062796 +0000 UTC m=+1814.858472149','2025-11-13 16:42:28.257062617 +0000 UTC');
 insert into reactions (user_uuid,post_id,like,dislike) values ('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','3ec2e31c-b66d-4ebc-8998-5b0a9af18ca6',false,true);
 insert into activities(user_uuid,action,post_id,created_at) values('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','disliked','3ec2e31c-b66d-4ebc-8998-5b0a9af18ca6',datetime(1763050365, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'c320ceb5-3ad3-4d3c-9401-dc4cbef7098f';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','ca76258c-f5a2-4d26-8736-c3eda6f7f55b','2025-11-13 16:15:47.233688141 +0000 UTC m=+11.392727827','2025-11-13 16:17:47.233688141 +0000 UTC m=+131.392727827','2025-11-13 17:15:47.233688141 +0000 UTC m=+3611.392727827');
+DELETE FROM sessions WHERE cookie = 'ca76258c-f5a2-4d26-8736-c3eda6f7f55b';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('4cdd05c1-c4df-4e2a-a4b0-e7f697f292a3','36e34d69-5ec7-40d9-adec-52b9d0124865','2025-11-13 16:16:49.168470606 +0000 UTC m=+73.327510297','2025-11-13 16:18:49.168470606 +0000 UTC m=+193.327510297','2025-11-13 17:15:47.233688141 +0000 UTC');
