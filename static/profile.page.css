@@ -136,7 +136,7 @@ line-height: 3.9rem;
 }
 
 .created-posts{
-  display:flex;
+  display:none;
   flex-direction:column;
   width:87vw;
 }

@@ -586,7 +586,7 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("liked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
-		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("liked %v", onwhat), post_id, onwhat)
+		err = r.RemoveActivity(ctx, user.UUID, "liked", post_id, onwhat)
 		if err != nil {
 			return err
 		}
@@ -594,7 +594,7 @@ func (r *PostRepo) RemoveReactionFromPost(ctx context.Context, post_id string, u
 		if err := r.RemoveNotification(ctx, user.UUID, fmt.Sprintf("disliked your %v", onwhat), post_id, onwhat); err != nil {
 			return err
 		}
-		err = r.RemoveActivity(ctx, user.UUID, fmt.Sprintf("disliked %v", onwhat), post_id, onwhat)
+		err = r.RemoveActivity(ctx, user.UUID, "disliked", post_id, onwhat)
 		if err != nil {
 			return err
 		}
