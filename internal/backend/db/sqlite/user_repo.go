@@ -101,6 +101,7 @@ func (r *UserRepo) GetProfile(ctx context.Context, user *models.User) error {
 }
 
 func (r *UserRepo) FindCreatedPosts(ctx context.Context, user *models.User) error {
+	user.CreatedPosts = make([]models.Post, 0)
 	query := "SELECT * from posts where user_uuid==?"
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)
@@ -125,6 +126,7 @@ func (r *UserRepo) FindCreatedPosts(ctx context.Context, user *models.User) erro
 }
 
 func (r *UserRepo) FindLikedPosts(ctx context.Context, user *models.User) error {
+	user.LikedPosts = make([]models.Post, 0)
 	query := "select distinct posts.id,posts.title,posts.content,posts.user_uuid,posts.image,posts.created_at from posts join reactions on posts.id==reactions.post_id  where reactions.user_uuid==? and like==true;"
 
 	rows, err := r.DBlogger.DB.QueryContext(ctx, query, user.UUID)

@@ -11,9 +11,24 @@ const activityelements = document.getElementById('activity-elements');
 const sections = [created_section, liked_section, activity_section];
 const elements = [createdposts, likedposts, activityelements];
 
-liked_section.style.opacity = '0.4';
-activity_section.style.opacity = '0.4';
-created_section.style.opacity = '1';
+sections.forEach((sec, index) => {
+	sec.style.opacity = '0.4';
+	elements[index].style.display = 'none';
+});
+const focused_section = localStorage.getItem('focus');
+console.log(focused_section);
+console.log('hello', sections[JSON.parse(focused_section)]);
+if (focused_section !== null) {
+	sections[JSON.parse(focused_section)].style.opacity = 1;
+	elements[JSON.parse(focused_section)].style.display = 'flex';
+} else {
+	created_section.opacity = 1;
+	createdposts.style.display = 'flex';
+}
+
+// liked_section.style.opacity = '0.4';
+// activity_section.style.opacity = '0.4';
+// created_section.style.opacity = '1';
 notificationsbutton.addEventListener("click", () => {
 	if (notificationcontainer.style.display === 'flex') {
 		notificationcontainer.style.display = 'none'
@@ -50,10 +65,11 @@ unseennotifications.forEach((not) => {
 
 
 
-sections.forEach((section) => {
+sections.forEach((section, index) => {
 	section.addEventListener('click', () => {
 
-		if (section.style.opacity === '0.4') {
+		if (section.style.opacity !== '1') {
+			localStorage.setItem('focus', index);
 			sections.forEach((sec) => {
 				sec.style.opacity = '0.4';
 			});
@@ -75,3 +91,4 @@ sections.forEach((section) => {
 		}
 	});
 });
+

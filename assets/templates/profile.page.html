@@ -281,9 +281,13 @@
           <div class="activity-left">
           <div class="activity-description">
         {{if eq .Comment.ID ""}}
-        {{$.profileresponse.Username}} {{.Action}} post:"{{.Post.Title}}"
+        {{$.profileresponse.Username}} 
+              {{.Action}} post:
+              "{{.Post.Title}}"
         {{else}}
-        {{$.profileresponse.Username}} {{.Action}} comment:"{{.Comment.Content}}" on post: "{{.Post.Title}}"
+        {{$.profileresponse.Username}} 
+              {{.Action}} comment:"{{.Comment.Content}}" on post: 
+              "{{.Post.Title}}"
     {{end}}
             </div>
             <!-- {{if eq .Comment.Content ""}} -->
