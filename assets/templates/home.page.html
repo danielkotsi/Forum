@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>.MyForum</title>
   <link rel="stylesheet" href="/static/style.css" />
   <link rel="stylesheet" href="/static/home.page.css" />
+    <script>
+      function confirmLogout() {
+        if (confirm("Are you sure you want to logout?")) {
+          document.getElementById('logoutForm').submit();
+        }
+      }
+    </script>
   </head>
   <body>
 
@@ -316,5 +323,9 @@
   <p class="footer">© 2025 MyForum. All rights reserved.</p>
 </footer>
  <script src="/static/home.page.js"></script>
+  <footer>
+  <p class="footer">© 2025 MyForum. All rights reserved.</p>
+</footer>
+
   </body>
 </html>

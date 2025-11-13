@@ -12,7 +12,7 @@
     <div class="navbar-left">
       <a href="/" class="logo">.MyForum</a>
       <div class="line"></div>
-    {{if eq .Response.Username "guest"}}
+    {{if eq .Homeresponse.Username "guest"}}
       <div class="user">Guest</div>
         {{else}}
         <a class="user" href="/profile">@{{.Response.Username}}</a>
@@ -20,7 +20,7 @@
     </div>
 
     <div class="navbar-right">
-    {{if eq .Response.Username "guest"}}
+    {{if eq .Homeresponse.Username "guest"}}
   <a class="btn" href="/signup">Sign Up</a>
     <a class="btn" href="/login">Log In</a>
     {{else}}

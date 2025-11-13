@@ -5,13 +5,15 @@ import (
 
 	"forum/internal/backend/handlers"
 	"forum/internal/backend/middleware"
+	"forum/internal/utils"
 )
 
 type Router struct {
-	PostHandler    *handlers.PostHandler
-	UserHandler    *handlers.UserHandler
-	SessionHandler *handlers.SessionHandler
-	AuthMiddleware *middleware.AuthMiddleware
+	PostHandler       *handlers.PostHandler
+	UserHandler       *handlers.UserHandler
+	SocialAuthHandler *handlers.SocialAuthHandler
+	SessionHandler    *handlers.SessionHandler
+	AuthMiddleware    *middleware.AuthMiddleware
 }
 
 func (r *Router) Setup() http.Handler {
@@ -35,10 +37,23 @@ func (r *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)
 	mux.HandleFunc("GET /profile", r.UserHandler.GetProfile)
 	mux.HandleFunc("POST /see-notification/", r.UserHandler.SeeNotification)
+	mux.HandleFunc("GET /verify", r.UserHandler.VerifyEmail)
+
+	// Social signup
+	mux.HandleFunc("GET /auth/signup", r.SocialAuthHandler.RedirectToProvider)
+	mux.HandleFunc("GET /auth/callback", r.SocialAuthHandler.Callback)
+	mux.HandleFunc("GET /debug/auth", func(w http.ResponseWriter, req *http.Request) {
+		utils.JsonResponse(w, map[string]interface{}{
+			"google_client_id": r.SocialAuthHandler.ClientIDs["google"],
+			"github_client_id": r.SocialAuthHandler.ClientIDs["github"],
+			"redirect_uris":    r.SocialAuthHandler.RedirectURIs,
+		}, http.StatusOK)
+	})
 
 	// Sessions
 	mux.HandleFunc("POST /login", r.SessionHandler.LoginUser)
 	mux.HandleFunc("POST /logout", r.SessionHandler.LogoutUser)
+	mux.HandleFunc("POST /resend-verification", r.SessionHandler.ResendVerificationEmail)
 
 	// Wrap with middleware
 	return r.AuthMiddleware.Handler(mux)

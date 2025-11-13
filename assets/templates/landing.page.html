@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>.MyForum</title>
   <link rel="stylesheet" href="/static/style.css" />
   <link rel="stylesheet" href="/static/landing.page.css" />
     <script>
@@ -19,14 +19,18 @@
 
 
     <!-- here i need to make the navbar -->
-    <nav class="navbar">
+<nav class="navbar">
     <div class="navbar-left">
-      <div class="logo">.MyForum</div>
+      <a href="/" class="logo">.MyForum</a>
       <div class="line"></div>
     {{if eq .Homeresponse.Username "guest"}}
       <div class="user">Guest</div>
         {{else}}
+<<<<<<< HEAD
         <a class="user" href="/profile">@{{.Homeresponse.Username}}</a>
+=======
+        <div class="user">@{{.Homeresponse.Username}}</div>
+>>>>>>> origin/feature/Authendication
         {{end}}
     </div>
 
@@ -110,7 +114,8 @@
 
 
 
-  <footer>
-  <p class="footer">© 2025 MyForum. All rights reserved.</p>
-</footer>
+    <footer>
+      <p class="footer">© 2025 MyForum. All rights reserved.</p>
+    </footer>
+  </body>
 </html>

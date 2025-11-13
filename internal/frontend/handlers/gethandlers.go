@@ -5,9 +5,10 @@ import (
 	"errors"
 	"fmt"
 	"forum/internal/backend/models"
-	"forum/internal/frontend/repositories"
+	front_end_repo "forum/internal/frontend/repositories"
 	"forum/internal/utils"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 )
@@ -200,13 +201,81 @@ func (h *GetHandlers) GetLoginPage(w http.ResponseWriter, r *http.Request) {
 
 func (h *GetHandlers) GetSignUpPage(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil); err != nil {
+		log.Println("Error rendering signup page:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
+}
+
+func (h *GetHandlers) VerifyEmail(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	success := r.URL.Query().Get("success")
+	msg := r.URL.Query().Get("msg")
+
+	data := struct {
+		Success bool
+		Message string
+	}{
+		Success: success == "true",
+		Message: msg,
+	}
+
+	// χρησιμοποιούμε το FrontEndService.Tmpl (όπως όλα τα άλλα pages)
+	if err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "verify.page.html", data); err != nil {
+		log.Println("Error rendering verify page:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
+}
+
+func (h *GetHandlers) GetSocialSignup(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
 	}
-	err := h.FrontEndService.Tmpl.ExecuteTemplate(w, "signup.page.html", nil)
-	if err != nil {
-		h.FrontEndService.FrontEndServerErrorwithHTML(w, err, 500)
+
+	provider := r.URL.Query().Get("provider")
+	if provider == "" {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Missing provider"), 400)
+		return
 	}
+
+	log.Printf("Social signup initiated for provider: %s", provider)
+
+	backendBase := "http://localhost:8080"
+	target := fmt.Sprintf("%s/auth/signup?provider=%s", backendBase, provider)
+	http.Redirect(w, r, target, http.StatusFound)
+}
+
+func (h *GetHandlers) GetSocialSignupCallback(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
+		return
+	}
+
+	backendURL := "/auth/callback?" + r.URL.RawQuery
+	resp, err := h.FrontEndService.Do(r, w, "GET", backendURL, nil)
+	if err != nil {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode == http.StatusOK {
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	} else {
+		http.Redirect(w, r, "/signup?error=social_auth_failed", http.StatusFound)
+	}
+
 }
 
 // func (h *GetHandlers) GetUserHome(w http.ResponseWriter, r *http.Request) {

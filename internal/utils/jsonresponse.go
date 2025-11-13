@@ -28,8 +28,9 @@ func JsonResponse(w http.ResponseWriter, data any, status int) {
 // ErrorResponse sends a standardized JSON error response
 // This ensures consistent error format across the API
 func ErrorResponse(w http.ResponseWriter, message string, status int) {
-	response := map[string]string{
-		"error": message,
+	response := map[string]any{
+		"success": false,
+		"message": message,
 	}
 	JsonResponse(w, response, status)
 }

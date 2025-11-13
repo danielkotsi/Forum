@@ -54,9 +54,18 @@ CREATE TABLE IF NOT EXISTS users(
 uuid BLOB PRIMARY KEY ,
 mail TEXT NOT NULL,
 username TEXT NOT NULL,
-password TEXT NOT NULL,
+password TEXT,
 TYPE TEXT NOT NULL,
-createdAt DATETIME NOT NULL
+createdAt DATETIME NOT NULL,
+verified BOOLEAN NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS social_users(
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+user_uuid BLOB NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+provider TEXT NOT NULL,
+provider_user_id TEXT NOT NULL,
+UNIQUE(provider, provider_user_id)
 );
 
 

@@ -3,6 +3,7 @@ package models
 import "time"
 
 type User struct {
+<<<<<<< HEAD
 	UUID          string
 	Mail          string
 	Username      string
@@ -29,4 +30,13 @@ type Activity struct {
 	Post         Post
 	Comment      Comment
 	CreationDate string
+=======
+	UUID         string
+	Mail         string
+	Username     string
+	Password     string
+	Role         string
+	CreationDate time.Time
+	Verified     bool
+>>>>>>> origin/feature/Authendication
 }

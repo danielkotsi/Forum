@@ -29,16 +29,40 @@ func New() (http.Handler, *sql.DB) {
 	// Repos
 	postRepo := sqlite.NewPostRepo(db, logfile)
 	userRepo := sqlite.NewUserRepo(db, logfile, postRepo)
+	socialUserRepo := sqlite.NewSocialUserRepo(db, logfile, userRepo)
 	sessionRepo := sqlite.NewSessionRepo(db, logfile)
 
 	// Services
 	postService := services.NewPostService(postRepo)
 	userService := services.NewUserService(userRepo, postRepo)
+	socialUserService := services.NewSocialUserService(socialUserRepo, userRepo)
 	sessionService := services.NewSessionService(sessionRepo, userRepo, idleTTL, absoluteTTL)
 
 	// Handlers
 	postHandler := &handlers.PostHandler{PostService: postService}
 	userHandler := &handlers.UserHandler{UserService: userService}
+	socialAuthHandler := &handlers.SocialAuthHandler{
+		SocialService:  socialUserService,
+		SessionService: sessionService,
+		ClientIDs: map[string]string{
+			"google":   os.Getenv("GOOGLE_CLIENT_ID"),
+			"github":   os.Getenv("GITHUB_CLIENT_ID"),
+			"facebook": os.Getenv("FACEBOOK_CLIENT_ID"),
+		},
+		ClientSecrets: map[string]string{
+			"google":   os.Getenv("GOOGLE_CLIENT_SECRET"),
+			"github":   os.Getenv("GITHUB_CLIENT_SECRET"),
+			"facebook": os.Getenv("FACEBOOK_CLIENT_SECRET"),
+		},
+		RedirectURIs: map[string]string{
+			"google":   "http://localhost:8080/auth/callback?provider=google",
+			"github":   "http://localhost:8080/auth/callback?provider=github",
+			"facebook": "http://localhost:8080/auth/callback?provider=facebook",
+		},
+		FrontEndBase: "https://localhost:3000",
+		Config:       &CONFIG,
+	}
+
 	sessionHandler := &handlers.SessionHandler{
 		SessionService: sessionService,
 		UserService:    userService,
@@ -50,10 +74,11 @@ func New() (http.Handler, *sql.DB) {
 
 	// Router
 	router := &routes.Router{
-		PostHandler:    postHandler,
-		UserHandler:    userHandler,
-		SessionHandler: sessionHandler,
-		AuthMiddleware: authMW,
+		PostHandler:       postHandler,
+		UserHandler:       userHandler,
+		SocialAuthHandler: socialAuthHandler,
+		SessionHandler:    sessionHandler,
+		AuthMiddleware:    authMW,
 	}
 
 	return router.Setup(), db
