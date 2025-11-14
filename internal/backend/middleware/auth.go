@@ -44,7 +44,7 @@ func (m *AuthMiddleware) Handler(next http.Handler) http.Handler {
 
 		if refreshCookie != "" {
 			cookie.Value = refreshCookie
-			cookie.MaxAge = 1800
+			cookie.MaxAge = 3600
 			http.SetCookie(w, cookie)
 		}
 

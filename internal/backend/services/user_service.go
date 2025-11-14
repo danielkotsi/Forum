@@ -3,17 +3,16 @@ package services
 import (
 	"context"
 	"errors"
+	"fmt"
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
-	"net/http"
-	"strings"
-	"time"
-	"fmt"
-	"log"
-	"time"
 	"forum/internal/utils"
 	"github.com/gofrs/uuid"
 	"golang.org/x/crypto/bcrypt"
+	"log"
+	"net/http"
+	"strings"
+	"time"
 )
 
 type UserService struct {
@@ -63,7 +62,7 @@ func (s *UserService) SeeNotification(ctx context.Context, r *http.Request) erro
 	}
 	return nil
 }
-func (s *UserService) Register(ctx context.Context, mail, username, password, role string) error {
+
 // ValidationError wraps multiple validation errors
 type ValidationError struct {
 	Errors []string

@@ -36,21 +36,21 @@ func ErrorResponse(w http.ResponseWriter, message string, status int) {
 }
 
 // SuccessResponse sends a standardized JSON success response
-func SuccessResponse(w http.ResponseWriter, data any, statusCode int) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(statusCode)
-
-	response := map[string]any{
-		"success": true,
-		"status":  statusCode,
-	}
-
-	// If data is a string, treat it as a message
-	if message, ok := data.(string); ok {
-		response["message"] = message
-	} else {
-		response["data"] = data
-	}
-
-	json.NewEncoder(w).Encode(response)
-}
+// func SuccessResponse(w http.ResponseWriter, data any, statusCode int) {
+// 	w.Header().Set("Content-Type", "application/json")
+// 	w.WriteHeader(statusCode)
+//
+// 	response := map[string]any{
+// 		"success": true,
+// 		"status":  statusCode,
+// 	}
+//
+// 	// If data is a string, treat it as a message
+// 	if message, ok := data.(string); ok {
+// 		response["message"] = message
+// 	} else {
+// 		response["data"] = data
+// 	}
+//
+// 	json.NewEncoder(w).Encode(response)
+// }

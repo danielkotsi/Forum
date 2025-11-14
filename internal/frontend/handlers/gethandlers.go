@@ -144,6 +144,8 @@ func (h *GetHandlers) GetHome(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *GetHandlers) GetPostbyID(w http.ResponseWriter, r *http.Request) {
+	h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Backend connection errorv"), 500)
+	return
 	if r.Method != http.MethodGet {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Method Not Allowed"), 405)
 		return
@@ -156,6 +158,11 @@ func (h *GetHandlers) GetPostbyID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer resp.Body.Close()
+
+	if resp.StatusCode == 404 {
+		http.Redirect(w, r, "/posts", http.StatusFound)
+		return
+	}
 
 	if resp.StatusCode >= 400 {
 		h.FrontEndService.ErrorFromBackEndHtml(resp, w)

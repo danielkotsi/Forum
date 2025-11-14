@@ -34,7 +34,7 @@ func (r *Router) Setup() http.Handler {
 	mux.HandleFunc("POST /remove-comment/", r.PostHandler.RemoveComment)
 
 	// Users
-	mux.HandleFunc("POST /sign-up", r.UserHandler.CreateUser)
+	mux.HandleFunc("POST /signup", r.UserHandler.CreateUser)
 	mux.HandleFunc("GET /profile", r.UserHandler.GetProfile)
 	mux.HandleFunc("POST /see-notification/", r.UserHandler.SeeNotification)
 	mux.HandleFunc("GET /verify", r.UserHandler.VerifyEmail)

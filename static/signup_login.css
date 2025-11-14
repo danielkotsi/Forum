@@ -160,7 +160,7 @@ header {
 .user{
   font-weight: normal;
   font-size:1.7rem;
-line-height: 3.9rem;
+  line-height: 3.9rem;
 }
 
 .logout-btn{

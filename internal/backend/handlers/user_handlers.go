@@ -2,11 +2,8 @@ package handlers
 
 import (
 	"encoding/json"
-<<<<<<< HEAD
-	"forum/internal/backend/models"
-=======
 	"fmt"
->>>>>>> origin/feature/Authendication
+	"forum/internal/backend/models"
 	"forum/internal/backend/services"
 	"forum/internal/utils"
 	"log"

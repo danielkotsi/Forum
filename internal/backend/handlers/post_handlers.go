@@ -41,6 +41,10 @@ func (h *PostHandler) GetPostByID(w http.ResponseWriter, r *http.Request) {
 		utils.JsonResponse(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	if resp.Post.ID == "" {
+		utils.JsonResponse(w, errors.New("No Post Found"), http.StatusNotFound)
+		return
+	}
 
 	utils.JsonResponse(w, resp, 200)
 }

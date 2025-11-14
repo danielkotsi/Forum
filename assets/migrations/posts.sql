@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-drop table if exists activities;
+-- drop table if exists activities;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS reactions (
 );
 
 
--- INSERT INTO categories(name ) values('Tech');
--- INSERT INTO categories(name ) values('Politics');
--- INSERT INTO categories(name ) values('Economy');
--- INSERT INTO categories(name ) values('Ecology');
+INSERT INTO categories(name ) values('Tech');
+INSERT INTO categories(name ) values('Politics');
+INSERT INTO categories(name ) values('Economy');
+INSERT INTO categories(name ) values('Ecology');
