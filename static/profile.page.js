@@ -22,7 +22,7 @@ if (focused_section !== null) {
 	sections[JSON.parse(focused_section)].style.opacity = 1;
 	elements[JSON.parse(focused_section)].style.display = 'flex';
 } else {
-	created_section.opacity = 1;
+	created_section.style.opacity = 1;
 	createdposts.style.display = 'flex';
 }
 
