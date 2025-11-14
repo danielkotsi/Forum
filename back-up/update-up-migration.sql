@@ -61,3 +61,17 @@ DELETE FROM sessions WHERE cookie = '22c2cc5a-ed13-460e-a186-5a2e11006ae6';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','ddf8f29a-2ca2-4fe1-a5b2-23c48a537747','2025-11-14 14:52:49.796154112 +0000 UTC m=+110.020582468','2025-11-14 15:22:49.796154112 +0000 UTC m=+1910.020582468','2025-11-14 15:52:49.796154112 +0000 UTC m=+3710.020582468');
 DELETE FROM sessions WHERE cookie = 'ddf8f29a-2ca2-4fe1-a5b2-23c48a537747';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','eb04f89c-89b1-4c34-bcf1-fcb5648c5d08','2025-11-14 14:54:26.264979655 +0000 UTC m=+206.489408007','2025-11-14 15:24:26.264979655 +0000 UTC m=+2006.489408007','2025-11-14 15:54:26.264979655 +0000 UTC m=+3806.489408007');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('50f52de8-2bd5-4568-b630-9fc6495daedc','hello there','how are you'd99d5c64-2552-4af8-affa-6ca2f146e539'
+','null',1763132355, datetime(?, 'unixepoch'));
+insert into post_categories (post_id,category_id) values('50f52de8-2bd5-4568-b630-9fc6495daedc',4);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','50f52de8-2bd5-4568-b630-9fc6495daedc',datetime(1763132355, 'unixepoch'));
+insert into reactions (user_uuid,post_id,like,dislike) values ('d99d5c64-2552-4af8-affa-6ca2f146e539','50f52de8-2bd5-4568-b630-9fc6495daedc',false,true);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','disliked','50f52de8-2bd5-4568-b630-9fc6495daedc',datetime(1763132357, 'unixepoch'));
+insert into comments(id,content,user_uuid,post_id,created_at) values('24530c02-0178-41db-a5ef-7bfae0c1de34','hello there my friend','d99d5c64-2552-4af8-affa-6ca2f146e539','50f52de8-2bd5-4568-b630-9fc6495daedc','2025-11-14 14:59:30.608245805 +0000 UTC m=+510.832674158');
+insert into activities(user_uuid,action,comment_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','commented','24530c02-0178-41db-a5ef-7bfae0c1de34',datetime(1763132370, 'unixepoch'));
+update comments set content='lets edit everything', created_at=1763132390 where id=='24530c02-0178-41db-a5ef-7bfae0c1de34' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+insert into activities(user_uuid,action,comment_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','24530c02-0178-41db-a5ef-7bfae0c1de34',datetime(1763132390, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'eb04f89c-89b1-4c34-bcf1-fcb5648c5d08';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','035b98c6-521c-49b6-ae3e-228cecac918e','2025-11-14 15:00:48.789481185 +0000 UTC m=+589.013909535','2025-11-14 15:30:48.789481185 +0000 UTC m=+2389.013909535','2025-11-14 16:00:48.789481185 +0000 UTC m=+4189.013909535');
+DELETE FROM sessions WHERE cookie = '035b98c6-521c-49b6-ae3e-228cecac918e';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','fbb02a6e-a936-4af3-a306-c959d1c00095','2025-11-14 16:43:58.397116039 +0000 UTC m=+6091.090027299','2025-11-14 17:13:58.397116039 +0000 UTC m=+7891.090027299','2025-11-14 17:43:58.397116039 +0000 UTC m=+9691.090027299');
