@@ -27,13 +27,11 @@ func NewDatabase(conf *models.Config, logfile *os.File) *sql.DB {
 }
 
 func (db *Database) Initialize() {
-	// ✅ παίρνουμε το path από το config (ή βάζουμε default)
 	dbPath := "../../forum.db"
 	if dbPath == "" {
 		dbPath = "../../forum.db"
 	}
 
-	// ✅ αν η βάση δεν υπάρχει, τη δημιουργούμε
 	isNewDB := false
 	if _, err := os.Stat(dbPath); os.IsNotExist(err) {
 		file, err := os.Create(dbPath)
@@ -45,7 +43,6 @@ func (db *Database) Initialize() {
 		log.Println("Database file created successfully.")
 	}
 
-	// ✅ σύνδεση
 	newdb, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		log.Fatal(err)
@@ -53,7 +50,6 @@ func (db *Database) Initialize() {
 	newdb.Exec("PRAGMA foreign_keys=ON;")
 	db.DB = newdb
 
-	// ✅ αν είναι νέα βάση, τρέχουμε migration
 	if isNewDB {
 		migrationPath := "../../assets/migrations/posts.sql"
 		if err := db.runMigration(migrationPath); err != nil {
@@ -61,7 +57,6 @@ func (db *Database) Initialize() {
 		}
 	}
 
-	// ✅ cleanup process
 	if err := db.CleanUpDatabase(); err != nil {
 		log.Println(err)
 	}
