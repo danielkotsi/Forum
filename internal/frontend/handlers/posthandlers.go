@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"forum/internal/frontend/repositories"
 	"forum/internal/utils"
+	"go/doc/comment"
 	"io"
 	"log"
 	"net/http"
@@ -27,6 +28,7 @@ func (h *PostHandlers) PostStorePost(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Println(err)
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error Getting Post Data from request :%v", err), status)
+		return
 	}
 	resp, err := h.FrontEndService.Do(r, w, "POST", "/store-post", bytes.NewBuffer(data))
 	if err != nil {
@@ -51,6 +53,10 @@ func (h *PostHandlers) PostCreateComment(w http.ResponseWriter, r *http.Request)
 	}
 	urltocallbackend := r.URL.Path
 	content := r.FormValue("comment-content")
+	if content == "" {
+		h.FrontEndService.FrontEndServerErrorwithHTML(w, errors.New("Comment is empty"), 400)
+		return
+	}
 
 	data, _ := json.Marshal(content)
 
