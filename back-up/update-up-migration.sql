@@ -318,3 +318,68 @@ DELETE FROM sessions WHERE cookie = '353b9094-d7a3-4505-aa0a-899813b5f73d';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','c45874b7-de79-4e0b-aaf8-ecf4fbf1a7bd','2025-11-16 15:54:13.534692292 +0000 UTC m=+32.625774476','2025-11-16 16:24:13.534692292 +0000 UTC m=+1832.625774476','2025-11-16 16:54:13.534692292 +0000 UTC m=+3632.625774476');
 DELETE FROM sessions WHERE cookie = 'c45874b7-de79-4e0b-aaf8-ecf4fbf1a7bd';
 INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','3bc16822-0597-43f6-a03e-ea2b90d74e6e','2025-11-16 15:54:40.814893623 +0000 UTC m=+59.905975807','2025-11-16 16:24:40.814893623 +0000 UTC m=+1859.905975807','2025-11-16 16:54:40.814893623 +0000 UTC m=+3659.905975807');
+DELETE FROM sessions WHERE cookie = '3bc16822-0597-43f6-a03e-ea2b90d74e6e';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','b7fb3aeb-fb03-4075-871a-161bfdefff25','2025-11-16 16:07:10.358259808 +0000 UTC m=+809.449341999','2025-11-16 16:37:10.358259808 +0000 UTC m=+2609.449341999','2025-11-16 17:07:10.358259808 +0000 UTC m=+4409.449341999');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('33bb7fd6-8531-46e6-bc0e-750ca595bba6','gswertyh','this is a post to check the duplicate from images in the server','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/earth.png', datetime(1763309257, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','33bb7fd6-8531-46e6-bc0e-750ca595bba6',datetime(1763309257, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('53f09aa6-f89d-4fda-9041-a2077a9ac1f9','hello ','i want to check the dupliccates','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/earth.png', datetime(1763309617, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','53f09aa6-f89d-4fda-9041-a2077a9ac1f9',datetime(1763309617, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('70ef0a8f-48ba-47b2-a0e9-0eefca806159','adth','aeryh','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/9b1638b6-b158-4d6c-82b1-d9aece298308', datetime(1763309952, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','70ef0a8f-48ba-47b2-a0e9-0eefca806159',datetime(1763309952, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'b7fb3aeb-fb03-4075-871a-161bfdefff25';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','ec464ddf-50ec-4964-9c5c-8b95d46ba04a','2025-11-16 16:27:26.155406636 +0000 UTC m=+2025.246488819','2025-11-16 16:57:26.155406636 +0000 UTC m=+3825.246488819','2025-11-16 17:27:26.155406636 +0000 UTC m=+5625.246488819');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('3b6550f2-9512-4b86-9900-209feeddfc1e','sdht','sdthsdth','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/254fb9db-3635-494d-bd50-e73670c1d12bpng', datetime(1763310456, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','3b6550f2-9512-4b86-9900-209feeddfc1e',datetime(1763310456, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('59848629-4532-4e5c-9d5a-9ea7fc46eee8','sdfrh','aderhqwe5','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/93e64926-dcd0-4ebc-911b-522c9c427eaa.png', datetime(1763310533, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','59848629-4532-4e5c-9d5a-9ea7fc46eee8',datetime(1763310533, 'unixepoch'));
+update posts set title='sdfrh',content='aderhqwe5',image='null', created_at=1763310613 where id=='59848629-4532-4e5c-9d5a-9ea7fc46eee8' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='59848629-4532-4e5c-9d5a-9ea7fc46eee8'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','59848629-4532-4e5c-9d5a-9ea7fc46eee8',datetime(1763310613, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('948680f6-bea1-4b75-be72-35ee3353b186','asdrh','adth','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/8b5751cc-6936-4594-b2c2-72ab2c0820ac.png', datetime(1763310712, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','948680f6-bea1-4b75-be72-35ee3353b186',datetime(1763310712, 'unixepoch'));
+update posts set title='asdrh',content='adth',image='null', created_at=1763310721 where id=='948680f6-bea1-4b75-be72-35ee3353b186' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='948680f6-bea1-4b75-be72-35ee3353b186'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','948680f6-bea1-4b75-be72-35ee3353b186',datetime(1763310721, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('48baf2c0-496c-4303-bf25-ffbb73f40ca2','asetju','aerdjhu','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/45d36fa3-302c-4008-ae4d-002dfa115cfb.png', datetime(1763310810, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','48baf2c0-496c-4303-bf25-ffbb73f40ca2',datetime(1763310810, 'unixepoch'));
+delete from posts where id=='48baf2c0-496c-4303-bf25-ffbb73f40ca2' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('51816cb7-96c7-468e-9529-0a81dc16812b','sdgnjht','aegtjhasdgfj','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/94a4b2f3-0631-4a71-8765-155f317007ca.png', datetime(1763310830, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','51816cb7-96c7-468e-9529-0a81dc16812b',datetime(1763310830, 'unixepoch'));
+update posts set title='sdgnjht',content='aegtjhasdgfj',image='null', created_at=1763310835 where id=='51816cb7-96c7-468e-9529-0a81dc16812b' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='51816cb7-96c7-468e-9529-0a81dc16812b'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','51816cb7-96c7-468e-9529-0a81dc16812b',datetime(1763310835, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('309f017e-7fed-4bf5-9565-df100710b2d4','aerhywert','srytjsdfgh','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/922d7c83-eeca-479e-84e0-ee6a14d6a64a.png', datetime(1763310929, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','309f017e-7fed-4bf5-9565-df100710b2d4',datetime(1763310929, 'unixepoch'));
+update posts set title='aerhywert',content='srytjsdfgh',image='null', created_at=1763310940 where id=='309f017e-7fed-4bf5-9565-df100710b2d4' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='309f017e-7fed-4bf5-9565-df100710b2d4'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','309f017e-7fed-4bf5-9565-df100710b2d4',datetime(1763310940, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('4b6a4a11-ce3f-4c02-9f9e-9f6edf8b8e56','sdh','adh','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/056aa429-dd80-4626-b71a-f95d1eaf425c.png', datetime(1763310975, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','4b6a4a11-ce3f-4c02-9f9e-9f6edf8b8e56',datetime(1763310975, 'unixepoch'));
+update posts set title='sdh',content='adh',image='null', created_at=1763310989 where id=='4b6a4a11-ce3f-4c02-9f9e-9f6edf8b8e56' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='4b6a4a11-ce3f-4c02-9f9e-9f6edf8b8e56'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','4b6a4a11-ce3f-4c02-9f9e-9f6edf8b8e56',datetime(1763310989, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('b11da33c-905d-4ecd-8e03-4b2b935c1d73','bsdfbytj','sdgvb zxfh','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/4eb78b8b-f986-4ad7-8516-a934a3d87ed5.png', datetime(1763311080, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','b11da33c-905d-4ecd-8e03-4b2b935c1d73',datetime(1763311080, 'unixepoch'));
+update posts set title='bsdfbytj',content='sdgvb zxfh',image='null', created_at=1763311090 where id=='b11da33c-905d-4ecd-8e03-4b2b935c1d73' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='b11da33c-905d-4ecd-8e03-4b2b935c1d73'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','b11da33c-905d-4ecd-8e03-4b2b935c1d73',datetime(1763311090, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('8df1f70d-4f9e-4d48-be0e-2f51fb192623','sdgtj','sdgtjsdg','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/867b74d1-5fc3-420b-b947-fd33cb61048a.png', datetime(1763311166, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','8df1f70d-4f9e-4d48-be0e-2f51fb192623',datetime(1763311166, 'unixepoch'));
+update posts set title='sdgtj',content='sdgtjsdg',image='null', created_at=1763311225 where id=='8df1f70d-4f9e-4d48-be0e-2f51fb192623' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='8df1f70d-4f9e-4d48-be0e-2f51fb192623'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','8df1f70d-4f9e-4d48-be0e-2f51fb192623',datetime(1763311225, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('85e30b9f-97d8-4ddd-afdc-465f5d418542','sdthwetjh','sjhwrth','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/126ba755-5878-41a2-90f0-c3e040e9f8ac.png', datetime(1763311252, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','85e30b9f-97d8-4ddd-afdc-465f5d418542',datetime(1763311252, 'unixepoch'));
+update posts set title='sdthwetjh',content='sjhwrth',image='null', created_at=1763311259 where id=='85e30b9f-97d8-4ddd-afdc-465f5d418542' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='85e30b9f-97d8-4ddd-afdc-465f5d418542'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','85e30b9f-97d8-4ddd-afdc-465f5d418542',datetime(1763311259, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('77100709-ff84-48cd-8e77-ae31fa875094','sdth','sdhfset','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/f8c81be7-cf43-4c79-bf5e-28332ff2f690.png', datetime(1763311317, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','77100709-ff84-48cd-8e77-ae31fa875094',datetime(1763311317, 'unixepoch'));
+delete from posts where id=='77100709-ff84-48cd-8e77-ae31fa875094' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+DELETE FROM sessions WHERE cookie = 'ec464ddf-50ec-4964-9c5c-8b95d46ba04a';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','00bbba4b-2628-4692-900c-f3fc99a7b0fd','2025-11-16 16:44:00.089337165 +0000 UTC m=+30.774348847','2025-11-16 17:14:00.089337165 +0000 UTC m=+1830.774348847','2025-11-16 17:44:00.089337165 +0000 UTC m=+3630.774348847');
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('68fff609-51b1-4728-a843-3e151b91ce48','asfhweth','sdasegrthfb','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/759e85dd-95fd-4a08-b69e-df1df73e9f97.png', datetime(1763311450, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','68fff609-51b1-4728-a843-3e151b91ce48',datetime(1763311450, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('351ff76e-9e3b-42ec-a0e5-6394f1eb3d8b','hello this is a poost to be removed to check whether the image isremoved as well','this is the post','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/e5d09c61-e4a6-41e3-9128-70f6b9a18eda.png', datetime(1763311502, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','351ff76e-9e3b-42ec-a0e5-6394f1eb3d8b',datetime(1763311502, 'unixepoch'));
+delete from posts where id=='351ff76e-9e3b-42ec-a0e5-6394f1eb3d8b' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'

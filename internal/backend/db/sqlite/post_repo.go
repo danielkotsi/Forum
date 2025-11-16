@@ -695,6 +695,9 @@ func (r *PostRepo) RemoveActivity(ctx context.Context, user_uuid string, action 
 
 // to do
 func (r *PostRepo) RemovePost(ctx context.Context, user_uuid string, post_id string) error {
+	if err := r.RemoveImageFromServerIfRemovedFromPost(ctx, post_id, user_uuid); err != nil {
+		return err
+	}
 	query := "delete from posts where id==? and user_uuid==?"
 	_, err := r.DBlogger.LogExecContext(ctx, query, post_id, user_uuid)
 	if err != nil {
@@ -733,6 +736,10 @@ func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post
 		query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
 		if postinfo.RemoveImg == "1" {
 			query = "update posts set title=?,content=?,image='null', created_at=? where id==? and user_uuid==?"
+			err := r.RemoveImageFromServerIfRemovedFromPost(ctx, post_id, user_uuid)
+			if err != nil {
+				return err
+			}
 		}
 		_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, createdAt, post_id, user_uuid)
 		if err != nil {
@@ -769,6 +776,30 @@ func (r *PostRepo) RemovePostFromOldCategories(ctx context.Context, post_id stri
 
 	_, err := r.DBlogger.LogExecContext(ctx, query, post_id)
 	if err != nil {
+		return err
+	}
+
+	return nil
+}
+func (r *PostRepo) RemoveImageFromServerIfRemovedFromPost(ctx context.Context, post_id string, user_uuid string) error {
+	q := "select image from posts where id==? and user_uuid==?"
+
+	rows, err := r.DBlogger.DB.QueryContext(ctx, q, post_id, user_uuid)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+
+	var image string
+
+	for rows.Next() {
+		if err := rows.Scan(&image); err != nil {
+			return err
+		}
+	}
+
+	fmt.Println("hello this is the image", image)
+	if err := utils.RemoveImage(image); err != nil {
 		return err
 	}
 

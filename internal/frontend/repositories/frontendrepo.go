@@ -10,7 +10,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
+
+	"github.com/gofrs/uuid"
 )
 
 type FrontEndRepo struct {
@@ -64,14 +67,21 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		if size > 20000000 {
 			return nil, errors.New("File Larger than 20mb"), 400
 		}
-		filename := fileheader.Filename
-		postFormValues.ImagePath = "/postimages/" + filename
+		filetype := fileheader.Filename
+		idx := strings.LastIndex(filetype, ".")
+		if idx == -1 {
+			return nil, errors.New("Invalid filetype given"), 400
+		}
+		filetype = filetype[idx:]
+		filename, _ := uuid.NewV4()
+		imagepath := "/postimages/" + filename.String() + filetype
+		postFormValues.ImagePath = imagepath
 		imagedata, err := io.ReadAll(file)
 		if err != nil {
 			return nil, fmt.Errorf("could not read file :%v", err), 500
 		}
 
-		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+		os.WriteFile("../../static"+imagepath, imagedata, 0644)
 	}
 
 	fmt.Println(postFormValues.Categories)
