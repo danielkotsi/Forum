@@ -102,6 +102,7 @@ func (s *PostService) EditPost(ctx context.Context, r *http.Request, user models
 	if err := decoder.Decode(&postInfo); err != nil {
 		return err
 	}
+	fmt.Println(postInfo)
 
 	return s.posts.EditPost(ctx, &postInfo, post_id, user.UUID, time.Now().Unix())
 }

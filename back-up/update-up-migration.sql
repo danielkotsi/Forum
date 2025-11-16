@@ -123,3 +123,187 @@ update posts set title='hello there',content='how are you1763302456
 delete from post_categories where post_id=='50f52de8-2bd5-4568-b630-9fc6495daedc'
 insert into post_categories (post_id,category_id) values('50f52de8-2bd5-4568-b630-9fc6495daedc',3);
 insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','50f52de8-2bd5-4568-b630-9fc6495daedc',datetime(1763302456, 'unixepoch'));
+update posts set title='qwrgyt',content='arhg', created_at=1763302655 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',3);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763302655, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763302684 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',3);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763302684, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763302690 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763302690, 'unixepoch'));
+insert into reactions (user_uuid,post_id,like,dislike) values ('d99d5c64-2552-4af8-affa-6ca2f146e539','c83fface-d4fb-4082-aa1a-a2d9ce6ba40e',true,false);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','liked','c83fface-d4fb-4082-aa1a-a2d9ce6ba40e',datetime(1763302873, 'unixepoch'));
+insert into comments(id,content,user_uuid,post_id,created_at) values('f8ce8397-608c-4fb8-ab41-e512253bd08f','hello there super marion','d99d5c64-2552-4af8-affa-6ca2f146e539','6cf0bd82-e89c-4548-b264-00d65ba6d4b0','2025-11-16 14:21:31.379344163 +0000 UTC m=+1837.199725961');
+insert into activities(user_uuid,action,comment_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','commented','f8ce8397-608c-4fb8-ab41-e512253bd08f',datetime(1763302891, 'unixepoch'));
+update comments set content='hello there super marion.. oops soryy it is mario', created_at=1763302904 where id=='f8ce8397-608c-4fb8-ab41-e512253bd08f' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+insert into activities(user_uuid,action,comment_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','f8ce8397-608c-4fb8-ab41-e512253bd08f',datetime(1763302905, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763303066 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763303066, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('ab27d49b-803d-48a9-a64b-046fa5252208','another post','this is another post with image or not','d99d5c64-2552-4af8-affa-6ca2f146e539','null', datetime(1763303130, 'unixepoch'));
+insert into post_categories (post_id,category_id) values('ab27d49b-803d-48a9-a64b-046fa5252208',3);
+insert into post_categories (post_id,category_id) values('ab27d49b-803d-48a9-a64b-046fa5252208',2);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','ab27d49b-803d-48a9-a64b-046fa5252208',datetime(1763303130, 'unixepoch'));
+update posts set title='hello there how are you',content='this is a post to edit the categor lets xhange rthat a little bit', created_at=1763303145 where id=='c83fface-d4fb-4082-aa1a-a2d9ce6ba40e' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='c83fface-d4fb-4082-aa1a-a2d9ce6ba40e'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','c83fface-d4fb-4082-aa1a-a2d9ce6ba40e',datetime(1763303145, 'unixepoch'));
+insert into reactions (user_uuid,post_id,like,dislike) values ('d99d5c64-2552-4af8-affa-6ca2f146e539','ab27d49b-803d-48a9-a64b-046fa5252208',true,false);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','liked','ab27d49b-803d-48a9-a64b-046fa5252208',datetime(1763303168, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = '150fb091-574e-4a13-a084-17cd4b18f0bc';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','94fab7a9-c118-416f-a852-128c799b75d3','2025-11-16 14:33:25.028936405 +0000 UTC m=+2550.849318209','2025-11-16 15:03:25.028936405 +0000 UTC m=+4350.849318209','2025-11-16 14:51:10.44533707 +0000 UTC');
+DELETE FROM sessions WHERE cookie = '94fab7a9-c118-416f-a852-128c799b75d3';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','fc53edd9-3e35-4369-ba04-d41513770982','2025-11-16 14:48:37.109881072 +0000 UTC m=+3462.930262874','2025-11-16 15:18:37.109881072 +0000 UTC m=+5262.930262874','2025-11-16 14:51:10.44533707 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'fc53edd9-3e35-4369-ba04-d41513770982';
+DELETE FROM sessions WHERE cookie = 'fc53edd9-3e35-4369-ba04-d41513770982';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','5a820da6-e727-4c52-80b5-cf7703fb51bc','2025-11-16 14:57:16.317063427 +0000 UTC m=+3982.137445226','2025-11-16 15:27:16.317063427 +0000 UTC m=+5782.137445226','2025-11-16 15:57:16.317063427 +0000 UTC m=+7582.137445226');
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305201 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305201, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305213 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305213, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305218 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305218, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305226 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305226, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305234 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305234, 'unixepoch'));
+update posts set title='qwrgyt',content='this is super mario and i am changing the categories of him', created_at=1763305242 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305242, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('61975996-94c2-4b12-947c-8819716c86a0','helo there ','how arte uou'd99d5c64-2552-4af8-affa-6ca2f146e539'','null',1763305274, datetime(?, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','61975996-94c2-4b12-947c-8819716c86a0',datetime(1763305274, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305495 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305495, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305548 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305548, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305671 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305671, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305678 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305678, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305746 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305746, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305866 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305866, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305877 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305877, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = '5a820da6-e727-4c52-80b5-cf7703fb51bc';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','a12631dc-38d0-48bb-9c30-563c73d46bb5','2025-11-16 15:12:56.84195456 +0000 UTC m=+117.623265972','2025-11-16 15:42:56.84195456 +0000 UTC m=+1917.623265972','2025-11-16 15:57:16.317063427 +0000 UTC');
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763305983 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763305983, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763306017 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763306017, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763306079 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763306079, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763306180 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763306180, 'unixepoch'));
+update posts set title='Super MARIO',content='this is super mario and i am changing the categories of him', created_at=1763306240 where id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='6cf0bd82-e89c-4548-b264-00d65ba6d4b0'
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',4);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',2);
+insert into post_categories (post_id,category_id) values('6cf0bd82-e89c-4548-b264-00d65ba6d4b0',1);
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','6cf0bd82-e89c-4548-b264-00d65ba6d4b0',datetime(1763306240, 'unixepoch'));
+INSERT INTO posts(id,title, content, user_uuid,image,created_at) VALUES('34174870-c986-4f5d-9fae-e15c17bef7bf','herli','this is a post with an image','d99d5c64-2552-4af8-affa-6ca2f146e539','/postimages/earth.png', datetime(1763306411, 'unixepoch'));
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','created','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306411, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image', created_at=1763306416 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306416, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image', created_at=1763306574 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306574, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image', created_at=1763306623 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306623, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image', created_at=1763306671 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306671, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image',image='null', created_at=1763306740 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306740, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image',image='/postimages/earth.png', created_at=1763306753 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306754, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image', created_at=1763306758 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306758, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'a12631dc-38d0-48bb-9c30-563c73d46bb5';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','d4facc4f-b863-47b6-a647-25ad6919551c','2025-11-16 15:28:07.533929742 +0000 UTC m=+151.975553343','2025-11-16 15:58:07.533929742 +0000 UTC m=+1951.975553343','2025-11-16 15:57:16.317063427 +0000 UTC');
+update posts set title='herli',content='this is a post with an image',image='null', created_at=1763306894 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306894, 'unixepoch'));
+update posts set title='herli',content='this is a post with an image',image='/postimages/earth.png', created_at=1763306901 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
+delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
+insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306901, 'unixepoch'));

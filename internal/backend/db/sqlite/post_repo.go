@@ -727,9 +727,13 @@ func (r *PostRepo) EditComment(ctx context.Context, content string, comment_id s
 }
 
 func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error {
+	fmt.Println("hello", postinfo.RemoveImg)
 	switch postinfo.ImagePath {
 	case "null":
 		query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
+		if postinfo.RemoveImg == "1" {
+			query = "update posts set title=?,content=?,image='null', created_at=? where id==? and user_uuid==?"
+		}
 		_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, createdAt, post_id, user_uuid)
 		if err != nil {
 			return err

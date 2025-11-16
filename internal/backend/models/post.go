@@ -31,8 +31,9 @@ type Comment struct {
 }
 
 type PostInfo struct {
-	Title      string
-	Content    string
-	Categories []string
-	ImagePath  string
+	Title      string   `json:"title"`
+	Content    string   `json:"content"`
+	Categories []string `json:"categories"`
+	RemoveImg  string   `json:"remove-img"`
+	ImagePath  string   `json:"imagepath"`
 }

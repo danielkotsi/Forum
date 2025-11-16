@@ -41,6 +41,7 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		Title      string   `json:"title"`
 		Content    string   `json:"content"`
 		Categories []string `json:"categories"`
+		RemoveImg  string   `json:"remove-img"`
 		ImagePath  string   `json:"imagepath"`
 	}
 	postFormValues.Title = r.Form["title"][0]
@@ -52,6 +53,8 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		return nil, errors.New("Post To be Created has no Content"), 400
 	}
 	postFormValues.Categories = r.Form["create-categories"]
+	postFormValues.RemoveImg = r.FormValue("remove-img")
+	fmt.Println("hello this is the remove image", postFormValues.RemoveImg)
 	file, fileheader, err := r.FormFile("image")
 	if err != nil {
 		postFormValues.ImagePath = "null"
