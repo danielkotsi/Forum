@@ -160,6 +160,7 @@
 
       <div class="posts">
           {{ range .Homeresponse.Posts }}
+        {{$thepost:= . }}
 
 
 
@@ -244,7 +245,7 @@
 
                   <div class="post-categories">
 	      {{ range .Categories}}
-            <div class="post-category">
+                    <div class="post-category" name="post-category"id="{{$thepost.ID}}">
                 {{.}}
             </div>
               {{end}}

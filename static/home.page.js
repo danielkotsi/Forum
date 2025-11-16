@@ -1,5 +1,6 @@
 const checkboxes = document.getElementsByName('categories');
 const create_checkboxes = document.getElementsByName('create-categories');
+const post_category = document.getElementsByName('post-category');
 const button = document.getElementById('create-post-button');
 const div = document.getElementById('create-post');
 const likebtns = document.getElementsByName('like-btn');
@@ -38,6 +39,10 @@ checkboxes.forEach(checkbox => {
 });
 
 
+post_category.forEach(cat => {
+	const checkboxid = cat.outerText + '-' + cat.id;
+	localStorage.setItem(checkboxid, 'true');
+});
 
 create_checkboxes.forEach(checkbox => {
 	const saved = localStorage.getItem(checkbox.id);
