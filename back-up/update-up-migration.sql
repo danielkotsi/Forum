@@ -307,3 +307,14 @@ insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-255
 update posts set title='herli',content='this is a post with an image',image='/postimages/earth.png', created_at=1763306901 where id=='34174870-c986-4f5d-9fae-e15c17bef7bf' and user_uuid=='d99d5c64-2552-4af8-affa-6ca2f146e539'
 delete from post_categories where post_id=='34174870-c986-4f5d-9fae-e15c17bef7bf'
 insert into activities(user_uuid,action,post_id,created_at) values('d99d5c64-2552-4af8-affa-6ca2f146e539','editted','34174870-c986-4f5d-9fae-e15c17bef7bf',datetime(1763306901, 'unixepoch'));
+DELETE FROM sessions WHERE cookie = 'd4facc4f-b863-47b6-a647-25ad6919551c';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','f6ee5236-2749-493a-930b-3fe622924d12','2025-11-16 15:49:59.855175617 +0000 UTC m=+5.315188371','2025-11-16 16:19:59.855175617 +0000 UTC m=+1805.315188371','2025-11-16 15:57:16.317063427 +0000 UTC');
+DELETE FROM sessions WHERE cookie = 'd4facc4f-b863-47b6-a647-25ad6919551c';
+DELETE FROM sessions WHERE cookie = 'f6ee5236-2749-493a-930b-3fe622924d12';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','dfe2e941-0145-40b2-be31-521f595c4673','2025-11-16 15:53:02.222302284 +0000 UTC m=+187.682315033','2025-11-16 16:23:02.222302284 +0000 UTC m=+1987.682315033','2025-11-16 16:53:02.222302284 +0000 UTC m=+3787.682315033');
+DELETE FROM sessions WHERE cookie = 'dfe2e941-0145-40b2-be31-521f595c4673';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','353b9094-d7a3-4505-aa0a-899813b5f73d','2025-11-16 15:53:53.532653966 +0000 UTC m=+12.623736150','2025-11-16 16:23:53.532653966 +0000 UTC m=+1812.623736150','2025-11-16 16:53:53.532653966 +0000 UTC m=+3612.623736150');
+DELETE FROM sessions WHERE cookie = '353b9094-d7a3-4505-aa0a-899813b5f73d';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','c45874b7-de79-4e0b-aaf8-ecf4fbf1a7bd','2025-11-16 15:54:13.534692292 +0000 UTC m=+32.625774476','2025-11-16 16:24:13.534692292 +0000 UTC m=+1832.625774476','2025-11-16 16:54:13.534692292 +0000 UTC m=+3632.625774476');
+DELETE FROM sessions WHERE cookie = 'c45874b7-de79-4e0b-aaf8-ecf4fbf1a7bd';
+INSERT INTO sessions (uuid, cookie, createdAt, expiration, absoluteExpiration) VALUES('d99d5c64-2552-4af8-affa-6ca2f146e539','3bc16822-0597-43f6-a03e-ea2b90d74e6e','2025-11-16 15:54:40.814893623 +0000 UTC m=+59.905975807','2025-11-16 16:24:40.814893623 +0000 UTC m=+1859.905975807','2025-11-16 16:54:40.814893623 +0000 UTC m=+3659.905975807');
