@@ -100,18 +100,45 @@ line-height: 3.9rem;
   height: 20px;
   width: 20px;
 }
+.social-description{
+  margin-bottom:1rem;
+}
+.social-login{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
 
-.google-btn { background: #db4437; }
+.social-btn{
+  padding:1rem;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+}
 
-.google-btn:hover { background: #c33d31; }
+.google-btn {
+  background: #db4437; 
+}
 
-.github-btn { background: #24292e; }
+.google-btn:hover {
+  background: #c33d31; 
+}
 
-.github-btn:hover { background: #000; }
+.github-btn {
+  background: #24292e; 
+}
 
-.facebook-btn { background: #1877f2; }
+.github-btn:hover {
+  background: #000; 
+}
 
-.facebook-btn:hover { background: #145db8; }
+.facebook-btn {
+  background: #1877f2; 
+}
+
+.facebook-btn:hover {
+  background: #145db8; 
+}
 
 
 .popup {
@@ -196,6 +223,7 @@ h1{
   flex-direction:column;
   align-items:center;
   margin-top:2rem;
+  margin-bottom:1rem;
   gap:2rem;
 
 }
@@ -229,6 +257,14 @@ h1{
   width:100%
 }
 .social-buttons{
+  width:90%;
   display:flex;
   justify-content:space-between;
+}
+.username-label{
+  margin:3px;
+}
+
+.password-label{
+  margin:3px;
 }
