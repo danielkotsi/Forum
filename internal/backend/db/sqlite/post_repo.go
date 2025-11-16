@@ -746,8 +746,12 @@ func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post
 			return err
 		}
 	default:
+		err := r.RemoveImageFromServerIfRemovedFromPost(ctx, post_id, user_uuid)
+		if err != nil {
+			return err
+		}
 		query := "update posts set title=?,content=?,image=?, created_at=? where id==? and user_uuid==?"
-		_, err := r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, postinfo.ImagePath, createdAt, post_id, user_uuid)
+		_, err = r.DBlogger.LogExecContext(ctx, query, postinfo.Title, postinfo.Content, postinfo.ImagePath, createdAt, post_id, user_uuid)
 		if err != nil {
 			return err
 		}
