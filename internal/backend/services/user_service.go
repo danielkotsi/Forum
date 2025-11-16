@@ -116,7 +116,7 @@ func (s *UserService) Register(ctx context.Context, mail, username, password, re
 	go func() {
 		link := fmt.Sprintf("http://localhost:8080/verify?uuid=%s", uid.String())
 		if err := utils.SendVerificationEmail(u.Mail, link); err != nil {
-			fmt.Println("Error sending verification email:", err)
+			log.Println("Error sending verification email:", err)
 		}
 	}()
 

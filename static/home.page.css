@@ -662,3 +662,30 @@ background-color: transparent;      /* green background */
   gap:2rem;
   width:86%;
 }
+
+
+
+.remove-img-checkbox{
+  appearance:none;
+  width:0;
+  height:0;
+  border:0;
+}
+.remove-img-label .remove-img-span{
+  font-size:26px;
+  cursor:pointer;
+  padding:0px 00px;
+  opacity:0.6;
+  transition:null;
+}
+
+.remove-img-label .remove-img-span:hover{
+  opacity:1;
+  font-size:26px;
+}
+
+.remove-img-checkbox:checked + .remove-img-span {
+  line-height:2rem;
+  font-size: 26px;
+  opacity:1;
+}

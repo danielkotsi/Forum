@@ -25,11 +25,14 @@ func NewSessionService(sr repository.SessionRepository, ur repository.UserReposi
 
 func (s *SessionService) CreateOrGet(ctx context.Context, userUUID string) (string, error) {
 	if sess, err := s.sessions.FindByUUID(ctx, userUUID); err == nil && sess.UUID != "" {
-		// Return existing cookie value if still valid (both idle and absolute expiration)
-		now := time.Now()
-		if now.Before(sess.Expiration) && now.Before(sess.AbsoluteExpiration) {
-			return sess.CookieValue, nil
-		}
+		//IMPORTANT:
+		//the below lines of code where commented out in order to sustain only one active session when logging in with a user that is already logged in, if some issue comes up regarding the sessin management these line of code should be reviewed
+
+		// // Return existing cookie value if still valid (both idle and absolute expiration)
+		// now := time.Now()
+		// if now.Before(sess.Expiration) && now.Before(sess.AbsoluteExpiration) {
+		// 	return sess.CookieValue, nil
+		// }
 		// Expired: delete & recreate
 		_ = s.sessions.DeleteByCookie(ctx, sess.CookieValue)
 	}

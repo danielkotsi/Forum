@@ -160,6 +160,7 @@
 
       <div class="posts">
           {{ range .Homeresponse.Posts }}
+        {{$thepost:= . }}
 
 
 
@@ -189,6 +190,10 @@
                   {{if eq .ImagePath "null"}}
                   {{else}}
                   <img src="../static{{.ImagePath}}" class="image"/>
+      <label class="remove-img-label">
+          <input type="checkbox" class="remove-img-checkbox" name="remove-img" id="remove-img" value="1">
+                <span class="remove-img-span">RemoveImage</span>
+      </label>
                   {{end}}
 <label for="image">Select a different image</label>
               <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>
@@ -244,7 +249,7 @@
 
                   <div class="post-categories">
 	      {{ range .Categories}}
-            <div class="post-category">
+                    <div class="post-category" name="post-category"id="{{$thepost.ID}}">
                 {{.}}
             </div>
               {{end}}

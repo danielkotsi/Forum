@@ -38,7 +38,6 @@ func (h *SocialAuthHandler) RedirectToProvider(w http.ResponseWriter, r *http.Re
 	}
 
 	clientID, ok := h.ClientIDs[provider]
-	fmt.Println("this is the clientid", clientID)
 	redirectURI, ok2 := h.RedirectURIs[provider]
 	if !ok || !ok2 {
 		utils.JsonResponse(w, "Unsupported provider", http.StatusBadRequest)

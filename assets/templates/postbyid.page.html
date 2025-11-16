@@ -81,6 +81,10 @@
                   {{if eq .Response.Post.ImagePath "null"}}
                   {{else}}
                   <img src="../static{{.Response.Post.ImagePath}}" class="edit-image"/>
+      <label class="remove-img-label">
+          <input type="checkbox" class="remove-img-checkbox" name="remove-img" id="remove-img" value="1">
+                <span class="remove-img-span">RemoveImage</span>
+      </label>
                   {{end}}
 <label for="image">Select a different image</label>
               <input type="file" accept=".jpg,.png,.cvg,.gif" name="image" id="image"/>

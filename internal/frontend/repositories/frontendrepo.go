@@ -10,7 +10,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
+
+	"github.com/gofrs/uuid"
 )
 
 type FrontEndRepo struct {
@@ -41,6 +44,7 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		Title      string   `json:"title"`
 		Content    string   `json:"content"`
 		Categories []string `json:"categories"`
+		RemoveImg  string   `json:"remove-img"`
 		ImagePath  string   `json:"imagepath"`
 	}
 	postFormValues.Title = r.Form["title"][0]
@@ -52,6 +56,7 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		return nil, errors.New("Post To be Created has no Content"), 400
 	}
 	postFormValues.Categories = r.Form["create-categories"]
+	postFormValues.RemoveImg = r.FormValue("remove-img")
 	file, fileheader, err := r.FormFile("image")
 	if err != nil {
 		postFormValues.ImagePath = "null"
@@ -61,17 +66,23 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		if size > 20000000 {
 			return nil, errors.New("File Larger than 20mb"), 400
 		}
-		filename := fileheader.Filename
-		postFormValues.ImagePath = "/postimages/" + filename
+		filetype := fileheader.Filename
+		idx := strings.LastIndex(filetype, ".")
+		if idx == -1 {
+			return nil, errors.New("Invalid filetype given"), 400
+		}
+		filetype = filetype[idx:]
+		filename, _ := uuid.NewV4()
+		imagepath := "/postimages/" + filename.String() + filetype
+		postFormValues.ImagePath = imagepath
 		imagedata, err := io.ReadAll(file)
 		if err != nil {
 			return nil, fmt.Errorf("could not read file :%v", err), 500
 		}
 
-		os.WriteFile("../../static/postimages/"+filename, imagedata, 0644)
+		os.WriteFile("../../static"+imagepath, imagedata, 0644)
 	}
 
-	fmt.Println(postFormValues.Categories)
 	data, _ = json.Marshal(postFormValues)
 	return data, nil, 0
 }
