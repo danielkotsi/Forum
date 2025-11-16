@@ -101,7 +101,8 @@ line-height: 3.9rem;
   width: 20px;
 }
 .social-description{
-  margin-bottom:1rem;
+  margin-bottom:0.5rem;
+
 }
 .social-login{
   display:flex;
@@ -110,7 +111,7 @@ line-height: 3.9rem;
 }
 
 .social-btn{
-  padding:1rem;
+  padding:1rem 2rem;
   border-radius:10px;
   display:flex;
   align-items:center;
@@ -223,8 +224,8 @@ h1{
   flex-direction:column;
   align-items:center;
   margin-top:2rem;
-  margin-bottom:1rem;
-  gap:2rem;
+  margin-bottom:2.5rem;
+  gap:1.5rem;
 
 }
 
