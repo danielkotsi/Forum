@@ -385,7 +385,6 @@ func (h *PostHandlers) PostEditPost(w http.ResponseWriter, r *http.Request) {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Error Getting Data from Request :%v", err), status)
 		return
 	}
-	fmt.Println(bytes.NewBuffer(data))
 	resp, err := h.FrontEndService.Do(r, w, "POST", urltocallbackend, bytes.NewBuffer(data))
 	if err != nil {
 		h.FrontEndService.FrontEndServerErrorwithHTML(w, fmt.Errorf("Backend connection error:%v", err), 500)

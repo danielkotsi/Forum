@@ -57,7 +57,6 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 	}
 	postFormValues.Categories = r.Form["create-categories"]
 	postFormValues.RemoveImg = r.FormValue("remove-img")
-	fmt.Println("hello this is the remove image", postFormValues.RemoveImg)
 	file, fileheader, err := r.FormFile("image")
 	if err != nil {
 		postFormValues.ImagePath = "null"
@@ -84,7 +83,6 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 		os.WriteFile("../../static"+imagepath, imagedata, 0644)
 	}
 
-	fmt.Println(postFormValues.Categories)
 	data, _ = json.Marshal(postFormValues)
 	return data, nil, 0
 }

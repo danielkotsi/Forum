@@ -11,10 +11,7 @@ go run .
 
 
 TO DO FOR SUBMIT:
--Ensure that only one session is active for a user(LETS DO THAT FOR NOW)
-
-
-
 -Remove non validated usernames from database so that they can be available.
+-Docker
 
 

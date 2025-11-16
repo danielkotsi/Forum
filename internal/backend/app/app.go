@@ -39,8 +39,6 @@ func New() (http.Handler, *sql.DB) {
 	socialUserService := services.NewSocialUserService(socialUserRepo, userRepo)
 	sessionService := services.NewSessionService(sessionRepo, userRepo, idleTTL, absoluteTTL)
 
-	hello := os.Getenv("GOOGLE_CLIENT_ID")
-	fmt.Println(hello)
 	// Handlers
 	postHandler := &handlers.PostHandler{PostService: postService}
 	userHandler := &handlers.UserHandler{UserService: userService}

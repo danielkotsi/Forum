@@ -62,7 +62,6 @@ func (r *PostRepo) CreatePost(ctx context.Context, postinfo *models.PostInfo, us
 		return err
 	}
 
-	fmt.Println("hello", postinfo.Categories)
 	err = r.InsertPostToPost_CategoriesTable(ctx, post_id.String(), postinfo.Categories)
 	if err != nil {
 		return err
@@ -730,7 +729,6 @@ func (r *PostRepo) EditComment(ctx context.Context, content string, comment_id s
 }
 
 func (r *PostRepo) EditPost(ctx context.Context, postinfo *models.PostInfo, post_id string, user_uuid string, createdAt int64) error {
-	fmt.Println("hello", postinfo.RemoveImg)
 	switch postinfo.ImagePath {
 	case "null":
 		query := "update posts set title=?,content=?, created_at=? where id==? and user_uuid==?"
@@ -802,7 +800,6 @@ func (r *PostRepo) RemoveImageFromServerIfRemovedFromPost(ctx context.Context, p
 		}
 	}
 
-	fmt.Println("hello this is the image", image)
 	if err := utils.RemoveImage(image); err != nil {
 		return err
 	}

@@ -258,9 +258,6 @@ func (r *UserRepo) FindUserActivities(ctx context.Context, user *models.User) er
 		return err
 	}
 	user.Activities = utils.SortActivities(user.Activities)
-	for _, j := range user.Activities {
-		fmt.Println(j.CreationDate)
-	}
 	return nil
 }
 
