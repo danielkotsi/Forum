@@ -7,12 +7,13 @@ import (
 	"forum/internal/backend/models"
 	"forum/internal/backend/repository"
 	"forum/internal/utils"
-	"github.com/gofrs/uuid"
-	"golang.org/x/crypto/bcrypt"
 	"log"
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/gofrs/uuid"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type UserService struct {
@@ -119,6 +120,26 @@ func (s *UserService) Register(ctx context.Context, mail, username, password, re
 			log.Println("Error sending verification email:", err)
 		}
 	}()
+
+	// Spawn a goroutine that will delete the user if still unverified after 5 minutes.
+	go func(userUUID string) {
+		// wait threshold
+		time.Sleep(5 * time.Minute)
+
+		// check current state
+		checkCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		existing, err := s.users.FindByUUID(checkCtx, userUUID)
+		if err != nil {
+			// no-op: log if you want; repository may return error when not found
+			return
+		}
+		if existing.UUID != "" && !existing.Verified {
+			// Attempt deletion (add DeleteByUUID to your UserRepository if missing)
+			_ = s.users.DeleteByUUID(checkCtx, userUUID)
+		}
+	}(uid.String())
 
 	return nil
 }
