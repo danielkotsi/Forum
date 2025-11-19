@@ -11,7 +11,6 @@ go run .
 
 
 TO DO FOR SUBMIT:
--Remove non validated usernames from database so that they can be available.
 -Docker
 
 
