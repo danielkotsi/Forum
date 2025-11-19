@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: cmd/app/Dockerfile
+    container_name: backend
+    image: backend:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data:Z   # persistent SQLite DB
+    environment:
+      - TZ=UTC
+
+  frontend:
+    build:
+      context: .
+      dockerfile: cmd/client/Dockerfile
+    container_name: frontend
+    image: frontend:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - TZ=UTC
+
+networks:
+  default:
+    driver: bridge
+
