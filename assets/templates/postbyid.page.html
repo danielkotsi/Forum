@@ -92,10 +92,10 @@
           </div>
         <div class="edit-post-form-lower">
             <div class="lower-left">
-      <label><input type="checkbox" name="create-categories" id="Tech" value="Tech"><span>TECH</span></label>
-      <label><input type="checkbox"name="create-categories" id="Politics" value="Politics"></input><span>POLITICS</span></label>
-      <label><input type="checkbox"name="create-categories" id="Economy" value="Economy"></input><span>ECONOMY</span></label>
-      <label><input type="checkbox"name="create-categories" id="Ecology" value="Ecology"></input><span>ECOLOGY</span></label>
+            <label><input type="checkbox" name="create-categories" id="Tech-{{.Response.Post.ID}}" value="Tech"><span>TECH</span></label>
+      <label><input type="checkbox"name="create-categories" id="Politics-{{.Response.Post.ID}}" value="Politics"></input><span>POLITICS</span></label>
+      <label><input type="checkbox"name="create-categories" id="Economy-{{.Response.Post.ID}}" value="Economy"></input><span>ECONOMY</span></label>
+      <label><input type="checkbox"name="create-categories" id="Ecology-{{.Response.Post.ID}}" value="Ecology"></input><span>ECOLOGY</span></label>
           </div>
             <div class="edit-post-lower-right">
         <button class="submit-btn" type="submit">Submit Edit</button>
@@ -147,7 +147,7 @@
 	
 	    <div class="categories">
 	{{range .Response.Post.Categories}}
-      <div class="category">
+                    <div class="post-category" name="post-category"id="{{$.Response.Post.ID}}">
 	{{.}}
       </div>
       {{end}}
