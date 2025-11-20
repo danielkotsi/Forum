@@ -45,15 +45,18 @@ post_category.forEach(cat => {
 });
 
 create_checkboxes.forEach(checkbox => {
-	const saved = localStorage.getItem(checkbox.id);
-	if (saved !== null) {
-		checkbox.checked = JSON.parse(saved);
-	}
+	console.log(checkbox.getAttribute("class"));
+	if (checkbox.getAttribute("class") !== "create") {
+		const saved = localStorage.getItem(checkbox.id);
+		if (saved !== null) {
+			checkbox.checked = JSON.parse(saved);
+		}
 
-	// Save state to localStorage on change
-	checkbox.addEventListener('change', () => {
-		localStorage.setItem(checkbox.id, checkbox.checked);
-	});
+		// Save state to localStorage on change
+		checkbox.addEventListener('change', () => {
+			localStorage.setItem(checkbox.id, checkbox.checked);
+		});
+	}
 });
 
 
