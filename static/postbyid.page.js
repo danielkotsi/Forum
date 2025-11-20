@@ -71,6 +71,9 @@ commentlikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/like-comment/');
 });
 
+deletepostbtns.forEach((btn) => {
+	reactonpostorcomment(btn, '/remove-post/');
+});
 dislikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/dislike-post/');
 });
