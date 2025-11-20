@@ -1,6 +1,6 @@
-/static/postimages/*
+# /static/postimages/*
 
 /data/*
-/back-up/*
+# /back-up/*
 *.db
 *.env
