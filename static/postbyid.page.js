@@ -1,5 +1,7 @@
 const likebtns = document.getElementsByName('like-btn');
 const dislikebtns = document.getElementsByName('dislike-btn');
+const create_checkboxes = document.getElementsByName('create-categories');
+const post_category = document.getElementsByName('post-category');
 const commentdislikebtns = document.getElementsByName('comment-dislike-btn');
 const commentlikebtns = document.getElementsByName('comment-like-btn');
 const editpostbtns = document.getElementsByName('edit-post-btn-container');
@@ -9,6 +11,22 @@ const deletecommentbtns = document.getElementsByName('delete-comment-btn-contain
 const editpost = document.getElementById('edit-post');
 const editcomment = document.getElementsByName('edit-comment-form');
 
+post_category.forEach(cat => {
+	const checkboxid = cat.outerText + '-' + cat.id;
+	localStorage.setItem(checkboxid, 'true');
+});
+
+create_checkboxes.forEach(checkbox => {
+	const saved = localStorage.getItem(checkbox.id);
+	if (saved !== null) {
+		checkbox.checked = JSON.parse(saved);
+	}
+
+	// Save state to localStorage on change
+	checkbox.addEventListener('change', () => {
+		localStorage.setItem(checkbox.id, checkbox.checked);
+	});
+});
 function showPopup(id) {
 	document.getElementById(id).classList.add('show');
 }
@@ -53,6 +71,9 @@ commentlikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/like-comment/');
 });
 
+deletepostbtns.forEach((btn) => {
+	reactonpostorcomment(btn, '/remove-post/');
+});
 dislikebtns.forEach((btn) => {
 	reactonpostorcomment(btn, '/dislike-post/');
 });

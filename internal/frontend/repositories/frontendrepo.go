@@ -80,7 +80,10 @@ func (a *FrontEndRepo) GetFormData(r *http.Request) (data []byte, err error, sta
 			return nil, fmt.Errorf("could not read file :%v", err), 500
 		}
 
-		os.WriteFile("../../static"+imagepath, imagedata, 0644)
+		err = os.WriteFile("../../static"+imagepath, imagedata, 0644)
+		if err != nil {
+			return nil, err, 500
+		}
 	}
 
 	data, _ = json.Marshal(postFormValues)

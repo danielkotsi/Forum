@@ -27,9 +27,9 @@ func NewDatabase(conf *models.Config, logfile *os.File) *sql.DB {
 }
 
 func (db *Database) Initialize() {
-	dbPath := "../../forum.db"
+	dbPath := "../../data/forum.db"
 	if dbPath == "" {
-		dbPath = "../../forum.db"
+		dbPath = "../../data/forum.db"
 	}
 
 	isNewDB := false
