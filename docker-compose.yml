@@ -16,7 +16,6 @@ services:
       - .env
     environment:
       - TZ=UTC
-    network_mode: "host"
   frontend:
     build:
       context: .
@@ -33,7 +32,7 @@ services:
       - .env
     environment:
       - TZ=UTC
-    network_mode: "host"
+      - BACKEND_URL=http://backend:8080
 
 networks:
   default:
